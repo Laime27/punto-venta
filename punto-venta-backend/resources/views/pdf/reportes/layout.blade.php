@@ -33,6 +33,7 @@
         .stock-bajo { color: #c62828; font-weight: bold; }
         .stock-por_agotarse { color: #b45309; font-weight: bold; }
         .stock-normal { color: #0f7a3d; }
+        .aviso-limite { margin-top: 10px; padding: 6px 8px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; font-size: 9px; }
         .vacio { text-align: center; color: #9ca3af; padding: 14px; }
         .columnas { width: 100%; }
         .columnas > tbody > tr > td { width: 50%; vertical-align: top; }
@@ -58,6 +59,10 @@
     </table>
 
     @yield('contenido')
+
+    @if($filasTotales > $limiteFilas)
+        <p class="aviso-limite">Este PDF muestra las primeras {{ number_format($limiteFilas) }} de {{ number_format($filasTotales) }} filas. Descarga el Excel para ver el listado completo.</p>
+    @endif
 
     <div class="pie">Generado el {{ $generado }} · {{ $empresa->nombre }}</div>
 </body>

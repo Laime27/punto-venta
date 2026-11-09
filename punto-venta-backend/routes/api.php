@@ -38,6 +38,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('respaldo/descargar', [RespaldoController::class, 'descargar'])->role(Rol::ADMINISTRADOR);
 
     Route::get('notificacion', [NotificacionController::class, 'index']);
+    Route::post('notificacion/sincronizar', [NotificacionController::class, 'sincronizar']);
+    Route::post('notificacion/eliminar-todas', [NotificacionController::class, 'eliminarTodas']);
     Route::post('notificacion/leer-todas', [NotificacionController::class, 'leerTodas']);
     Route::patch('notificacion/{id}/leer', [NotificacionController::class, 'leer']);
     Route::delete('notificacion/{id}', [NotificacionController::class, 'destroy']);

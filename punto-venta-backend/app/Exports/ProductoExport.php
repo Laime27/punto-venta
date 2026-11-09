@@ -3,16 +3,16 @@
 namespace App\Exports;
 
 use App\Models\Producto;
-use Illuminate\Support\Collection;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
 class ProductoExport implements FromCollection, WithHeadings, WithMapping
 {
-    public function collection()
+    public function collection(): Enumerable
     {
-        return Producto::all();
+        return Producto::with(['categoria', 'unidad'])->get();
     }
 
     public function headings(): array

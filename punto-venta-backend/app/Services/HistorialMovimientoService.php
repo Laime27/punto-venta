@@ -31,7 +31,7 @@ class HistorialMovimientoService
             ])
             ->when($filtros['search'] ?? null, function ($query, $search) {
                 $query->whereHas('producto', fn($q) => $q->withTrashed()->where(
-                    fn($q) => $q->where('nombre', 'like', "%{$search}%")->orWhere('codigo_barras', 'like', "%{$search}%")
+                    fn($q) => $q->whereContiene('nombre', $search)->orWhereContiene('codigo_barras', $search)
                 ));
             })
             ->when($filtros['tipo_movimiento_id'] ?? null, fn($query, $tipo) => $query->where('tipo_movimiento_id', $tipo))

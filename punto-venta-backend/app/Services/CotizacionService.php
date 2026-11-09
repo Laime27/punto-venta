@@ -23,12 +23,12 @@ class CotizacionService
     {
         Cotizacion::where('estado', EstadoCotizacionEnum::PENDIENTE->value)
             ->whereNotNull('fecha_vencimiento')
-            ->where('fecha_vencimiento', '<', now())
+            ->whereDate('fecha_vencimiento', '<', today())
             ->update(['estado' => EstadoCotizacionEnum::VENCIDA->value]);
 
         return Cotizacion::with(['cliente', 'user', 'comprobante:id,serie,correlativo'])
             ->when($filtros['search'] ?? null, fn ($query, $search) => $query->where(
-                fn ($q) => $q->where('correlativo', 'like', "%{$search}%")->orWhere('serie', 'like', "%{$search}%")
+                fn ($q) => $q->whereContiene('correlativo', $search)->orWhereContiene('serie', $search)
             ))
             ->when($filtros['estado'] ?? null, fn ($query, $estado) => $query->where('estado', $estado))
             ->when($filtros['cliente_id'] ?? null, fn ($query, $clienteId) => $query->where('cliente_id', $clienteId))

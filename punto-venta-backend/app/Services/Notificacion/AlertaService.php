@@ -15,37 +15,60 @@ use Illuminate\Support\Collection;
 
 class AlertaService
 {
+    public const TIPOS_DE_FECHA = ['cuota_vencida', 'cuota_por_vencer', 'cotizacion_por_vencer', 'caja_sin_cerrar'];
+
+    private const TIPO_STOCK_BAJO = 'stock_bajo';
+    private const TIPO_POR_AGOTARSE = 'stock_por_agotarse';
     private const DIAS_AVISO = 3;
 
     public function __construct(protected EmpresaService $empresaService) {}
 
     public function obtenerActivas(): Collection
     {
+        return collect([...$this->alertasStock(), ...$this->alertasDeFecha()]);
+    }
+
+    public function alertasDeFecha(): Collection
+    {
         return collect([
-            ...$this->alertasStock(),
             ...$this->alertasCuotas(),
             ...$this->alertasCotizaciones(),
             ...$this->alertasCaja(),
         ]);
     }
 
+    public function alertaStock(Producto $producto): ?array
+    {
+        $stock = (float) $producto->stock;
+        $minimo = (float) $producto->stock_minimo;
+
+        if ($stock > $minimo * ReporteInventarioService::FACTOR_POR_AGOTARSE) {
+            return null;
+        }
+
+        $esBajo = $stock <= $minimo;
+        $tipo = $esBajo ? self::TIPO_STOCK_BAJO : self::TIPO_POR_AGOTARSE;
+
+        return $this->alerta(
+            "{$tipo}:{$producto->id}",
+            $tipo,
+            $esBajo ? 'Stock bajo' : 'Producto por agotarse',
+            "{$producto->nombre}: quedan {$stock} (mínimo {$minimo})",
+            "/producto/{$producto->id}/kardex",
+            'producto.ver'
+        );
+    }
+
+    public function clavesStock(Producto $producto): array
+    {
+        return [self::TIPO_STOCK_BAJO . ":{$producto->id}", self::TIPO_POR_AGOTARSE . ":{$producto->id}"];
+    }
+
     private function alertasStock(): array
     {
         return Producto::whereRaw('stock <= stock_minimo * ?', [ReporteInventarioService::FACTOR_POR_AGOTARSE])
             ->get(['id', 'nombre', 'stock', 'stock_minimo'])
-            ->map(function (Producto $producto) {
-                $esBajo = (float) $producto->stock <= (float) $producto->stock_minimo;
-                $tipo = $esBajo ? 'stock_bajo' : 'stock_por_agotarse';
-
-                return $this->alerta(
-                    "{$tipo}:{$producto->id}",
-                    $tipo,
-                    $esBajo ? 'Stock bajo' : 'Producto por agotarse',
-                    "{$producto->nombre}: quedan " . (float) $producto->stock . ' (mínimo ' . (float) $producto->stock_minimo . ')',
-                    "/producto/{$producto->id}/kardex",
-                    'producto.ver'
-                );
-            })
+            ->map(fn (Producto $producto) => $this->alertaStock($producto))
             ->all();
     }
 

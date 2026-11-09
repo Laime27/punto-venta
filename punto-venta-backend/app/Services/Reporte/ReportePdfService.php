@@ -10,6 +10,8 @@ use Illuminate\Support\Carbon;
 
 class ReportePdfService
 {
+    private const LIMITE_FILAS = 300;
+
     public function __construct(
         protected ReporteDatosService $reporteDatosService,
         protected ReporteVentasService $reporteVentasService,
@@ -19,10 +21,13 @@ class ReportePdfService
     public function generar(ReporteEnum $reporte, array $filtros): DocumentoPdf
     {
         $empresa = $this->empresaService->obtener();
+        $detalle = $this->reporteDatosService->detalleCompleto($reporte, $filtros);
 
         return Pdf::loadView("pdf.reportes.{$reporte->value}", [
             'datos' => $this->reporteDatosService->resumen($reporte, $filtros),
-            'detalle' => $this->reporteDatosService->detalleCompleto($reporte, $filtros),
+            'detalle' => $detalle->take(self::LIMITE_FILAS),
+            'filasTotales' => $detalle->count(),
+            'limiteFilas' => self::LIMITE_FILAS,
             'titulo' => $reporte->titulo(),
             'periodo' => $this->describirPeriodo($reporte, $filtros),
             'vendedor' => $this->reporteVentasService->nombreVendedor($filtros['user_id'] ?? null),

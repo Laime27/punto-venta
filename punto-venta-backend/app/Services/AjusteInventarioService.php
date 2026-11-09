@@ -25,9 +25,9 @@ class AjusteInventarioService
             ->when($request->query('fecha_fin'), fn($q, $fecha) => $q->whereDate('fecha_emision', '<=', $fecha))
             ->when($request->query('search'), function ($q, $search) {
                 $q->where(function ($q) use ($search) {
-                    $q->where('correlativo', 'like', "%{$search}%")
-                      ->orWhere('motivo', 'like', "%{$search}%")
-                      ->orWhereHas('detalles.producto', fn($p) => $p->where(fn($p) => $p->where('nombre', 'like', "%{$search}%")->orWhere('codigo_barras', 'like', "%{$search}%")));
+                    $q->whereContiene('correlativo', $search)
+                      ->orWhereContiene('motivo', $search)
+                      ->orWhereHas('detalles.producto', fn($p) => $p->where(fn($p) => $p->whereContiene('nombre', $search)->orWhereContiene('codigo_barras', $search)));
                 });
             })
             ->latest('id')

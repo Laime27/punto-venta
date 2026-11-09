@@ -12,14 +12,14 @@ class CategoriaService
     {
         $query = Categoria::query();
         if ($request->search) {
-            $query->where('nombre', 'like', "%{$request->search}%");
+            $query->whereContiene('nombre', $request->search);
         }
         return $query->latest('id')->paginate(10);
     }
 
     public function listarSelect($search = null)
     {
-        return Categoria::when($search, fn($q) => $q->where('nombre', 'like', "%{$search}%"))
+        return Categoria::when($search, fn($q) => $q->whereContiene('nombre', $search))
             ->limit(10)
             ->latest('id')
             ->get(['id', 'nombre']);

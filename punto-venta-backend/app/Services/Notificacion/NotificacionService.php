@@ -3,15 +3,16 @@
 namespace App\Services\Notificacion;
 
 use App\Models\Notificacion;
+use App\Models\Producto;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class NotificacionService
 {
     private const LIMITE = 50;
-    private const SEGUNDOS_ENTRE_SINCRONIZACIONES = 60;
+    private const FILAS_POR_BLOQUE = 200;
     private const TABLA_USUARIO = 'notificacion_usuario';
     private const SUFIJO_KARDEX = '/kardex';
     private const PERMISO_KARDEX = 'inventario.movimientos';
@@ -21,8 +22,6 @@ class NotificacionService
 
     public function listar(User $usuario): array
     {
-        $this->sincronizar();
-
         return [
             'no_leidas' => $this->visibles($usuario)->whereNull('nu.leida_at')->count(),
             'notificaciones' => $this->visibles($usuario)
@@ -47,10 +46,16 @@ class NotificacionService
 
     public function marcarTodasLeidas(User $usuario): void
     {
-        $this->visibles($usuario)
-            ->whereNull('nu.leida_at')
-            ->pluck('notificaciones.id')
-            ->each(fn (int $id) => $this->registrar($usuario, $id, ['leida_at' => now()]));
+        $this->registrarVarias(
+            $usuario,
+            $this->visibles($usuario)->whereNull('nu.leida_at')->pluck('notificaciones.id'),
+            'leida_at'
+        );
+    }
+
+    public function eliminarTodas(User $usuario): void
+    {
+        $this->registrarVarias($usuario, $this->visibles($usuario)->pluck('notificaciones.id'), 'eliminada_at');
     }
 
     public function eliminar(User $usuario, int $id): void
@@ -58,22 +63,44 @@ class NotificacionService
         $this->registrar($usuario, $this->visibles($usuario)->where('notificaciones.id', $id)->firstOrFail(['notificaciones.id'])->id, ['eliminada_at' => now()]);
     }
 
-    private function sincronizar(): void
+    public function sincronizar(): void
     {
-        if (!Cache::add('notificaciones.sincronizacion', true, self::SEGUNDOS_ENTRE_SINCRONIZACIONES)) {
-            return;
-        }
+        $this->reemplazar($this->alertaService->obtenerActivas(), Notificacion::query());
+    }
 
-        $alertas = $this->alertaService->obtenerActivas();
+    public function sincronizarFechas(): void
+    {
+        $this->reemplazar(
+            $this->alertaService->alertasDeFecha(),
+            Notificacion::whereIn('tipo', AlertaService::TIPOS_DE_FECHA)
+        );
+    }
 
-        DB::transaction(function () use ($alertas) {
-            Notificacion::whereNotIn('clave', $alertas->pluck('clave'))->delete();
+    public function actualizarStock(Producto $producto): void
+    {
+        $alerta = $this->alertaService->alertaStock($producto);
+
+        $this->reemplazar(
+            collect($alerta ? [$alerta] : []),
+            Notificacion::whereIn('clave', $this->alertaService->clavesStock($producto))
+        );
+    }
+
+    public function quitarStock(Producto $producto): void
+    {
+        Notificacion::whereIn('clave', $this->alertaService->clavesStock($producto))->delete();
+    }
+
+    private function reemplazar(Collection $alertas, Builder $vigentes): void
+    {
+        DB::transaction(function () use ($alertas, $vigentes) {
+            $vigentes->whereNotIn('clave', $alertas->pluck('clave'))->delete();
 
             $ahora = now();
             $alertas
                 ->map(fn (array $alerta) => [...$alerta, 'created_at' => $ahora, 'updated_at' => $ahora])
-                ->chunk(200)
-                ->each(fn ($bloque) => Notificacion::upsert($bloque->values()->all(), ['clave'], ['titulo', 'mensaje', 'url', 'updated_at']));
+                ->chunk(self::FILAS_POR_BLOQUE)
+                ->each(fn (Collection $bloque) => Notificacion::upsert($bloque->values()->all(), ['clave'], ['titulo', 'mensaje', 'url', 'updated_at']));
         });
     }
 
@@ -92,5 +119,19 @@ class NotificacionService
             ['notificacion_id' => $notificacionId, 'user_id' => $usuario->id],
             $valores
         );
+    }
+
+    private function registrarVarias(User $usuario, Collection $ids, string $columna): void
+    {
+        $ahora = now();
+
+        DB::transaction(fn () => $ids
+            ->map(fn (int $id) => ['notificacion_id' => $id, 'user_id' => $usuario->id, $columna => $ahora])
+            ->chunk(self::FILAS_POR_BLOQUE)
+            ->each(fn (Collection $bloque) => DB::table(self::TABLA_USUARIO)->upsert(
+                $bloque->values()->all(),
+                ['notificacion_id', 'user_id'],
+                [$columna]
+            )));
     }
 }

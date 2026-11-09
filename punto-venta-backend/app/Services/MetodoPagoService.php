@@ -8,7 +8,7 @@ class MetodoPagoService
 {
     public function listarMetodoPago($search = "")
     {
-        return MetodoPago::when($search, fn($q) => $q->where('nombre', 'like', "%{$search}%"))
+        return MetodoPago::when($search, fn($q) => $q->whereContiene('nombre', $search))
             ->latest('id')
             ->paginate(10);
     }

@@ -14,6 +14,13 @@ class NotificacionController extends Controller
         return response()->json($this->notificacionService->listar($request->user()));
     }
 
+    public function sincronizar()
+    {
+        $this->notificacionService->sincronizar();
+
+        return response()->json(null, 204);
+    }
+
     public function leer(Request $request, int $id)
     {
         $this->notificacionService->marcarLeida($request->user(), $id);
@@ -24,6 +31,13 @@ class NotificacionController extends Controller
     public function leerTodas(Request $request)
     {
         $this->notificacionService->marcarTodasLeidas($request->user());
+
+        return response()->json(null, 204);
+    }
+
+    public function eliminarTodas(Request $request)
+    {
+        $this->notificacionService->eliminarTodas($request->user());
 
         return response()->json(null, 204);
     }

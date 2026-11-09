@@ -14,7 +14,7 @@ class UsuarioService
     {
         return User::with('roles:id,name')
             ->when($filtros['search'] ?? null, fn ($query, $search) => $query->where(
-                fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%")
+                fn ($q) => $q->whereContiene('name', $search)->orWhereContiene('email', $search)
             ))
             ->when($filtros['rol_id'] ?? null, fn ($query, $rolId) => $query->whereHas('roles', fn ($q) => $q->where('id', $rolId)))
             ->when(isset($filtros['activo']), fn ($query) => $query->where('activo', $filtros['activo']))

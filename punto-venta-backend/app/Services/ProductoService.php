@@ -44,8 +44,8 @@ class ProductoService
 
         if ($search) {
             $query->where(function ($q) use ($search) {
-                $q->where('nombre', 'like', "%{$search}%")
-                  ->orWhere('codigo_barras', 'like', "%{$search}%");
+                $q->whereContiene('nombre', $search)
+                  ->orWhereContiene('codigo_barras', $search);
             });
         }
 
@@ -77,8 +77,8 @@ class ProductoService
 
         if ($request->search) {
             $query->where(function ($q) use ($request) {
-                $q->where('nombre', 'like', "%{$request->search}%")
-                  ->orWhere('codigo_barras', 'like', "%{$request->search}%");
+                $q->whereContiene('nombre', $request->search)
+                  ->orWhereContiene('codigo_barras', $request->search);
             });
         }
 

@@ -56,7 +56,7 @@ class ReporteVentasService
     public function listarVendedores(?string $search): Collection
     {
         return DB::table('users')
-            ->when($search, fn($query, $search) => $query->where('name', 'like', "%{$search}%"))
+            ->when($search, fn($query, $search) => $query->whereContiene('name', $search))
             ->orderBy('name')
             ->limit(20)
             ->get(['id', 'name as nombre']);

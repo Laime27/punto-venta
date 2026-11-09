@@ -96,8 +96,8 @@ class ComprobanteService
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
-                $q->where('serie', 'like', "%{$search}%")
-                  ->orWhere('correlativo', 'like', "%{$search}%");
+                $q->whereContiene('serie', $search)
+                  ->orWhereContiene('correlativo', $search);
             });
         }
 
