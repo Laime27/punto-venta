@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Loader2, Trash2Icon } from "lucide-react";
+import { Loader2, Trash2Icon, type LucideIcon } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,6 +16,9 @@ interface ConfirmDialogProps {
   onClose: () => void;
   onConfirm: () => Promise<void> | void;
   title: string;
+  description?: string;
+  icon?: LucideIcon;
+  destructive?: boolean;
   confirmLabel?: string;
   cancelLabel?: string;
 }
@@ -25,6 +28,9 @@ export function ConfirmDialog({
   onClose,
   onConfirm,
   title,
+  description = "Esta acción no se puede deshacer.",
+  icon: Icono = Trash2Icon,
+  destructive = true,
   confirmLabel = "Eliminar",
   cancelLabel = "Cancelar",
 }: ConfirmDialogProps) {
@@ -47,17 +53,17 @@ export function ConfirmDialog({
           <div
             className={cn(
               "mb-1 flex h-12 w-12 items-center justify-center rounded-full",
-              "bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive"
+              destructive
+                ? "bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive"
+                : "bg-primary/10 text-primary"
             )}
           >
-            <Trash2Icon className="h-5 w-5" />
+            <Icono className="h-5 w-5" />
           </div>
 
           <AlertDialogTitle className="text-center">{title}</AlertDialogTitle>
 
-          <p className="text-sm text-muted-foreground">
-            Esta acción no se puede deshacer.
-          </p>
+          <p className="text-center text-sm text-muted-foreground">{description}</p>
         </AlertDialogHeader>
 
         <AlertDialogFooter className="sm:justify-center gap-2">
@@ -67,7 +73,7 @@ export function ConfirmDialog({
           <AlertDialogAction
             onClick={handleConfirm}
             disabled={isLoading}
-            className="bg-destructive/10 text-destructive hover:bg-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30"
+            className={destructive ? "bg-destructive/10 text-destructive hover:bg-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30" : undefined}
           >
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {confirmLabel}

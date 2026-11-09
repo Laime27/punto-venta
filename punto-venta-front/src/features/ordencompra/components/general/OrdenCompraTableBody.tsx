@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { ArrowDownToLine, Ban, Eye, Pencil } from "lucide-react";
@@ -58,7 +59,7 @@ export function OrdenCompraTableBody({ isLoading, ordenesCompra, page, onAnular 
             <TableCell>{orden.proveedor?.nombre || ""}</TableCell>
             <TableCell>{orden.fecha_emision || "-"}</TableCell>
             <TableCell>{orden.fecha_recepcion || "-"}</TableCell>
-            <TableCell>{simbolo} {Number(orden.total_estimado ?? 0).toFixed(2)}</TableCell>
+            <TableCell>{simbolo} {formatearMoneda(orden.total_estimado ?? 0)}</TableCell>
             <TableCell><OrdenCompraEstadoBadge estado={orden.estado} /></TableCell>
             <TableCell className="text-center">
               <div className="flex justify-center gap-1">

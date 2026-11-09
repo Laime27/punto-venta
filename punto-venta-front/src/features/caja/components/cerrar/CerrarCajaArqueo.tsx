@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import type { CajaResumen } from "../../types/CajaType";
 
@@ -20,14 +21,14 @@ export function CerrarCajaArqueo({ resumen }: Props) {
         <div key={linea.etiqueta} className="flex justify-between text-muted-foreground">
           <span>{linea.etiqueta}</span>
           <span className="font-semibold text-foreground">
-            {simbolo} {linea.monto.toFixed(2)}
+            {simbolo} {formatearMoneda(linea.monto)}
           </span>
         </div>
       ))}
       <div className="flex justify-between border-t pt-2 text-base font-black">
         <span>Saldo teórico</span>
         <span className="text-primary">
-          {simbolo} {resumen.saldo_teorico.toFixed(2)}
+          {simbolo} {formatearMoneda(resumen.saldo_teorico)}
         </span>
       </div>
     </div>

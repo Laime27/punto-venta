@@ -1,85 +1,36 @@
-import { Calendar, CalendarRange, FolderTree, Package, UserRound, Users } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { FolderTree, Package, UserRound, Users } from "lucide-react";
+import { FiltroPeriodo } from "@/components/FiltroPeriodo";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { SearchableSelect } from "@/components/SearchableSelect";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { cn } from "@/lib/utils";
 import { listarSelectCategoria } from "@/features/categoria/services/CategoriaService";
 import { listarSelectProductos } from "@/features/producto/services/ProductoService";
 import { listarSelectCliente } from "@/features/cliente/services/ClienteService";
 import { listarVendedores } from "../services/ReporteService";
-import type { FiltrosDisponibles, FiltrosReporteType, PeriodoId } from "../types/ReporteType";
+import type { FiltrosDisponibles, FiltrosReporteType } from "../types/ReporteType";
 
 interface Props {
   disponibles: FiltrosDisponibles;
   filtros: {
     valores: FiltrosReporteType;
-    periodos: { id: PeriodoId; nombre: string }[];
-    periodoActivo?: PeriodoId;
     errorFechas: string | null;
     cambiarFiltros: (nuevos: Partial<FiltrosReporteType>) => void;
-    cambiarPeriodo: (periodo: PeriodoId) => void;
   };
 }
 
 export function ReporteFiltros({ disponibles, filtros }: Props) {
-  const { valores, periodos, periodoActivo, errorFechas, cambiarFiltros, cambiarPeriodo } = filtros;
+  const { valores, errorFechas, cambiarFiltros } = filtros;
 
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-end gap-3">
         {disponibles.fechas && (
-          <>
-            <div className="space-y-1.5 w-full sm:w-[170px]">
-              <Label className="text-sm font-bold flex items-center gap-1.5">
-                <CalendarRange className="h-4 w-4" />
-                Periodo
-              </Label>
-              <Select value={periodoActivo ?? ""} onValueChange={(valor) => cambiarPeriodo(valor as PeriodoId)}>
-                <SelectTrigger className="h-10 text-sm w-full">
-                  <SelectValue placeholder="Rango de fechas" />
-                </SelectTrigger>
-                <SelectContent>
-                  {periodos.map((periodo) => (
-                    <SelectItem key={periodo.id} value={periodo.id}>
-                      {periodo.nombre}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5 w-full sm:w-[160px]">
-              <Label className="text-sm font-bold flex items-center gap-1.5">
-                <Calendar className="h-4 w-4" />
-                Desde
-              </Label>
-              <Input
-                type="date"
-                value={valores.fecha_inicio}
-                onChange={(e) => cambiarFiltros({ fecha_inicio: e.target.value })}
-                className="h-10 text-sm"
-              />
-            </div>
-            <div className="space-y-1.5 w-full sm:w-[160px]">
-              <Label className="text-sm font-bold flex items-center gap-1.5">
-                <Calendar className="h-4 w-4" />
-                Hasta
-              </Label>
-              <Input
-                type="date"
-                value={valores.fecha_fin}
-                onChange={(e) => cambiarFiltros({ fecha_fin: e.target.value })}
-                className={cn("h-10 text-sm", errorFechas && "border-destructive")}
-              />
-            </div>
-          </>
+          <FiltroPeriodo
+            fechaInicio={valores.fecha_inicio}
+            fechaFin={valores.fecha_fin}
+            onCambiar={cambiarFiltros}
+            conError={Boolean(errorFechas)}
+          />
         )}
 
         {disponibles.vendedor && (

@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { User, Receipt, DollarSign, Loader2, ArrowLeft } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -67,19 +68,19 @@ export function ComprobanteAbonarResumen({
           <div className="flex justify-between text-muted-foreground">
             <span>Total Venta:</span>
             <span className="font-bold text-foreground">
-              {simbolo} {Number(comprobante?.total || 0).toFixed(2)}
+              {simbolo} {formatearMoneda(comprobante?.total || 0)}
             </span>
           </div>
           <div className="flex justify-between text-muted-foreground">
             <span>Total Ya Pagado:</span>
             <span className="font-bold text-emerald-600 dark:text-emerald-400">
-              {simbolo} {totalYaPagado.toFixed(2)}
+              {simbolo} {formatearMoneda(totalYaPagado)}
             </span>
           </div>
           <div className="flex justify-between text-muted-foreground">
             <span>Deuda Total Venta:</span>
             <span className="font-extrabold text-foreground">
-              {simbolo} {saldoTotalComprobante.toFixed(2)}
+              {simbolo} {formatearMoneda(saldoTotalComprobante)}
             </span>
           </div>
         </div>
@@ -96,19 +97,19 @@ export function ComprobanteAbonarResumen({
           <div className="flex justify-between text-muted-foreground">
             <span>Saldo Cuota:</span>
             <span className="font-bold text-foreground">
-              {simbolo} {saldoPendienteCuota.toFixed(2)}
+              {simbolo} {formatearMoneda(saldoPendienteCuota)}
             </span>
           </div>
           <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold">
             <span>Total a Abonar:</span>
             <span className="text-base font-black">
-              {simbolo} {totalAbonado.toFixed(2)}
+              {simbolo} {formatearMoneda(totalAbonado)}
             </span>
           </div>
           <div className="flex justify-between text-muted-foreground pt-1 border-t border-dashed">
             <span>Saldo Restante:</span>
             <span className="font-extrabold text-sm text-foreground">
-              {simbolo} {saldoRestante.toFixed(2)}
+              {simbolo} {formatearMoneda(saldoRestante)}
             </span>
           </div>
         </div>

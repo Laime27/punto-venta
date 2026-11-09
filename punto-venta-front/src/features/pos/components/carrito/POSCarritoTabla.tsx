@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import { POSBuscadorProducto } from "../buscadores/POSBuscadorProducto";
@@ -35,7 +36,7 @@ export function POSCarritoTabla() {
           </div>
           <div className="flex items-end gap-2 pr-4">
             <span className="text-sm text-muted-foreground mb-0.5">Sub total</span>
-            <span className="text-2xl font-black ">{simbolo} {total.toFixed(2)}</span>
+            <span className="text-2xl font-black ">{simbolo} {formatearMoneda(total)}</span>
           </div>
         </div>
       </Card>

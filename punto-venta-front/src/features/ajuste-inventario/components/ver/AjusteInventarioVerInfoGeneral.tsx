@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
@@ -46,7 +47,7 @@ export function AjusteInventarioVerInfoGeneral({ ajuste, totalProductos, valorPe
           </div>
           <div className="flex justify-between font-semibold text-base pt-2">
             <span>Valor perdido (costo)</span>
-            <span>{simbolo} {valorPerdido.toFixed(2)}</span>
+            <span>{simbolo} {formatearMoneda(valorPerdido)}</span>
           </div>
         </div>
       </CardContent>

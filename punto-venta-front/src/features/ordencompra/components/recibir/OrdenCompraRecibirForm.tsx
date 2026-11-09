@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -72,7 +73,7 @@ export function OrdenCompraRecibirForm({
                 <div className="space-y-1 w-32">
                   <Label className="text-xs text-muted-foreground">Precio U. Final</Label>
                   <p className="text-sm font-medium pt-2">
-                    {simbolo} {Number(detalleOriginal?.precio_unitario ?? 0).toFixed(2)}
+                    {simbolo} {formatearMoneda(detalleOriginal?.precio_unitario ?? 0)}
                   </p>
                   <input type="hidden" {...register(`detalles.${index}.precio_unitario`, { valueAsNumber: true })} value={detalleOriginal?.precio_unitario ?? 0} />
                 </div>

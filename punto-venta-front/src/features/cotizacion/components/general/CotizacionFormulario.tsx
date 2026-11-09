@@ -1,3 +1,5 @@
+import { evitarEnvioConEnter } from "@/lib/utils";
+import { formatearMoneda } from "@/lib/utils";
 import { Controller } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { PackageOpen, Trash2 } from "lucide-react";
@@ -45,7 +47,7 @@ export function CotizacionFormulario({
   const descuentoGlobal = form.watch("descuento_global") || 0;
 
   return (
-    <form onSubmit={funciones.onSubmit}>
+    <form onSubmit={funciones.onSubmit} onKeyDown={evitarEnvioConEnter}>
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_420px] gap-6 items-start">
         <div className="space-y-4">
           <Card>
@@ -115,7 +117,7 @@ export function CotizacionFormulario({
                         />
 
                         <div className="text-right text-sm font-medium">
-                          {simbolo} {subtotalItem.toFixed(2)}
+                          {simbolo} {formatearMoneda(subtotalItem)}
                         </div>
 
                         <Button
@@ -196,15 +198,15 @@ export function CotizacionFormulario({
               <div className="pt-4 border-t space-y-1">
                 <div className="flex justify-between text-muted-foreground text-sm">
                   <span>Subtotal</span>
-                  <span>{simbolo} {funciones.calcularSubtotal().toFixed(2)}</span>
+                  <span>{simbolo} {formatearMoneda(funciones.calcularSubtotal())}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground text-sm">
                   <span>Descuentos Item</span>
-                  <span>{simbolo} {funciones.calcularTotalDescuento().toFixed(2)}</span>
+                  <span>{simbolo} {formatearMoneda(funciones.calcularTotalDescuento())}</span>
                 </div>
                 <div className="flex justify-between font-bold pt-2 border-t">
                   <span>Total Estimado</span>
-                  <span className="text-lg text-primary">{simbolo} {Math.max(0, funciones.calcularTotal() - descuentoGlobal).toFixed(2)}</span>
+                  <span className="text-lg text-primary">{simbolo} {formatearMoneda(Math.max(0, funciones.calcularTotal() - descuentoGlobal))}</span>
                 </div>
               </div>
             )}

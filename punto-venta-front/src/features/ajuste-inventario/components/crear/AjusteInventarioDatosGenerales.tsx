@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -86,7 +87,7 @@ export function AjusteInventarioDatosGenerales({ form, resumen, enviando, onCanc
           </div>
           <div className="flex justify-between font-semibold text-base pt-2">
             <span>Valor perdido (costo)</span>
-            <span>{simbolo} {resumen.valorPerdido.toFixed(2)}</span>
+            <span>{simbolo} {formatearMoneda(resumen.valorPerdido)}</span>
           </div>
         </div>
 

@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { ShoppingBag } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
@@ -40,12 +41,12 @@ export function ComprobanteDetalleProductos({ detalles }: Props) {
                       {detalle.producto?.nombre || "Producto"}
                     </p>
                     <span className="font-extrabold text-sm text-primary shrink-0">
-                      {simbolo} {Number(detalle.subtotal).toFixed(2)}
+                      {simbolo} {formatearMoneda(detalle.subtotal)}
                     </span>
                   </div>
                   <div className="flex flex-wrap justify-between items-center text-xs text-muted-foreground gap-1 pt-0.5">
                     <span className="font-medium text-foreground">
-                      {detalle.cantidad} {unidadAbrev} × {simbolo} {Number(detalle.precio_unitario).toFixed(2)}
+                      {detalle.cantidad} {unidadAbrev} × {simbolo} {formatearMoneda(detalle.precio_unitario)}
                     </span>
                     {detalle.producto?.codigo_barras && (
                       <span className="text-[11px] bg-muted px-1.5 py-0.5 rounded text-foreground/80">
@@ -96,10 +97,10 @@ export function ComprobanteDetalleProductos({ detalles }: Props) {
                         )}
                       </div>
                       <div className="text-right text-sm font-semibold text-foreground">
-                        {simbolo} {Number(detalle.precio_unitario).toFixed(2)}
+                        {simbolo} {formatearMoneda(detalle.precio_unitario)}
                       </div>
                       <div className="text-right text-sm font-bold text-foreground">
-                        {simbolo} {Number(detalle.subtotal).toFixed(2)}
+                        {simbolo} {formatearMoneda(detalle.subtotal)}
                       </div>
                     </div>
                   );

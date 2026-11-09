@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { CreditCard } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -28,7 +29,7 @@ export function ComprobanteDetallePagos({ pagos }: Props) {
                 </Badge>
               </div>
               <span className="font-bold text-sm text-foreground">
-                {simbolo} {Number(pago.monto).toFixed(2)}
+                {simbolo} {formatearMoneda(pago.monto)}
               </span>
             </div>
           ))

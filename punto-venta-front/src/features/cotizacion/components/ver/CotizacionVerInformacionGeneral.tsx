@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
@@ -43,15 +44,15 @@ export function CotizacionVerInformacionGeneral({ cotizacion }: Props) {
         <div className="pt-4 border-t space-y-1">
           <div className="flex justify-between text-muted-foreground text-sm">
             <span>Subtotal</span>
-            <span>{simbolo} {Number(cotizacion.subtotal ?? 0).toFixed(2)}</span>
+            <span>{simbolo} {formatearMoneda(cotizacion.subtotal ?? 0)}</span>
           </div>
           <div className="flex justify-between text-muted-foreground text-sm">
             <span>Descuento Global</span>
-            <span>{simbolo} {Number(cotizacion.descuento ?? 0).toFixed(2)}</span>
+            <span>{simbolo} {formatearMoneda(cotizacion.descuento ?? 0)}</span>
           </div>
           <div className="flex justify-between font-semibold text-base pt-2 text-primary">
             <span>Total</span>
-            <span>{simbolo} {Number(cotizacion.total ?? 0).toFixed(2)}</span>
+            <span>{simbolo} {formatearMoneda(cotizacion.total ?? 0)}</span>
           </div>
         </div>
       </CardContent>

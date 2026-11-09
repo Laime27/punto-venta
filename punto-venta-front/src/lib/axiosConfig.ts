@@ -1,5 +1,5 @@
 import axiosLib from "axios";
-import { getToken, removeToken } from "@/lib/cookie";
+import { getToken, removeToken, renovarToken } from "@/lib/cookie";
 
 const axios = axiosLib.create({
   baseURL: import.meta.env.VITE_API_URL,
@@ -15,7 +15,10 @@ axios.interceptors.request.use((config) => {
 });
 
 axios.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    renovarToken();
+    return response;
+  },
   (error) => {
     if (error?.response?.status === 401) {
       removeToken();

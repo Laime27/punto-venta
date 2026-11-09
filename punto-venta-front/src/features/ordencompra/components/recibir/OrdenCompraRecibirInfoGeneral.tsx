@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
@@ -44,11 +45,11 @@ export function OrdenCompraRecibirInfoGeneral({ ordenCompra, totalRealCalculado 
         <div className="pt-4 border-t space-y-1">
           <div className="flex justify-between text-muted-foreground text-sm">
             <span>Total Estimado</span>
-            <span>{simbolo} {Number(ordenCompra.total_estimado ?? 0).toFixed(2)}</span>
+            <span>{simbolo} {formatearMoneda(ordenCompra.total_estimado ?? 0)}</span>
           </div>
           <div className="flex justify-between font-semibold text-base pt-2 text-primary">
             <span>Total Real</span>
-            <span>{simbolo} {totalRealCalculado.toFixed(2)}</span>
+            <span>{simbolo} {formatearMoneda(totalRealCalculado)}</span>
           </div>
         </div>
       </CardContent>

@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 import { toast } from "sonner"
@@ -7,6 +8,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
+
+export function evitarEnvioConEnter(evento: KeyboardEvent<HTMLElement>) {
+  if (evento.key === "Enter" && evento.target instanceof HTMLInputElement) evento.preventDefault();
+}
 
 export function esNumeroDecimalValido(valor: string): boolean {
   return valor === "" || /^\d*\.?\d*$/.test(valor);

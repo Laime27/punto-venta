@@ -5,8 +5,6 @@ export type ReporteId = "ventas" | "productos" | "cuentas-por-cobrar" | "inventa
 
 export type FormatoExportacion = "pdf" | "excel";
 
-export type PeriodoId = "hoy" | "7dias" | "mes" | "mes-anterior" | "anio";
-
 export interface FiltrosDisponibles {
   fechas?: boolean;
   vendedor?: boolean;

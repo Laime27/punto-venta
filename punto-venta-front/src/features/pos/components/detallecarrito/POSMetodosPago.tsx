@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Button } from "@/components/ui/button"
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook"
 import { Input } from "@/components/ui/input"
@@ -97,7 +98,7 @@ export function POSMetodosPago({
               </span>
               <div className="flex items-center gap-3">
                 <span className="text-sm font-bold text-foreground">
-                  {simbolo} {pago.monto.toFixed(2)}
+                  {simbolo} {formatearMoneda(pago.monto)}
                 </span>
                 <button
                   onClick={() => eliminarPago(pago.id)}

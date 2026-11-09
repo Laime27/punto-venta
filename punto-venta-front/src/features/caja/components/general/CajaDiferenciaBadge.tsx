@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 
@@ -22,7 +23,7 @@ export function CajaDiferenciaBadge({ diferencia, mostrarEtiqueta = false }: Pro
   return (
     <Badge variant="outline" className={`font-bold text-xs px-2.5 py-0.5 whitespace-nowrap ${className}`}>
       {mostrarEtiqueta && `${etiqueta}: `}
-      {simbolo} {valor.toFixed(2)}
+      {simbolo} {formatearMoneda(valor)}
     </Badge>
   );
 }

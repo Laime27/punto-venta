@@ -1,3 +1,5 @@
+import { evitarEnvioConEnter } from "@/lib/utils";
+import { formatearMoneda } from "@/lib/utils";
 import { Controller } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { PackageOpen, Trash2 } from "lucide-react";
@@ -41,7 +43,7 @@ export function OrdenCompraFormulario({
   const navigate = useNavigate();
 
   return (
-    <form onSubmit={funciones.onSubmit}>
+    <form onSubmit={funciones.onSubmit} onKeyDown={evitarEnvioConEnter}>
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_420px] gap-6 items-start">
         <div className="space-y-4">
           <Card>
@@ -98,7 +100,7 @@ export function OrdenCompraFormulario({
                       />
 
                       <div className="text-right text-sm font-medium">
-                        {simbolo} {(detalle.cantidad_pedida * detalle.precio_unitario).toFixed(2)}
+                        {simbolo} {formatearMoneda(detalle.cantidad_pedida * detalle.precio_unitario)}
                       </div>
 
                       <Button
@@ -122,7 +124,7 @@ export function OrdenCompraFormulario({
                   </span>
                   <div className="text-right">
                     <span className="text-xs text-muted-foreground">Total estimado</span>
-                    <p className="text-lg font-bold">{simbolo} {funciones.calcularTotal().toFixed(2)}</p>
+                    <p className="text-lg font-bold">{simbolo} {formatearMoneda(funciones.calcularTotal())}</p>
                   </div>
                 </div>
               )}

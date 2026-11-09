@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { PackageOpen } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -48,10 +49,10 @@ export function OrdenCompraVerDetalles({ detalles }: Props) {
                   </span>
                 </TableCell>
                 <TableCell className="text-center text-muted-foreground">
-                  {simbolo} {Number(detalle.precio_unitario).toFixed(2)}
+                  {simbolo} {formatearMoneda(detalle.precio_unitario)}
                 </TableCell>
                 <TableCell className="text-right font-medium">
-                  {simbolo} {(detalle.cantidad_pedida * Number(detalle.precio_unitario)).toFixed(2)}
+                  {simbolo} {formatearMoneda(detalle.cantidad_pedida * Number(detalle.precio_unitario))}
                 </TableCell>
               </TableRow>
             ))}

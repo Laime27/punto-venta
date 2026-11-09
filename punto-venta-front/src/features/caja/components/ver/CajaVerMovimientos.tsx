@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -87,7 +88,7 @@ export function CajaVerMovimientos({ movimientos, tipo, onTipoChange }: Props) {
                           esIngreso ? "text-emerald-600" : "text-destructive"
                         }`}
                       >
-                        {esIngreso ? "+" : "−"} {simbolo} {Number(mov.monto).toFixed(2)}
+                        {esIngreso ? "+" : "−"} {simbolo} {formatearMoneda(mov.monto)}
                       </TableCell>
                     </TableRow>
                   );

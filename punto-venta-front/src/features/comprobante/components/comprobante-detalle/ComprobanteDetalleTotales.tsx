@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { ReceiptText } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
@@ -23,25 +24,25 @@ export function ComprobanteDetalleTotales({ comprobante }: Props) {
       <div className="space-y-2.5 pt-1">
         <div className="flex justify-between text-sm font-semibold text-foreground">
           <span>Subtotal</span>
-          <span>{simbolo} {Number(comprobante.subtotal || 0).toFixed(2)}</span>
+          <span>{simbolo} {formatearMoneda(comprobante.subtotal || 0)}</span>
         </div>
        
         {tieneDescuento && (
           <div className="flex justify-between text-sm font-semibold text-foreground">
             <span>Descuento</span>
-            <span>-{simbolo} {Number(comprobante.descuento || 0).toFixed(2)}</span>
+            <span>-{simbolo} {formatearMoneda(comprobante.descuento || 0)}</span>
           </div>
         )}
         <div className="flex justify-between font-extrabold text-xl pt-2 border-t text-foreground">
           <span>Total</span>
           <span className="text-primary">
-            {simbolo} {Number(comprobante.total || 0).toFixed(2)}
+            {simbolo} {formatearMoneda(comprobante.total || 0)}
           </span>
         </div>
         {totalCreditoPendiente > 0 && (
           <div className="flex justify-between text-sm font-bold text-amber-900 bg-amber-100/70 p-2 rounded border border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800">
             <span>Saldo Pendiente</span>
-            <span>{simbolo} {totalCreditoPendiente.toFixed(2)}</span>
+            <span>{simbolo} {formatearMoneda(totalCreditoPendiente)}</span>
           </div>
         )}
       </div>

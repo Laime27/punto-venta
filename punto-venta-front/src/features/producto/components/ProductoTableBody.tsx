@@ -75,14 +75,14 @@ export function ProductoTableBody({
             {producto.categoria?.nombre ?? ""}
           </TableCell>
           <Puede permiso="producto.ver_costo">
-            <TableCell className="font-medium">
+            <TableCell className="whitespace-nowrap font-medium">
               {simbolo} {formatearMoneda(producto.precio_compra)}
             </TableCell>
           </Puede>
-          <TableCell className="font-medium">
+          <TableCell className="whitespace-nowrap font-medium">
             {simbolo} {formatearMoneda(producto.precio_mayoreo)}
           </TableCell>
-          <TableCell className="font-medium">
+          <TableCell className="whitespace-nowrap font-medium">
             {simbolo} {formatearMoneda(producto.precio_venta)}
           </TableCell>
           <TableCell>

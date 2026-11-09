@@ -1,7 +1,8 @@
-import { Search, RotateCcw, Calendar, CheckCircle2, CalendarDays, User, CreditCard } from "lucide-react";
+import { Search, RotateCcw, CheckCircle2, User, CreditCard } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { FiltroPeriodo } from "@/components/FiltroPeriodo";
 import {
   Select,
   SelectContent,
@@ -30,19 +31,13 @@ export function ComprobanteFilters({
   onLimpiar,
 }: Props) {
   const {
-    periodo,
     estados,
     formasPago,
-    periodos,
     tieneFiltrosActivos,
-    aplicarPeriodo,
-    cambiarFechaInicio,
-    cambiarFechaFin,
     handleLimpiar,
   } = useComprobanteFilters({
     search,
     filtros,
-    setFiltros,
     onLimpiar,
   });
 
@@ -142,50 +137,11 @@ export function ComprobanteFilters({
         />
       </div>
 
-      <div className="space-y-1.5 w-full sm:w-[150px]">
-        <Label className="text-sm font-bold text-foreground flex items-center gap-1.5">
-          <CalendarDays className="h-4 w-4" />
-          Período
-        </Label>
-        <Select value={periodo} onValueChange={aplicarPeriodo}>
-          <SelectTrigger className="h-10 text-sm font-medium text-foreground">
-            <SelectValue placeholder="Período" />
-          </SelectTrigger>
-          <SelectContent>
-            {periodos.map((item) => (
-              <SelectItem key={item.id} value={item.id} className="text-sm font-medium">
-                {item.nombre}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-1.5 w-full sm:w-[140px]">
-        <Label className="text-sm font-bold text-foreground flex items-center gap-1.5">
-          <Calendar className="h-4 w-4" />
-          Desde
-        </Label>
-        <Input
-          type="date"
-          value={filtros.fecha_inicio || ""}
-          onChange={(e) => cambiarFechaInicio(e.target.value)}
-          className="h-10 text-sm font-medium text-foreground"
-        />
-      </div>
-
-      <div className="space-y-1.5 w-full sm:w-[140px]">
-        <Label className="text-sm font-bold text-foreground flex items-center gap-1.5">
-          <Calendar className="h-4 w-4" />
-          Hasta
-        </Label>
-        <Input
-          type="date"
-          value={filtros.fecha_fin || ""}
-          onChange={(e) => cambiarFechaFin(e.target.value)}
-          className="h-10 text-sm font-medium text-foreground"
-        />
-      </div>
+      <FiltroPeriodo
+        fechaInicio={filtros.fecha_inicio ?? ""}
+        fechaFin={filtros.fecha_fin ?? ""}
+        onCambiar={setFiltros}
+      />
 
       {tieneFiltrosActivos && (
         <div className="shrink-0">

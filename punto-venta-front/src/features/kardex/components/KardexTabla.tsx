@@ -1,3 +1,4 @@
+import { TextoExpandible } from "@/components/TextoExpandible";
 import { History, Loader2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -94,8 +95,8 @@ export function KardexTabla({ movimientos, isLoading, hayFiltros, paginacion }: 
                   <TableCell className="text-right font-semibold text-emerald-600">{esEntrada ? `+${cantidad}` : ""}</TableCell>
                   <TableCell className="text-right font-semibold text-red-600">{esEntrada ? "" : `-${cantidad}`}</TableCell>
                   <TableCell className="text-right font-bold">{Number(movimiento.stock_actual)}</TableCell>
-                  <TableCell className="max-w-[260px] truncate text-sm text-muted-foreground" title={movimiento.observacion ?? ""}>
-                    {movimiento.observacion ?? ""}
+                  <TableCell className="align-top text-sm text-muted-foreground">
+                    {movimiento.observacion && <TextoExpandible texto={movimiento.observacion} className="w-[260px]" />}
                   </TableCell>
                 </TableRow>
               );

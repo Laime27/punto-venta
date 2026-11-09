@@ -5,10 +5,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 import DashboardSidebar from "@/layout/sidebar";
 import DashboardHeader from "@/layout/header";
+import { useAvisoServidorReiniciado } from "@/layout/hooks/useAvisoServidorReiniciado";
+import { AvisoActualizacion } from "@/features/actualizacion/components/AvisoActualizacion";
 
 import { Outlet } from "react-router-dom";
 
 export default function CategoriaPageDashboard() {
+  useAvisoServidorReiniciado();
+
   return (
     <TooltipProvider delayDuration={0}>
       <SidebarProvider className=" bg-background">
@@ -21,6 +25,7 @@ export default function CategoriaPageDashboard() {
             <Outlet />
           </main>
         </div>
+        <AvisoActualizacion />
       </SidebarProvider>
     </TooltipProvider>
   );

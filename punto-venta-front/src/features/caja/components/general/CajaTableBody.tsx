@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 import { Eye, Lock, PlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -55,13 +56,13 @@ export function CajaTableBody({ isLoading, cajas }: Props) {
           <TableCell className="text-sm font-medium">{caja.abierto_por?.name ?? "-"}</TableCell>
           <TableCell className="text-sm font-medium">{caja.cerrado_por?.name ?? "-"}</TableCell>
           <TableCell className="text-right text-sm whitespace-nowrap">
-            {simbolo} {Number(caja.monto_apertura).toFixed(2)}
+            {simbolo} {formatearMoneda(caja.monto_apertura)}
           </TableCell>
           <TableCell className="text-right text-sm whitespace-nowrap">
-            {caja.saldo_teorico !== null ? `${simbolo} ${Number(caja.saldo_teorico).toFixed(2)}` : "-"}
+            {caja.saldo_teorico !== null ? `${simbolo} ${formatearMoneda(caja.saldo_teorico)}` : "-"}
           </TableCell>
           <TableCell className="text-right text-sm font-bold whitespace-nowrap">
-            {caja.monto_real !== null ? `${simbolo} ${Number(caja.monto_real).toFixed(2)}` : "-"}
+            {caja.monto_real !== null ? `${simbolo} ${formatearMoneda(caja.monto_real)}` : "-"}
           </TableCell>
           <TableCell className="text-center">
             <CajaDiferenciaBadge diferencia={caja.diferencia} />

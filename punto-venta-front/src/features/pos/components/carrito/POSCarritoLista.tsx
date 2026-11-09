@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { ShoppingCart, Trash2, Minus, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook"
@@ -61,7 +62,7 @@ export function POSCarritoLista() {
           <div className="col-span-2 flex items-center justify-center text-sm font-medium">
             {item.es_cotizado ? (
               <span className="font-semibold" title="Precio fijo de la cotización">
-                {simbolo} {item.precio_usado.toFixed(2)}
+                {simbolo} {formatearMoneda(item.precio_usado)}
               </span>
             ) : item.precio_mayoreo != null ? (
               <Select
@@ -80,17 +81,17 @@ export function POSCarritoLista() {
                 <SelectContent>
                   <SelectGroup>
                     <SelectItem key="venta" value="venta">
-                      {simbolo} {Number(item.precio_venta).toFixed(2)}
+                      {simbolo} {formatearMoneda(item.precio_venta)}
                     </SelectItem>
                     <SelectItem key="mayoreo" value="mayoreo">
-                      {simbolo} {Number(item.precio_mayoreo).toFixed(2)} (May.)
+                      {simbolo} {formatearMoneda(item.precio_mayoreo)} (May.)
                     </SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
             ) : (
               <span>
-                {simbolo} {Number(item.precio_usado || item.precio_venta).toFixed(2)}
+                {simbolo} {formatearMoneda(item.precio_usado || item.precio_venta)}
               </span>
             )}
           </div>
@@ -128,7 +129,7 @@ export function POSCarritoLista() {
 
           <div className="col-span-2 flex items-center justify-end pr-2">
             <span className="font-bold ">
-              {simbolo} {item.subtotal.toFixed(2)}
+              {simbolo} {formatearMoneda(item.subtotal)}
             </span>
           </div>
           

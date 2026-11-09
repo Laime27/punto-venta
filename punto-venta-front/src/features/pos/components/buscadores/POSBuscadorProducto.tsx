@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Search, PackageOpen, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
@@ -69,7 +70,7 @@ export function POSBuscadorProducto() {
                   </span>
                   {Number(producto.precio_mayoreo) > 0 && (
                     <span className="text-[10px] text-muted-foreground">
-                      Mayoreo: {simbolo} {Number(producto.precio_mayoreo).toFixed(2)}
+                      Mayoreo: {simbolo} {formatearMoneda(producto.precio_mayoreo)}
                     </span>
                   )}
                 </div>
@@ -78,7 +79,7 @@ export function POSBuscadorProducto() {
             
             <div className="text-right shrink-0 flex flex-col items-end">
               <div className="font-bold  text-base">
-                {simbolo} {Number(producto.precio_venta).toFixed(2)}
+                {simbolo} {formatearMoneda(producto.precio_venta)}
               </div>
                 <Badge variant="outline" className={`text-[12px] font-bold ${producto.stock > 0 ? "bg-green-500 text-white" : "bg-red-500 text-white"}`}>
                   Stock: {producto.stock}

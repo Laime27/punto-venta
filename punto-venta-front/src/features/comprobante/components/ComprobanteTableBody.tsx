@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -68,7 +69,7 @@ export function ComprobanteTableBody({
     <TableBody>
       {comprobantes.map((comprobante, index) => {
         const indice = (pagina - 1) * perPage + index + 1;
-        const totalNumero = Number(comprobante.total || 0).toFixed(2);
+        const totalNumero = formatearMoneda(comprobante.total);
         const esAnulado = comprobante.estado === "anulado";
         const esCredito = comprobante.forma_pago === "credito";
 

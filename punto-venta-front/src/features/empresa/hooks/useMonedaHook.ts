@@ -1,4 +1,5 @@
 import { SIMBOLO_MONEDA_DEFAULT } from "@/lib/constants";
+import { formatearMoneda } from "@/lib/utils";
 import { useEmpresaHook } from "./useEmpresaHook";
 
 export const useMonedaHook = () => {
@@ -6,7 +7,7 @@ export const useMonedaHook = () => {
   const simbolo = empresa?.moneda_simbolo ?? SIMBOLO_MONEDA_DEFAULT;
 
   const formatearMonto = (valor: number | string | null | undefined) =>
-    `${simbolo} ${Number(valor ?? 0).toFixed(2)}`;
+    `${simbolo} ${formatearMoneda(valor)}`;
 
   return {
     simbolo,

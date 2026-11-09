@@ -72,10 +72,10 @@ export function ProductoTable() {
                   <TableHead>Producto</TableHead>
                   <TableHead>Categoría</TableHead>
                   <Puede permiso="producto.ver_costo">
-                    <TableHead>P. Costo</TableHead>
+                    <TableHead className="whitespace-nowrap">P. Costo</TableHead>
                   </Puede>
-                  <TableHead>P. Costo x Mayor</TableHead>
-                  <TableHead>P. Venta</TableHead>
+                  <TableHead className="whitespace-nowrap">P. Mayoreo</TableHead>
+                  <TableHead className="whitespace-nowrap">P. Venta</TableHead>
                   <TableHead>Stock</TableHead>
                   <TableHead>En Venta</TableHead>
                   <TableHead className="w-28">Acciones</TableHead>

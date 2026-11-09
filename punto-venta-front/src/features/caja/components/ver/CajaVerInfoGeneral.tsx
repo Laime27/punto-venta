@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import { CajaDiferenciaBadge } from "../general/CajaDiferenciaBadge";
@@ -15,7 +16,7 @@ export function CajaVerInfoGeneral({ caja, resumen }: Props) {
     { etiqueta: "Fecha apertura", valor: caja.fecha_apertura },
     { etiqueta: "Cerrado por", valor: caja.cerrado_por?.name ?? "-" },
     { etiqueta: "Fecha cierre", valor: caja.fecha_cierre ?? "-" },
-    { etiqueta: "Monto real", valor: caja.monto_real !== null ? `${simbolo} ${Number(caja.monto_real).toFixed(2)}` : "-" },
+    { etiqueta: "Monto real", valor: caja.monto_real !== null ? `${simbolo} ${formatearMoneda(caja.monto_real)}` : "-" },
   ];
 
   return (
@@ -51,15 +52,15 @@ export function CajaVerInfoGeneral({ caja, resumen }: Props) {
         <CardContent className="space-y-2.5 text-sm">
           <div className="flex justify-between">
             <span className="text-muted-foreground">Total ({resumen.ventas.cantidad_comprobantes} comprobantes)</span>
-            <span className="font-bold">{simbolo} {resumen.ventas.total.toFixed(2)}</span>
+            <span className="font-bold">{simbolo} {formatearMoneda(resumen.ventas.total)}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Contado</span>
-            <span className="font-semibold">{simbolo} {resumen.ventas.contado.toFixed(2)}</span>
+            <span className="font-semibold">{simbolo} {formatearMoneda(resumen.ventas.contado)}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Crédito</span>
-            <span className="font-semibold">{simbolo} {resumen.ventas.credito.toFixed(2)}</span>
+            <span className="font-semibold">{simbolo} {formatearMoneda(resumen.ventas.credito)}</span>
           </div>
 
           <p className="pt-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
@@ -73,7 +74,7 @@ export function CajaVerInfoGeneral({ caja, resumen }: Props) {
                 <span className="text-muted-foreground">
                   {metodo.nombre} ({metodo.tipo})
                 </span>
-                <span className="font-semibold">{simbolo} {metodo.total.toFixed(2)}</span>
+                <span className="font-semibold">{simbolo} {formatearMoneda(metodo.total)}</span>
               </div>
             ))
           )}

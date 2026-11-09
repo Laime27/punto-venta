@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import {
   ArrowDownCircle,
   ArrowUpCircle,
@@ -43,7 +44,7 @@ export function CajaVerResumen({ resumen }: Props) {
                 <Icono className="h-4 w-4" />
               </div>
               <p className="text-lg sm:text-xl font-black text-foreground">
-                {simbolo} {monto.toFixed(2)}
+                {simbolo} {formatearMoneda(monto)}
               </p>
               {detalle && <p className="text-xs font-medium text-muted-foreground">{detalle}</p>}
             </CardContent>
@@ -60,7 +61,7 @@ export function CajaVerResumen({ resumen }: Props) {
           </div>
         </div>
         <p className="text-2xl sm:text-3xl font-black text-primary whitespace-nowrap">
-          {simbolo} {resumen.saldo_teorico.toFixed(2)}
+          {simbolo} {formatearMoneda(resumen.saldo_teorico)}
         </p>
       </div>
     </div>

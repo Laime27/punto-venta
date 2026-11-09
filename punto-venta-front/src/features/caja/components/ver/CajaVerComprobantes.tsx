@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -59,12 +60,12 @@ export function CajaVerComprobantes({ comprobantes }: Props) {
                     <TableCell className="text-xs text-muted-foreground">
                       {comprobante.pagos?.length
                         ? comprobante.pagos
-                            .map((p) => `${p.metodo_pago?.nombre ?? "-"}: ${simbolo} ${Number(p.monto).toFixed(2)}`)
+                            .map((p) => `${p.metodo_pago?.nombre ?? "-"}: ${simbolo} ${formatearMoneda(p.monto)}`)
                             .join(" · ")
                         : "-"}
                     </TableCell>
                     <TableCell className="text-right text-sm font-bold whitespace-nowrap">
-                      {simbolo} {Number(comprobante.total).toFixed(2)}
+                      {simbolo} {formatearMoneda(comprobante.total)}
                     </TableCell>
                     <TableCell className="text-center">
                       <ComprobanteEstadoBadge estado={comprobante.estado} />

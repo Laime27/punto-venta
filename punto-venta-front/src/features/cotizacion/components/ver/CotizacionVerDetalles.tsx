@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import type { CotizacionDetalleType } from "../../types/CotizacionType";
@@ -27,9 +28,9 @@ export function CotizacionVerDetalles({ detalles }: Props) {
               <div key={d.id} className="grid grid-cols-[1fr_80px_100px_100px_100px] gap-2 px-4 py-3 items-center text-sm">
                 <div className="font-medium truncate">{d.producto?.nombre}</div>
                 <div className="text-center">{d.cantidad}</div>
-                <div className="text-center">{simbolo} {Number(d.precio_unitario).toFixed(2)}</div>
-                <div className="text-center">{simbolo} {Number(d.descuento_unitario ?? 0).toFixed(2)}</div>
-                <div className="text-right font-medium">{simbolo} {Number(d.subtotal ?? 0).toFixed(2)}</div>
+                <div className="text-center">{simbolo} {formatearMoneda(d.precio_unitario)}</div>
+                <div className="text-center">{simbolo} {formatearMoneda(d.descuento_unitario ?? 0)}</div>
+                <div className="text-right font-medium">{simbolo} {formatearMoneda(d.subtotal ?? 0)}</div>
               </div>
             ))}
           </div>

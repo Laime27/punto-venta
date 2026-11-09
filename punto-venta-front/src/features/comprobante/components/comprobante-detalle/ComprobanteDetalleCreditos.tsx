@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { CalendarClock } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
@@ -44,14 +45,14 @@ export function ComprobanteDetalleCreditos({
               <div className="text-right">
                 <span className="text-muted-foreground block text-[11px]">Monto</span>
                 <span className="font-bold text-foreground">
-                  {simbolo} {Number(cuota.monto).toFixed(2)}
+                  {simbolo} {formatearMoneda(cuota.monto)}
                 </span>
               </div>
             </div>
             <div className="flex justify-between items-center text-xs pt-1 border-t border-dashed">
               <span className="text-muted-foreground">Saldo Pendiente:</span>
               <span className="font-extrabold text-foreground">
-                {simbolo} {Number(cuota.saldo_pendiente).toFixed(2)}
+                {simbolo} {formatearMoneda(cuota.saldo_pendiente)}
               </span>
             </div>
           </div>
@@ -81,10 +82,10 @@ export function ComprobanteDetalleCreditos({
                   {cuota.fecha}
                 </div>
                 <div className="text-right font-bold text-foreground">
-                  {simbolo} {Number(cuota.monto).toFixed(2)}
+                  {simbolo} {formatearMoneda(cuota.monto)}
                 </div>
                 <div className="text-right font-extrabold text-foreground">
-                  {simbolo} {Number(cuota.saldo_pendiente).toFixed(2)}
+                  {simbolo} {formatearMoneda(cuota.saldo_pendiente)}
                 </div>
                 <div className="text-center">
                   <ComprobanteEstadoBadge estado={cuota.estado || ""} />

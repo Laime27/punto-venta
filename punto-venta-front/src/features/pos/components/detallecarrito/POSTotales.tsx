@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 
@@ -26,7 +27,7 @@ export function POSTotales({ totalsHook }: POSTotalesProps) {
       <div className="space-y-2 border-b border-muted/50 pb-3">
         <div className="flex justify-between items-center">
           <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Subtotal</span>
-          <span className="text-sm font-bold">{simbolo} {subtotal.toFixed(2)}</span>
+          <span className="text-sm font-bold">{simbolo} {formatearMoneda(subtotal)}</span>
         </div>
         
         <div className="flex justify-between items-center">
@@ -45,18 +46,18 @@ export function POSTotales({ totalsHook }: POSTotalesProps) {
 
         <div className="flex justify-between items-center pt-1">
           <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Total a Cobrar</span>
-          <span className="text-sm font-bold text-primary">{simbolo} {totalCobrar.toFixed(2)}</span>
+          <span className="text-sm font-bold text-primary">{simbolo} {formatearMoneda(totalCobrar)}</span>
         </div>
       </div>
 
       <div className="flex justify-between">
         <div>
           <div className="text-[10px] text-muted-foreground mb-1 uppercase font-semibold">POR PAGAR</div>
-          <div className=" font-bold text-sm">{simbolo} {porPagar.toFixed(2)}</div>
+          <div className=" font-bold text-sm">{simbolo} {formatearMoneda(porPagar)}</div>
         </div>
         <div className="text-right">
           <div className="text-[10px] text-muted-foreground mb-1 uppercase font-semibold">VUELTO</div>
-          <div className=" font-bold text-sm">{simbolo} {vuelto.toFixed(2)}</div>
+          <div className=" font-bold text-sm">{simbolo} {formatearMoneda(vuelto)}</div>
         </div>
       </div>
     </div>

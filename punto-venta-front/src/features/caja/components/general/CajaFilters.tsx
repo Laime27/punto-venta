@@ -1,6 +1,6 @@
-import { Calendar, CheckCircle2, RotateCcw } from "lucide-react";
+import { CheckCircle2, RotateCcw } from "lucide-react";
+import { FiltroPeriodo } from "@/components/FiltroPeriodo";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -48,31 +48,11 @@ export function CajaFilters({ filtros }: Props) {
         </Select>
       </div>
 
-      <div className="space-y-1.5 w-full sm:w-[160px]">
-        <Label className="text-sm font-bold text-foreground flex items-center gap-1.5">
-          <Calendar className="h-4 w-4" />
-          Desde
-        </Label>
-        <Input
-          type="date"
-          value={valores.fecha_inicio}
-          onChange={(e) => cambiarFiltros({ fecha_inicio: e.target.value })}
-          className="h-10 text-sm font-medium text-foreground"
-        />
-      </div>
-
-      <div className="space-y-1.5 w-full sm:w-[160px]">
-        <Label className="text-sm font-bold text-foreground flex items-center gap-1.5">
-          <Calendar className="h-4 w-4" />
-          Hasta
-        </Label>
-        <Input
-          type="date"
-          value={valores.fecha_fin}
-          onChange={(e) => cambiarFiltros({ fecha_fin: e.target.value })}
-          className="h-10 text-sm font-medium text-foreground"
-        />
-      </div>
+      <FiltroPeriodo
+        fechaInicio={valores.fecha_inicio}
+        fechaFin={valores.fecha_fin}
+        onCambiar={cambiarFiltros}
+      />
 
       {tieneFiltrosActivos && (
         <Button

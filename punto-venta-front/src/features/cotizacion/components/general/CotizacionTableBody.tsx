@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Eye, Pencil, ArrowRightLeft, FileText, ShoppingCart } from "lucide-react";
@@ -58,7 +59,7 @@ export function CotizacionTableBody({ isLoading, cotizaciones, page }: Props) {
             <TableCell>{cotizacion.cliente?.nombre ? `${cotizacion.cliente.nombre}` : "-"}</TableCell>
             <TableCell>{cotizacion.fecha_emision ? cotizacion.fecha_emision.split("T")[0] : "-"}</TableCell>
             <TableCell>{cotizacion.fecha_vencimiento ? cotizacion.fecha_vencimiento.split("T")[0] : "-"}</TableCell>
-            <TableCell>{simbolo} {Number(cotizacion.total ?? 0).toFixed(2)}</TableCell>
+            <TableCell>{simbolo} {formatearMoneda(cotizacion.total ?? 0)}</TableCell>
             <TableCell>
               <CotizacionEstadoBadge estado={cotizacion.estado} />
               {cotizacion.comprobante && (

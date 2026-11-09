@@ -1,7 +1,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod actualizacion;
 mod archivos;
 mod backend;
+mod vigilancia;
 
 use std::sync::Mutex;
 use std::thread;
@@ -26,6 +28,7 @@ fn arrancar(app: AppHandle) {
     match backend::iniciar(&app) {
         Ok(backend) => {
             *app.state::<BackendActivo>().0.lock().unwrap() = Some(backend);
+            vigilancia::iniciar(app.clone());
             mostrar_sistema(&app);
         }
         Err(error) => {
@@ -42,8 +45,14 @@ fn arrancar(app: AppHandle) {
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(BackendActivo(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![archivos::guardar_archivo])
+        .manage(actualizacion::ActualizacionPendiente::default())
+        .invoke_handler(tauri::generate_handler![
+            archivos::guardar_archivo,
+            actualizacion::buscar_actualizacion,
+            actualizacion::instalar_actualizacion
+        ])
         .setup(|app| {
             let handle = app.handle().clone();
 

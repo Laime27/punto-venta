@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { CreditCard, Plus, X } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -51,7 +52,7 @@ export function ComprobanteAbonarMetodosPago({
           <span className="text-xs font-semibold text-muted-foreground">
             Saldo pendiente:{" "}
             <strong className="text-foreground">
-              {simbolo} {saldoRestante.toFixed(2)}
+              {simbolo} {formatearMoneda(saldoRestante)}
             </strong>
           </span>
         </div>
@@ -148,7 +149,7 @@ export function ComprobanteAbonarMetodosPago({
 
                   <div className="flex items-center gap-3">
                     <span className="font-black text-sm text-foreground">
-                      {simbolo} {pago.monto.toFixed(2)}
+                      {simbolo} {formatearMoneda(pago.monto)}
                     </span>
                     <Button
                       type="button"

@@ -2,6 +2,7 @@ import { isAxiosError } from "axios";
 
 export function getErrorMessage(error: unknown, fallback = "Ocurrió un error inesperado"): string {
   if (!isAxiosError(error)) return fallback;
+  if (!error.response) return "No se pudo conectar con el sistema. Intenta de nuevo en unos segundos.";
 
   const data = error.response?.data;
 

@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { CheckCircle2 } from "lucide-react";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import { CajaDiferenciaBadge } from "../general/CajaDiferenciaBadge";
@@ -24,15 +25,15 @@ export function CerrarCajaResultado({ resultado }: Props) {
       <div className="space-y-2 rounded-lg border bg-muted/30 p-3.5 text-sm">
         <div className="flex justify-between">
           <span className="text-muted-foreground">Total ventas</span>
-          <span className="font-semibold">{simbolo} {resumen.ventas.total.toFixed(2)}</span>
+          <span className="font-semibold">{simbolo} {formatearMoneda(resumen.ventas.total)}</span>
         </div>
         <div className="flex justify-between">
           <span className="text-muted-foreground">Saldo teórico</span>
-          <span className="font-semibold">{simbolo} {resumen.saldo_teorico.toFixed(2)}</span>
+          <span className="font-semibold">{simbolo} {formatearMoneda(resumen.saldo_teorico)}</span>
         </div>
         <div className="flex justify-between border-t pt-2 text-base font-black">
           <span>Efectivo contado</span>
-          <span>{simbolo} {resumen.monto_real.toFixed(2)}</span>
+          <span>{simbolo} {formatearMoneda(resumen.monto_real)}</span>
         </div>
       </div>
 

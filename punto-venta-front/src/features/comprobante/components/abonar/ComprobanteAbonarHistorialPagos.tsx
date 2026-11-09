@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { History, CheckCircle2 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -37,7 +38,7 @@ export function ComprobanteAbonarHistorialPagos({
             <CheckCircle2 className="h-4 w-4" /> Total Abonado Previo:
           </span>
           <span className="font-black text-sm text-emerald-700 dark:text-emerald-300">
-            {simbolo} {totalPagado.toFixed(2)}
+            {simbolo} {formatearMoneda(totalPagado)}
           </span>
         </div>
 
@@ -61,7 +62,7 @@ export function ComprobanteAbonarHistorialPagos({
                   </Badge>
                 </div>
                 <span className="font-extrabold text-sm text-foreground">
-                  {simbolo} {Number(pago.monto || 0).toFixed(2)}
+                  {simbolo} {formatearMoneda(pago.monto || 0)}
                 </span>
               </div>
             ))}

@@ -1,3 +1,4 @@
+import { evitarEnvioConEnter } from "@/lib/utils";
 import { useState, useRef, useEffect } from "react";
 import { Check, ChevronDown, Loader2, Search, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -123,6 +124,7 @@ export function MultiSearchableSelect({
               placeholder={searchPlaceholder}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={evitarEnvioConEnter}
               autoFocus
             />
           </div>

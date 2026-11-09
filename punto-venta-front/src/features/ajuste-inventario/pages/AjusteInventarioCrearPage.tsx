@@ -1,3 +1,4 @@
+import { evitarEnvioConEnter } from "@/lib/utils";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAjusteInventarioCrear } from "../hooks/crear/useAjusteInventarioCrear";
@@ -21,7 +22,7 @@ export function AjusteInventarioCrearPage() {
         </div>
       </div>
 
-      <form onSubmit={funciones.onSubmit}>
+      <form onSubmit={funciones.onSubmit} onKeyDown={evitarEnvioConEnter}>
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-6 items-start">
           <AjusteInventarioDetalles
             form={form}

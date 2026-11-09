@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   TrendingUp,
@@ -32,11 +33,11 @@ export function ComprobanteMetricasCards({ metricas, isLoading }: Props) {
     );
   }
 
-  const totalVentas = Number(metricas?.total_ventas || 0).toFixed(2);
-  const totalContado = Number(metricas?.total_contado || 0).toFixed(2);
-  const totalCredito = Number(metricas?.total_credito || 0).toFixed(2);
-  const totalPendiente = Number(metricas?.total_pendiente_cobro || 0).toFixed(2);
-  const montoAnulado = Number(metricas?.monto_anulado || 0).toFixed(2);
+  const totalVentas = formatearMoneda(metricas?.total_ventas);
+  const totalContado = formatearMoneda(metricas?.total_contado);
+  const totalCredito = formatearMoneda(metricas?.total_credito);
+  const totalPendiente = formatearMoneda(metricas?.total_pendiente_cobro);
+  const montoAnulado = formatearMoneda(metricas?.monto_anulado);
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">

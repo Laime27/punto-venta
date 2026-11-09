@@ -1,3 +1,4 @@
+import { formatearMoneda } from "@/lib/utils";
 import { CalendarClock, CheckCircle2 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -85,13 +86,13 @@ export function ComprobanteAbonarCuotas({
                   <div className="flex justify-between text-muted-foreground">
                     <span>Monto Original:</span>
                     <span className="font-bold text-foreground">
-                      {simbolo} {Number(cuota.monto).toFixed(2)}
+                      {simbolo} {formatearMoneda(cuota.monto)}
                     </span>
                   </div>
                   <div className="flex justify-between items-center pt-1.5 border-t border-dashed">
                     <span className="font-bold text-foreground">Saldo Pendiente:</span>
                     <span className={`font-black text-sm ${tieneSaldo ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground"}`}>
-                      {simbolo} {Number(cuota.saldo_pendiente).toFixed(2)}
+                      {simbolo} {formatearMoneda(cuota.saldo_pendiente)}
                     </span>
                   </div>
                 </div>
