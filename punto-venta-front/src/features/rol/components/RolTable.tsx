@@ -5,25 +5,24 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useRolListar } from "../hooks/useRolListar";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function RolTable() {
   const { roles, isLoading, confirmacion, funciones } = useRolListar();
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            Roles y permisos
-            <Badge>{roles.length}</Badge>
-          </h2>
-          <p className="text-sm text-muted-foreground">Define qué puede hacer cada tipo de usuario en el sistema.</p>
-        </div>
-        <Button onClick={funciones.crear} className="gap-2">
-          <Plus className="h-4 w-4" />
-          Nuevo rol
-        </Button>
-      </div>
+      <EncabezadoPagina
+        titulo="Roles y permisos"
+        total={roles.length}
+        descripcion="Define qué puede hacer cada tipo de usuario en el sistema."
+        acciones={
+          <Button onClick={funciones.crear} className="gap-2">
+            <Plus className="h-4 w-4" />
+            Nuevo rol
+          </Button>
+        }
+      />
 
       <Card>
         <CardContent className="p-0">

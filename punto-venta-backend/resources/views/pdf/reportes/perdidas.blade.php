@@ -13,26 +13,32 @@
     <div class="seccion">Pérdida por tipo de ajuste</div>
     @include('pdf.reportes.partials.barras', ['filas' => $datos['por_tipo'], 'etiqueta' => 'tipo', 'valor' => 'valor', 'color' => '#e34948'])
 
-    <div class="seccion">Detalle por producto</div>
+    <div class="seccion">Detalle de pérdidas</div>
     <table class="tabla">
         <thead>
             <tr>
+                <th>Fecha</th>
                 <th>Producto</th>
-                <th>Código</th>
+                <th>Tipo</th>
                 <th class="num">Unidades</th>
-                <th class="num">Valor</th>
+                <th class="num">Costo unit.</th>
+                <th class="num">Total perdido</th>
+                <th>Observación</th>
             </tr>
         </thead>
         <tbody>
-            @forelse($detalle as $producto)
+            @forelse($detalle as $fila)
                 <tr>
-                    <td>{{ $producto['nombre'] }}</td>
-                    <td>{{ $producto['codigo_barras'] }}</td>
-                    <td class="num">{{ number_format($producto['unidades'], 2) }}</td>
-                    <td class="num negativo">{{ $simbolo }} {{ number_format($producto['valor'], 2) }}</td>
+                    <td>{{ \Illuminate\Support\Carbon::parse($fila['fecha'])->format('d/m/Y') }}</td>
+                    <td>{{ $fila['nombre'] }}<br><small>{{ $fila['codigo_barras'] }}</small></td>
+                    <td>{{ $fila['tipo'] }}</td>
+                    <td class="num">{{ number_format($fila['unidades'], 2) }}</td>
+                    <td class="num">{{ $simbolo }} {{ number_format($fila['costo_unitario'], 2) }}</td>
+                    <td class="num negativo">{{ $simbolo }} {{ number_format($fila['total'], 2) }}</td>
+                    <td>{{ $fila['observacion'] }}</td>
                 </tr>
             @empty
-                <tr><td colspan="4" class="vacio">Sin pérdidas en el periodo.</td></tr>
+                <tr><td colspan="7" class="vacio">Sin pérdidas en el periodo.</td></tr>
             @endforelse
         </tbody>
     </table>

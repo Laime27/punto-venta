@@ -16,16 +16,23 @@ interface ImpresoraSelectProps {
   onChange: (valor: string) => void;
   opciones: ImpresoraOpcion[];
   refrescando: boolean;
+  agenteConectado: boolean;
   onRefrescar: () => void;
 }
 
-export function ImpresoraSelect({ id, valor, onChange, opciones, refrescando, onRefrescar }: ImpresoraSelectProps) {
+export function ImpresoraSelect({ id, valor, onChange, opciones, refrescando, agenteConectado, onRefrescar }: ImpresoraSelectProps) {
+  const placeholder = !agenteConectado
+    ? "Conecte primero el servicio de impresión"
+    : opciones.length
+      ? "Seleccione una impresora"
+      : "No hay impresoras instaladas en Windows";
+
   return (
     <div className="flex gap-2">
       {/* Radix dispara onValueChange("") al cambiar la lista de opciones; se ignora para no borrar la selección */}
-      <Select value={valor} onValueChange={(nuevoValor) => nuevoValor && onChange(nuevoValor)}>
+      <Select value={valor} onValueChange={(nuevoValor) => nuevoValor && onChange(nuevoValor)} disabled={!agenteConectado && !valor}>
         <SelectTrigger id={id} className="w-full">
-          <SelectValue placeholder={opciones.length ? "Seleccione una impresora" : "No hay impresoras disponibles"} />
+          <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>

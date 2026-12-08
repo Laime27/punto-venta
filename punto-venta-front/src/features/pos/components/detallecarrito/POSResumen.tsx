@@ -63,7 +63,7 @@ export function POSResumen() {
               porPagar={totalsHook.estado.porPagar}
               titulo="ADELANTO (OPCIONAL)"
             />
-            <POSCuotas cuotasHook={cuotasHook} />
+            <POSCuotas cuotasHook={cuotasHook} porPagar={totalsHook.estado.porPagar} />
           </>
         )}
 

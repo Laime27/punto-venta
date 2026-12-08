@@ -6,6 +6,7 @@ import { OrdenCompraVerDetalles } from "../components/ver/OrdenCompraVerDetalles
 import { OrdenCompraVerObservaciones } from "../components/ver/OrdenCompraVerObservaciones";
 import { OrdenCompraVerInfoGeneral } from "../components/ver/OrdenCompraVerInfoGeneral";
 import { OrdenCompraEstadoBadge } from "../components/general/OrdenCompraEstadoBadge";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function OrdenCompraVerPage() {
   const {
@@ -37,20 +38,12 @@ export function OrdenCompraVerPage() {
 
   return (
     <div className="p-6  mx-auto space-y-6">
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={volver}>
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
-        <div className="flex-1">
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight">Detalle de Orden de Compra</h1>
-            <OrdenCompraEstadoBadge estado={ordenCompra.estado} />
-          </div>
-          <p className="text-sm text-muted-foreground">
-            Revisión general de la orden creada.
-          </p>
-        </div>
-      </div>
+      <EncabezadoPagina
+        titulo="Detalle de Orden de Compra"
+        etiquetas={<OrdenCompraEstadoBadge estado={ordenCompra.estado} />}
+        descripcion="Revisión general de la orden creada."
+        onVolver={volver}
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="md:col-span-2 space-y-6">

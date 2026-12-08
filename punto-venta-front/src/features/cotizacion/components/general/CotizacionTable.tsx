@@ -8,12 +8,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { useCotizacionListar } from "../../hooks/general/useCotizacionListar";
 import { CotizacionTableBody } from "./CotizacionTableBody";
 import { Card, CardContent } from "@/components/ui/card";
 import { Puede } from "@/features/auth/components/Puede";
 import { CotizacionFilters } from "./CotizacionFilters";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function CotizacionTable() {
   const navigate = useNavigate();
@@ -21,22 +21,20 @@ export function CotizacionTable() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            Cotizaciones
-            <Badge>{data.total}</Badge>
-          </h2>
-        </div>
-        <Puede permiso="cotizacion.crear">
-          <Button onClick={() => navigate("/cotizacion/crear")} className="gap-2">
-            <Plus className="h-4 w-4" />
-            Nueva cotización
-          </Button>
-        </Puede>
-      </div>
-
-      <CotizacionFilters filtros={filtros} />
+      <EncabezadoPagina
+        titulo="Cotizaciones"
+        total={data.total}
+        acciones={
+          <Puede permiso="cotizacion.crear">
+            <Button onClick={() => navigate("/cotizacion/crear")} className="gap-2">
+              <Plus className="h-4 w-4" />
+              Nueva cotización
+            </Button>
+          </Puede>
+        }
+      >
+        <CotizacionFilters filtros={filtros} />
+      </EncabezadoPagina>
 
       <Card>
         <CardContent className="p-0">

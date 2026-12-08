@@ -1,23 +1,19 @@
 import { formatearMoneda } from "@/lib/utils";
 import { History, CheckCircle2 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
+import { useComprobantePagos } from "../../hooks/useComprobantePagos";
 import type { ComprobantePagoType } from "../../types/ComprobanteType";
+import { ComprobantePagoFila } from "../ComprobantePagoFila";
 
 interface Props {
   pagos?: ComprobantePagoType[];
 }
 
-export function ComprobanteAbonarHistorialPagos({
-  pagos = [],
-}: Props) {
+export function ComprobanteAbonarHistorialPagos({ pagos = [] }: Props) {
   const { simbolo } = useMonedaHook();
-  const totalPagado = Number(
-    pagos.reduce((acc, p) => acc + Number(p.monto || 0), 0).toFixed(2)
-  );
+  const { totalPagado, totalAlVender, totalAbonos } = useComprobantePagos(pagos);
 
- 
   return (
     <Card className="shadow-sm">
       <CardHeader className="p-4 sm:p-5 border-b">
@@ -33,13 +29,19 @@ export function ComprobanteAbonarHistorialPagos({
       </CardHeader>
 
       <CardContent className="p-4 sm:p-5 space-y-3">
-        <div className="flex items-center justify-between p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
-          <span className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-            <CheckCircle2 className="h-4 w-4" /> Total Abonado Previo:
-          </span>
-          <span className="font-black text-sm text-emerald-700 dark:text-emerald-300">
-            {simbolo} {formatearMoneda(totalPagado)}
-          </span>
+        <div className="space-y-1.5 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
+          <div className="flex items-center justify-between">
+            <span className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+              <CheckCircle2 className="h-4 w-4" /> Total pagado:
+            </span>
+            <span className="font-black text-sm text-emerald-700 dark:text-emerald-300">
+              {simbolo} {formatearMoneda(totalPagado)}
+            </span>
+          </div>
+          <div className="flex justify-between text-emerald-800/80 dark:text-emerald-300/80 font-semibold">
+            <span>Al vender {simbolo} {formatearMoneda(totalAlVender)}</span>
+            <span>Abonos {simbolo} {formatearMoneda(totalAbonos)}</span>
+          </div>
         </div>
 
         {pagos.length === 0 ? (
@@ -47,24 +49,9 @@ export function ComprobanteAbonarHistorialPagos({
             No se han registrado pagos previos para este comprobante.
           </p>
         ) : (
-          <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
-            {pagos.map((pago, index) => (
-              <div
-                key={pago.id || index}
-                className="flex items-center justify-between p-2.5 rounded-lg border bg-muted/20 text-xs"
-              >
-                <div className="space-y-0.5">
-                  <Badge
-                    variant="outline"
-                    className="font-bold text-xs bg-background text-foreground"
-                  >
-                    {pago.metodo_pago?.nombre || ""}
-                  </Badge>
-                </div>
-                <span className="font-extrabold text-sm text-foreground">
-                  {simbolo} {formatearMoneda(pago.monto || 0)}
-                </span>
-              </div>
+          <div className="max-h-72 overflow-y-auto pr-1 divide-y">
+            {pagos.map((pago) => (
+              <ComprobantePagoFila key={pago.id} pago={pago} />
             ))}
           </div>
         )}

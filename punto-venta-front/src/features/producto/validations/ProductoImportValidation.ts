@@ -1,6 +1,5 @@
 import { z } from "zod"
 
-// Mismas reglas que ProductoImport.php para marcar los errores antes de enviar
 const numeroOpcional = (campo: string) =>
   z
     .string()
@@ -8,8 +7,7 @@ const numeroOpcional = (campo: string) =>
     .refine((valor) => valor === "" || !Number.isNaN(Number(valor)), `El ${campo} debe ser un número válido.`)
     .refine((valor) => valor === "" || Number(valor) >= 0, `El ${campo} no puede ser negativo.`)
 
-export const filaImportacionSchema = z.object({
-  fila: z.number(),
+export const valoresImportacionProductoSchema = z.object({
   nombre: z
     .string()
     .trim()
@@ -29,10 +27,3 @@ export const filaImportacionSchema = z.object({
   unidad: z.string().max(255, "La unidad no debe superar los 255 caracteres."),
   disponible_venta: z.string(),
 })
-
-export const importacionFilasSchema = z.object({
-  filas: z.array(filaImportacionSchema).min(1, "Debe haber al menos un producto para importar."),
-})
-
-export type FilaImportacionFormValues = z.infer<typeof filaImportacionSchema>
-export type ImportacionFilasFormValues = z.infer<typeof importacionFilasSchema>

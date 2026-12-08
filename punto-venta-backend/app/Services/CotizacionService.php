@@ -166,18 +166,18 @@ class CotizacionService
 
     private function calcularTotales(array $detalles, float $descuentoGeneral, float $porcentajeImpuesto): array
     {
-        $subtotalGeneral = collect($detalles)->sum(fn (array $detalle) => $this->calcularSubtotalLinea($detalle));
+        $subtotal = round(collect($detalles)->sum(fn (array $detalle) => $this->calcularSubtotalLinea($detalle)), 2);
 
-        if ($descuentoGeneral > $subtotalGeneral) {
+        if ($descuentoGeneral > $subtotal) {
             throw new BusinessException('El descuento global no puede ser mayor al subtotal de la cotización.');
         }
 
-        $subtotalGeneral -= $descuentoGeneral;
-        $montoImpuesto = $subtotalGeneral * ($porcentajeImpuesto / 100);
-        $total = $subtotalGeneral + $montoImpuesto;
+        $baseImponible = $subtotal - $descuentoGeneral;
+        $montoImpuesto = $baseImponible * ($porcentajeImpuesto / 100);
+        $total = $baseImponible + $montoImpuesto;
 
         return [
-            'subtotal' => $subtotalGeneral,
+            'subtotal' => $subtotal,
             'monto_impuesto' => $montoImpuesto,
             'total' => $total,
         ];

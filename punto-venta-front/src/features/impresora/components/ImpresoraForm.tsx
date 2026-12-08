@@ -9,11 +9,12 @@ interface ImpresoraFormProps {
   form: UseFormReturn<ImpresoraFormValues>;
   opciones: ImpresoraOpcion[];
   refrescando: boolean;
+  agenteConectado: boolean;
   onRefrescar: () => void;
   onSeleccionarAncho: (ancho: number) => void;
 }
 
-export function ImpresoraForm({ form, opciones, refrescando, onRefrescar, onSeleccionarAncho }: ImpresoraFormProps) {
+export function ImpresoraForm({ form, opciones, refrescando, agenteConectado, onRefrescar, onSeleccionarAncho }: ImpresoraFormProps) {
   const {
     register,
     control,
@@ -35,11 +36,20 @@ export function ImpresoraForm({ form, opciones, refrescando, onRefrescar, onSele
               onChange={field.onChange}
               opciones={opciones}
               refrescando={refrescando}
+              agenteConectado={agenteConectado}
               onRefrescar={onRefrescar}
             />
           )}
         />
-        {errors.nombre && <p className="text-xs text-destructive">{errors.nombre.message}</p>}
+        {errors.nombre ? (
+          <p className="text-xs text-destructive">{errors.nombre.message}</p>
+        ) : (
+          agenteConectado && (
+            <p className="text-xs text-muted-foreground">
+              ¿No aparece su impresora? Instálela primero en Windows (Configuración → Impresoras y escáneres), enciéndala y presione el botón de actualizar.
+            </p>
+          )
+        )}
       </div>
 
       <div className="space-y-2">

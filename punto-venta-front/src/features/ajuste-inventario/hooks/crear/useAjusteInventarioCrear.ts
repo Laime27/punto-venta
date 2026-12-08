@@ -7,6 +7,7 @@ import { getErrorMessage } from "@/lib/errorHandler";
 import { crearAjusteInventario } from "../../services/AjusteInventarioService";
 import {
   ajusteInventarioSchema,
+  TIPO_RECIBIR,
   TIPO_RECUENTO,
   TIPOS_AJUSTE,
   type AjusteInventarioFormValues,
@@ -20,8 +21,11 @@ export interface ResumenAjuste {
   valorPerdido: number;
 }
 
-export const calcularStockNuevo = (tipo: TipoAjusteId, stock: number, cantidad: number) =>
-  tipo === TIPO_RECUENTO ? cantidad : stock - cantidad;
+export const calcularStockNuevo = (tipo: TipoAjusteId, stock: number, cantidad: number) => {
+  if (tipo === TIPO_RECUENTO) return cantidad;
+  if (tipo === TIPO_RECIBIR) return stock + cantidad;
+  return stock - cantidad;
+};
 
 export const useAjusteInventarioCrear = () => {
   const navigate = useNavigate();

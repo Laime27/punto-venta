@@ -2,16 +2,17 @@ import { DatabaseBackup, Download, Info, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useRespaldoHook } from "./hooks/useRespaldoHook";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export default function Respaldo() {
   const { descargar, descargando } = useRespaldoHook();
 
   return (
     <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Copia de seguridad</h1>
-        <p className="text-sm text-muted-foreground">Descarga toda la información del sistema y guárdala donde prefieras.</p>
-      </div>
+      <EncabezadoPagina
+        titulo="Copia de seguridad"
+        descripcion="Descarga toda la información del sistema y guárdala donde prefieras."
+      />
 
       <Card className="max-w-2xl">
         <CardContent className="space-y-5 p-6">

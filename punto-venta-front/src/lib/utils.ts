@@ -25,6 +25,23 @@ export function formatearMoneda(valor: number | string | undefined | null): stri
   });
 }
 
+export function formatearFecha(fecha: string, zonaHoraria?: string): string {
+  return new Date(fecha).toLocaleDateString("es-PE", {
+    timeZone: zonaHoraria,
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+}
+
+export function formatearHora(fecha: string, zonaHoraria?: string): string {
+  return new Date(fecha).toLocaleTimeString("es-PE", {
+    timeZone: zonaHoraria,
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 
 const descargarEnNavegador = (archivo: Blob, nombre: string) => {
   const url = URL.createObjectURL(archivo);

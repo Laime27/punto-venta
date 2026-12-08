@@ -33,7 +33,11 @@ export function ReporteVentasContenido({ datos, cargando, detalle }: Props) {
   const menosVendidos = (datos?.menos_vendidos ?? []).map((producto) => ({ etiqueta: producto.nombre, valor: producto.cantidad }));
 
   const indicadores: IndicadorReporte[] = [
-    { titulo: "Total vendido", valor: moneda(ind?.total_ventas ?? 0), detalle: `${ind?.cantidad_ventas ?? 0} ventas` },
+    {
+      titulo: "Total vendido",
+      valor: moneda(ind?.total_ventas ?? 0),
+      detalle: `${ind?.cantidad_ventas ?? 0} ventas · Descuentos ${moneda(ind?.total_descuentos ?? 0)}`,
+    },
     {
       titulo: "Utilidad bruta",
       valor: moneda(ind?.utilidad_bruta ?? 0),
@@ -44,7 +48,7 @@ export function ReporteVentasContenido({ datos, cargando, detalle }: Props) {
     {
       titulo: "Anuladas",
       valor: moneda(ind?.monto_anulado ?? 0),
-      detalle: `${ind?.cantidad_anuladas ?? 0} comprobantes · Descuentos ${moneda(ind?.total_descuentos ?? 0)}`,
+      detalle: `${ind?.cantidad_anuladas ?? 0} comprobantes`,
       tono: (ind?.cantidad_anuladas ?? 0) > 0 ? "negativo" : "neutro",
     },
   ];

@@ -8,14 +8,16 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { AjusteInventarioDetalleType } from "../../types/AjusteInventarioType";
+import type { AjusteInventarioDetalleType, ColumnaExtraAjuste } from "../../types/AjusteInventarioType";
+import { AjusteColumnaExtraEncabezado, AjusteColumnaExtraValor } from "../general/AjusteColumnaExtra";
 
 interface Props {
   detalles: AjusteInventarioDetalleType[];
   etiquetaCantidad: string;
+  columnaExtra: ColumnaExtraAjuste | null;
 }
 
-export function AjusteInventarioVerDetalles({ detalles, etiquetaCantidad }: Props) {
+export function AjusteInventarioVerDetalles({ detalles, etiquetaCantidad, columnaExtra }: Props) {
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -33,14 +35,16 @@ export function AjusteInventarioVerDetalles({ detalles, etiquetaCantidad }: Prop
                 <TableHead className="text-center w-28">Stock anterior</TableHead>
                 <TableHead className="text-center w-32">{etiquetaCantidad}</TableHead>
                 <TableHead className="text-center w-28">Stock nuevo</TableHead>
-                <TableHead className="text-center w-28">Diferencia</TableHead>
+                {columnaExtra && (
+                  <TableHead className="text-center w-32">
+                    <AjusteColumnaExtraEncabezado columna={columnaExtra} />
+                  </TableHead>
+                )}
               </TableRow>
             </TableHeader>
             <TableBody>
               {detalles.map((detalle) => {
                 const diferencia = Number(detalle.diferencia);
-                const color =
-                  diferencia > 0 ? "text-emerald-600" : diferencia < 0 ? "text-red-600" : "text-muted-foreground";
 
                 return (
                   <TableRow key={detalle.id}>
@@ -53,15 +57,21 @@ export function AjusteInventarioVerDetalles({ detalles, etiquetaCantidad }: Prop
                     <TableCell className="text-center">{Number(detalle.stock_anterior)}</TableCell>
                     <TableCell className="text-center">{Number(detalle.cantidad)}</TableCell>
                     <TableCell className="text-center font-medium">{Number(detalle.stock_actual)}</TableCell>
-                    <TableCell className={`text-center font-semibold ${color}`}>
-                      {diferencia > 0 ? "+" : ""}{diferencia}
-                    </TableCell>
+                    {columnaExtra && (
+                      <TableCell className="text-center font-semibold">
+                        <AjusteColumnaExtraValor
+                          columna={columnaExtra}
+                          diferencia={diferencia}
+                          costoUnitario={Number(detalle.costo_unitario)}
+                        />
+                      </TableCell>
+                    )}
                   </TableRow>
                 );
               })}
               {detalles.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={5} className="h-24 text-center text-muted-foreground">
+                  <TableCell colSpan={columnaExtra ? 5 : 4} className="h-24 text-center text-muted-foreground">
                     No hay productos en este ajuste.
                   </TableCell>
                 </TableRow>

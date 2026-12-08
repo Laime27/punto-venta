@@ -4,27 +4,29 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { calcularStockNuevo } from "../../hooks/crear/useAjusteInventarioCrear";
 import type { AjusteInventarioFormValues, AjusteInventarioDetalleFormValues } from "../../validations/AjusteInventarioValidation";
-import type { TipoAjusteId } from "../../types/AjusteInventarioType";
+import type { ColumnaExtraAjuste, TipoAjusteId } from "../../types/AjusteInventarioType";
+import { AjusteColumnaExtraValor } from "../general/AjusteColumnaExtra";
+
+export const columnasFila = (columnaExtra: ColumnaExtraAjuste | null) =>
+  columnaExtra ? "grid-cols-[1fr_90px_130px_90px_100px_40px]" : "grid-cols-[1fr_90px_130px_90px_40px]";
 
 interface Props {
   form: UseFormReturn<AjusteInventarioFormValues>;
   index: number;
   detalle: AjusteInventarioDetalleFormValues;
   tipo: TipoAjusteId;
+  columnaExtra: ColumnaExtraAjuste | null;
   onEliminar: () => void;
 }
 
-export function AjusteInventarioDetalleFila({ form, index, detalle, tipo, onEliminar }: Props) {
+export function AjusteInventarioDetalleFila({ form, index, detalle, tipo, columnaExtra, onEliminar }: Props) {
   const error = form.formState.errors.detalles?.[index]?.cantidad;
   const cantidad = Number(detalle.cantidad) || 0;
   const stockNuevo = calcularStockNuevo(tipo, detalle.stock, cantidad);
   const diferencia = stockNuevo - detalle.stock;
 
-  const colorDiferencia =
-    diferencia > 0 ? "text-emerald-600" : diferencia < 0 ? "text-red-600" : "text-muted-foreground";
-
   return (
-    <div className="grid grid-cols-[1fr_90px_130px_90px_90px_40px] gap-2 items-start px-4 py-3">
+    <div className={`grid ${columnasFila(columnaExtra)} gap-2 items-start px-4 py-3`}>
       <div className="min-w-0 pt-2">
         <p className="font-medium text-sm truncate">{detalle.nombre}</p>
         {detalle.codigo_barras && (
@@ -55,9 +57,11 @@ export function AjusteInventarioDetalleFila({ form, index, detalle, tipo, onElim
 
       <div className="text-center text-sm font-medium pt-2">{Number(stockNuevo.toFixed(2))}</div>
 
-      <div className={`text-center text-sm font-semibold pt-2 ${colorDiferencia}`}>
-        {diferencia > 0 ? "+" : ""}{Number(diferencia.toFixed(2))}
-      </div>
+      {columnaExtra && (
+        <div className="text-center text-sm font-semibold pt-2">
+          <AjusteColumnaExtraValor columna={columnaExtra} diferencia={diferencia} costoUnitario={detalle.precio_compra} />
+        </div>
+      )}
 
       <Button
         type="button"

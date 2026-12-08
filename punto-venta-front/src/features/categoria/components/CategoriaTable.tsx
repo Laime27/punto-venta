@@ -14,8 +14,8 @@ import { Input } from "@/components/ui/input";
 import { useCategoriaHook } from "../hooks/CategoriaHook";
 import { CategoriaModal } from "./CategoriaModal";
 import { CategoriaTableBody } from "./CategoriaTableBody";
-import { Badge } from "@/components/ui/badge"
 import { Puede } from "@/features/auth/components/Puede";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function CategoriaTable() {
   const { data, pagination, modal, eliminar, searchTerm, setSearchTerm } = useCategoriaHook();
@@ -24,20 +24,18 @@ export function CategoriaTable() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            Categorías
-            <Badge>{data.total}</Badge>
-          </h2>
-        </div>
-        <Puede permiso="categoria.crear">
-          <Button onClick={modal.abrirCrear} className="gap-2">
-            <Plus className="h-4 w-4" />
-            Nueva categoría
-          </Button>
-        </Puede>
-      </div>
+      <EncabezadoPagina
+        titulo="Categorías"
+        total={data.total}
+        acciones={
+          <Puede permiso="categoria.crear">
+            <Button onClick={modal.abrirCrear} className="gap-2">
+              <Plus className="h-4 w-4" />
+              Nueva categoría
+            </Button>
+          </Puede>
+        }
+      />
 
       <Card>
         <CardContent className="p-0">

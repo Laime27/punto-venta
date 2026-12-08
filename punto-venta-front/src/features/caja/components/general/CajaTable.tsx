@@ -1,5 +1,4 @@
 import { AppPagination } from "@/components/AppPagination";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useCajaListar } from "../../hooks/general/useCajaListar";
@@ -7,23 +6,24 @@ import { AbrirCajaModal } from "../abrir/AbrirCajaModal";
 import { CajaFilters } from "./CajaFilters";
 import { CajaTableBody } from "./CajaTableBody";
 import { Puede } from "@/features/auth/components/Puede";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function CajaTable() {
   const { data, pagination, filtros } = useCajaListar();
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-          Cajas
-          <Badge>{data.total}</Badge>
-        </h2>
-        {data.puedeAbrirCaja && (
-          <Puede permiso="caja.abrir">
-            <AbrirCajaModal />
-          </Puede>
-        )}
-      </div>
+      <EncabezadoPagina
+        titulo="Cajas"
+        total={data.total}
+        acciones={
+          data.puedeAbrirCaja && (
+            <Puede permiso="caja.abrir">
+              <AbrirCajaModal />
+            </Puede>
+          )
+        }
+      />
 
       <Card>
         <CardContent className="p-4 sm:p-5">

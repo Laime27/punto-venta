@@ -10,6 +10,7 @@ import { usePermisos } from "@/features/auth/hooks/usePermisos";
 import { useUsuarioListar } from "../hooks/useUsuarioListar";
 import { UsuarioFilters } from "./UsuarioFilters";
 import { UsuarioModal } from "./UsuarioModal";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function UsuarioTable() {
   const { datos, paginacion, filtros, modal, estado } = useUsuarioListar();
@@ -17,23 +18,21 @@ export function UsuarioTable() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            Usuarios
-            <Badge>{datos.total}</Badge>
-          </h2>
-          <p className="text-sm text-muted-foreground">Personas que pueden ingresar al sistema y el rol que cumplen.</p>
-        </div>
-        <Puede permiso="usuario.crear">
-          <Button onClick={modal.abrirNuevo} className="gap-2">
-            <Plus className="h-4 w-4" />
-            Nuevo usuario
-          </Button>
-        </Puede>
-      </div>
-
-      <UsuarioFilters roles={datos.roles} filtros={filtros} />
+      <EncabezadoPagina
+        titulo="Usuarios"
+        total={datos.total}
+        descripcion="Personas que pueden ingresar al sistema y el rol que cumplen."
+        acciones={
+          <Puede permiso="usuario.crear">
+            <Button onClick={modal.abrirNuevo} className="gap-2">
+              <Plus className="h-4 w-4" />
+              Nuevo usuario
+            </Button>
+          </Puede>
+        }
+      >
+        <UsuarioFilters roles={datos.roles} filtros={filtros} />
+      </EncabezadoPagina>
 
       <Card>
         <CardContent className="p-0">

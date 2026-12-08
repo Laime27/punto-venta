@@ -18,7 +18,7 @@ const obtenerIniciales = (nombre: string) =>
 export const useDashboardHeader = () => {
   const { toggleSidebar } = useSidebar();
   const { theme, setTheme } = useTheme();
-  const { usuario, rol } = usePermisos();
+  const { usuario, rol, puede } = usePermisos();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -46,5 +46,7 @@ export const useDashboardHeader = () => {
     toggleSidebar,
     cambiarTema,
     cerrarSesion,
+    puedeVerAcercaDe: puede("configuracion.acerca_de"),
+    irAcercaDe: () => navigate("/acerca-de"),
   };
 };

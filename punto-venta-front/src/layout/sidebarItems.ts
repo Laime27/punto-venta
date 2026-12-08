@@ -6,7 +6,6 @@ export interface MenuItemsProps {
   icon: LucideIcon;
   url: string;
   permiso?: RequisitoPermiso;
-  soloAdministrador?: boolean;
 }
 
 export interface MenuGroup {
@@ -68,8 +67,8 @@ export const menuGroups: MenuGroup[] = [
 export const configItems: MenuItemsProps[] = [
   { label: "Empresa", icon: Building2, url: "/empresa", permiso: "configuracion.empresa" },
   { label: "Métodos de Pago", icon: CreditCard, url: "/metodos-pago", permiso: "configuracion.metodos_pago" },
-  { label: "Impresora", icon: Printer, url: "/impresora", permiso: "configuracion.impresora" },
+  { label: "Dispositivos", icon: Printer, url: "/impresora", permiso: "configuracion.impresora" },
   { label: "Usuarios", icon: UserCog, url: "/usuarios", permiso: "usuario.ver" },
   { label: "Roles y permisos", icon: ShieldCheck, url: "/roles", permiso: "rol.gestionar" },
-  { label: "Copia de seguridad", icon: DatabaseBackup, url: "/respaldo", soloAdministrador: true },
+  { label: "Copia de seguridad", icon: DatabaseBackup, url: "/respaldo", permiso: "configuracion.respaldo" },
 ];

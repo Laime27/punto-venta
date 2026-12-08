@@ -58,6 +58,7 @@ export interface ColumnaReporte<T> {
   titulo: string;
   celda: (fila: T) => ReactNode;
   alinear?: "left" | "right" | "center";
+  ayuda?: string;
 }
 
 export type SegmentoGrafico = {
@@ -130,6 +131,7 @@ export interface CuentaPorCobrarType {
   cliente: string;
   telefono: string | null;
   ventas: number;
+  comprobante_id: number;
   cuotas_pendientes: number;
   saldo: number;
   saldo_vencido: number;
@@ -190,6 +192,20 @@ export interface PerdidaProductoType {
   codigo_barras: string | null;
   unidades: number;
   valor: number;
+}
+
+export interface PerdidaDetalleType {
+  id: number;
+  ajuste_id: number;
+  documento: string | null;
+  fecha: string;
+  tipo: string;
+  nombre: string;
+  codigo_barras: string | null;
+  unidades: number;
+  costo_unitario: number;
+  total: number;
+  observacion: string | null;
 }
 
 export interface ReportePerdidasType {

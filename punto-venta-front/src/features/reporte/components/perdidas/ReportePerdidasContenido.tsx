@@ -5,16 +5,17 @@ import { ReporteTabla } from "../ReporteTabla";
 import { ReporteGraficoCard } from "../graficos/ReporteGraficoCard";
 import { ReporteGraficoDona } from "../graficos/ReporteGraficoDona";
 import { ReporteGraficoBarrasHorizontal } from "../graficos/ReporteGraficoBarrasHorizontal";
-import type { ColumnaReporte, DetalleReporte, IndicadorReporte, PerdidaProductoType, ReportePerdidasType } from "../../types/ReporteType";
+import { TextoExpandible } from "@/components/TextoExpandible";
+import type { ColumnaReporte, DetalleReporte, IndicadorReporte, PerdidaDetalleType, ReportePerdidasType } from "../../types/ReporteType";
 
 interface Props {
   datos?: ReportePerdidasType;
   cargando: boolean;
-  detalle: DetalleReporte<PerdidaProductoType>;
+  detalle: DetalleReporte<PerdidaDetalleType>;
 }
 
 export function ReportePerdidasContenido({ datos, cargando, detalle }: Props) {
-  const { moneda, monedaCompacta, numero } = useReporteFormato();
+  const { moneda, monedaCompacta, numero, fecha } = useReporteFormato();
   const ind = datos?.indicadores;
 
   const porTipo = useSegmentosGrafico(
@@ -29,7 +30,16 @@ export function ReportePerdidasContenido({ datos, cargando, detalle }: Props) {
     { titulo: "Productos afectados", valor: String(ind?.productos_afectados ?? 0) },
   ];
 
-  const columnas: ColumnaReporte<PerdidaProductoType>[] = [
+  const columnas: ColumnaReporte<PerdidaDetalleType>[] = [
+    {
+      titulo: "Fecha",
+      celda: (fila) => (
+        <div className="whitespace-nowrap">
+          <p>{fecha(fila.fecha.slice(0, 10))}</p>
+          {fila.documento && <p className="text-xs text-muted-foreground">{fila.documento}</p>}
+        </div>
+      ),
+    },
     {
       titulo: "Producto",
       celda: (fila) => (
@@ -39,8 +49,21 @@ export function ReportePerdidasContenido({ datos, cargando, detalle }: Props) {
         </div>
       ),
     },
+    { titulo: "Tipo", celda: (fila) => fila.tipo },
     { titulo: "Unidades", celda: (fila) => numero(fila.unidades), alinear: "right" },
-    { titulo: "Valor", celda: (fila) => <span className="font-medium text-red-600">{moneda(fila.valor)}</span>, alinear: "right" },
+    {
+      titulo: "P. compra",
+      celda: (fila) => moneda(fila.costo_unitario),
+      alinear: "right",
+      ayuda: "Precio de compra de una unidad al momento del ajuste.",
+    },
+    {
+      titulo: "Total perdido",
+      celda: (fila) => <span className="font-medium text-red-600">{moneda(fila.total)}</span>,
+      alinear: "right",
+      ayuda: "Unidades × precio de compra.",
+    },
+    { titulo: "Observación", celda: (fila) => <TextoExpandible texto={fila.observacion} /> },
   ];
 
   return (
@@ -57,7 +80,7 @@ export function ReportePerdidasContenido({ datos, cargando, detalle }: Props) {
       </div>
 
       <ReporteTabla
-        titulo="Detalle por producto"
+        titulo="Detalle de pérdidas"
         columnas={columnas}
         filas={detalle.filas}
         claveFila={(fila) => fila.id}

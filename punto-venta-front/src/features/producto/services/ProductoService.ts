@@ -1,12 +1,12 @@
 import axios from "@/lib/axiosConfig";
-import type { FiltrosProductosType, FilaImportacionPayloadType } from "../types/ProductoType";
+import type { FiltrosProductosType } from "../types/ProductoType";
+import type { FilaImportacionPayloadType, RespuestaImportacionType } from "@/types/ImportacionType";
 
 const BASE = "/producto";
 const MULTIPART_CONFIG = { headers: { "Content-Type": "multipart/form-data" } };
-const RUTA_PLANTILLA = "/Plantilla_Productos.xlsx";
 
 export const obtenerPlantillaProductos = async () => {
-  const { data } = await axios.get<Blob>(RUTA_PLANTILLA, { baseURL: "", responseType: "blob" });
+  const { data } = await axios.get<Blob>(`${BASE}/plantilla`, { responseType: "blob" });
   return data;
 };
 
@@ -44,12 +44,19 @@ export const eliminarProducto = async (id: number) => {
   await axios.delete(`${BASE}/${id}`);
 };
 
-export const importarProductos = async (formData: FormData) => {
-  const { data } = await axios.post(`${BASE}/importar`, formData, MULTIPART_CONFIG);
+export const exportarProductos = async (): Promise<Blob> => {
+  const { data } = await axios.get<Blob>(`${BASE}/exportar`, { responseType: "blob" });
   return data;
 };
 
-export const importarFilasProductos = async (filas: FilaImportacionPayloadType[]): Promise<{ mensaje: string }> => {
+export const importarProductos = async (archivo: File): Promise<RespuestaImportacionType> => {
+  const formulario = new FormData();
+  formulario.append("archivo_excel", archivo);
+  const { data } = await axios.post(`${BASE}/importar`, formulario, MULTIPART_CONFIG);
+  return data;
+};
+
+export const importarFilasProductos = async (filas: FilaImportacionPayloadType[]): Promise<RespuestaImportacionType> => {
   const { data } = await axios.post(`${BASE}/importar-filas`, { filas });
   return data;
 };

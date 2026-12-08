@@ -43,6 +43,8 @@ class RolesPermisosSeeder extends Seeder
             'cliente.crear' => 'Crear clientes',
             'cliente.editar' => 'Editar clientes',
             'cliente.eliminar' => 'Eliminar clientes',
+            'cliente.importar' => 'Importar clientes',
+            'cliente.exportar' => 'Exportar clientes',
         ],
         'Productos' => [
             'producto.ver' => 'Ver productos',
@@ -75,6 +77,8 @@ class RolesPermisosSeeder extends Seeder
             'proveedor.crear' => 'Crear proveedores',
             'proveedor.editar' => 'Editar proveedores',
             'proveedor.eliminar' => 'Eliminar proveedores',
+            'proveedor.importar' => 'Importar proveedores',
+            'proveedor.exportar' => 'Exportar proveedores',
         ],
         'Reportes' => [
             'reporte.ventas' => 'Reporte de ventas',
@@ -87,6 +91,8 @@ class RolesPermisosSeeder extends Seeder
             'configuracion.empresa' => 'Datos de la empresa',
             'configuracion.metodos_pago' => 'Métodos de pago',
             'configuracion.impresora' => 'Impresora',
+            'configuracion.respaldo' => 'Copia de seguridad',
+            'configuracion.acerca_de' => 'Ver "Acerca de"',
         ],
         'Administración' => [
             'usuario.ver' => 'Ver usuarios',
@@ -107,6 +113,7 @@ class RolesPermisosSeeder extends Seeder
                 'cotizacion.ver', 'cotizacion.crear', 'cotizacion.editar', 'cotizacion.cambiar_estado', 'cotizacion.pdf',
                 'cliente.ver', 'cliente.crear', 'cliente.editar',
                 'producto.ver',
+                'configuracion.acerca_de',
             ],
         ],
         'Almacenero' => [
@@ -116,8 +123,9 @@ class RolesPermisosSeeder extends Seeder
                 'categoria.ver', 'categoria.crear', 'categoria.editar', 'categoria.eliminar',
                 'inventario.movimientos', 'ajuste.ver', 'ajuste.crear',
                 'orden_compra.ver', 'orden_compra.crear', 'orden_compra.editar', 'orden_compra.recibir',
-                'proveedor.ver', 'proveedor.crear', 'proveedor.editar', 'proveedor.eliminar',
+                'proveedor.ver', 'proveedor.crear', 'proveedor.editar', 'proveedor.eliminar', 'proveedor.importar', 'proveedor.exportar',
                 'reporte.inventario', 'reporte.perdidas',
+                'configuracion.acerca_de',
             ],
         ],
     ];

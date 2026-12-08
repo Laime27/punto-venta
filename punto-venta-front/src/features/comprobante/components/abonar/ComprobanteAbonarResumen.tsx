@@ -1,10 +1,11 @@
 import { formatearMoneda } from "@/lib/utils";
-import { User, Receipt, DollarSign, Loader2, ArrowLeft } from "lucide-react";
+import { User, Receipt, Loader2, ArrowLeft } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import type { ComprobanteType, ComprobanteCreditoType } from "../../types/ComprobanteType";
+import { IconoMoneda } from "@/components/IconoMoneda";
 
 interface Props {
   comprobante: ComprobanteType | null;
@@ -129,7 +130,7 @@ export function ComprobanteAbonarResumen({
             </>
           ) : (
             <>
-              <DollarSign className="h-4 w-4" />
+              <IconoMoneda />
               Confirmar Abono
             </>
           )}

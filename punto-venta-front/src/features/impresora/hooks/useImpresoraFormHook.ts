@@ -27,7 +27,7 @@ const esCampoFormulario = (campo: string): campo is keyof ImpresoraFormValues =>
 export const useImpresoraFormHook = () => {
   const queryClient = useQueryClient();
   const { impresora, isLoading } = useImpresoraHook({ siempreActualizar: true });
-  const { impresorasInstaladas, agenteConectado, verificandoAgente, refrescar } = useImpresorasInstaladasHook();
+  const { impresorasInstaladas, agenteConectado, verificandoAgente, refrescandoLista, refrescar } = useImpresorasInstaladasHook();
   const { imprimirPdf, imprimiendo } = useImprimirTicketHook();
 
   const form = useForm<ImpresoraFormValues>({
@@ -106,11 +106,13 @@ export const useImpresoraFormHook = () => {
     seleccionarAncho,
     impresoras: {
       opciones,
+      instaladas: impresorasInstaladas.length,
       refrescar,
     },
     agente: {
       conectado: agenteConectado,
       verificando: verificandoAgente,
+      refrescando: refrescandoLista,
     },
     prueba: {
       imprimir: imprimirPrueba,

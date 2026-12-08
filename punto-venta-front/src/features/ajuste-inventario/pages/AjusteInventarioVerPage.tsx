@@ -5,6 +5,7 @@ import { AjusteInventarioVerDetalles } from "../components/ver/AjusteInventarioV
 import { AjusteInventarioVerInfoGeneral } from "../components/ver/AjusteInventarioVerInfoGeneral";
 import { AjusteInventarioTipoBadge } from "../components/general/AjusteInventarioTipoBadge";
 import { TIPOS_AJUSTE } from "../validations/AjusteInventarioValidation";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function AjusteInventarioVerPage() {
   const {
@@ -35,22 +36,16 @@ export function AjusteInventarioVerPage() {
 
   return (
     <div className="p-6 space-y-6">
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={volver}>
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
-        <div className="flex-1">
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight">Ajuste {ajuste.serie}-{ajuste.correlativo}</h1>
-            <AjusteInventarioTipoBadge tipoId={ajuste.tipo_movimiento_id} />
-          </div>
-          <p className="text-sm text-muted-foreground">Detalle de los cambios de stock registrados.</p>
-        </div>
-      </div>
+      <EncabezadoPagina
+        titulo={`Ajuste ${ajuste.serie}-${ajuste.correlativo}`}
+        etiquetas={<AjusteInventarioTipoBadge tipoId={ajuste.tipo_movimiento_id} />}
+        descripcion="Detalle de los cambios de stock registrados."
+        onVolver={volver}
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
         <div className="md:col-span-2">
-          <AjusteInventarioVerDetalles detalles={detalles} etiquetaCantidad={tipo.etiquetaCantidad} />
+          <AjusteInventarioVerDetalles detalles={detalles} etiquetaCantidad={tipo.etiquetaCantidad} columnaExtra={tipo.columnaExtra} />
         </div>
         <AjusteInventarioVerInfoGeneral ajuste={ajuste} totalProductos={detalles.length} valorPerdido={valorPerdido} />
       </div>

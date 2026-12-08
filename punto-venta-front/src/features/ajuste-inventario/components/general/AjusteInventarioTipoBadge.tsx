@@ -1,7 +1,8 @@
 import { Badge } from "@/components/ui/badge";
-import { TIPO_DANO, TIPO_PERDIDA, TIPO_RECUENTO, TIPOS_AJUSTE } from "../../validations/AjusteInventarioValidation";
+import { TIPO_DANO, TIPO_PERDIDA, TIPO_RECIBIR, TIPO_RECUENTO, TIPOS_AJUSTE } from "../../validations/AjusteInventarioValidation";
 
 const ESTILOS: Record<number, string> = {
+  [TIPO_RECIBIR]: "border-emerald-600 bg-emerald-100/70 text-emerald-900",
   [TIPO_RECUENTO]: "border-blue-600 bg-blue-100/70 text-blue-900",
   [TIPO_PERDIDA]: "border-amber-600 bg-amber-100/70 text-amber-900",
   [TIPO_DANO]: "border-red-600 bg-red-100/70 text-red-900",

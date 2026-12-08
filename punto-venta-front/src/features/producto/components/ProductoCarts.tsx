@@ -1,10 +1,11 @@
 import { useProductoHook } from "../hooks/ProductoHook";
 import { Card, CardContent } from "@/components/ui/card";
-import { Package, DollarSign } from "lucide-react";
+import { Package } from "lucide-react";
 import type { StatsType } from "../types/ProductoType";
 import { formatearMoneda } from "@/lib/utils";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import { Puede } from "@/features/auth/components/Puede";
+import { IconoMoneda } from "@/components/IconoMoneda";
 
 export function ProductoCarts() {
   const { simbolo } = useMonedaHook();
@@ -45,7 +46,7 @@ export function ProductoCarts() {
               Valor en Venta
             </p>
             <div className="rounded-md bg-muted p-1">
-              <DollarSign className="h-4 w-4 text-muted-foreground" />
+              <IconoMoneda className="text-muted-foreground" />
             </div>
           </div>
           <div className="flex items-baseline">

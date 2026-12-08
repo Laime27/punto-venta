@@ -5,7 +5,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { Badge } from "@/components/ui/badge"
 import {
   Select,
   SelectContent,
@@ -17,37 +16,37 @@ import { useHistorialMovimientoHook } from "../hooks/HistorialMovimientoHook"
 import { HistorialMovimientoTableBody } from "./HistorialMovimientoTableBody"
 import { HistorialMovimientoFilters } from "./HistorialMovimientoFilters"
 import { Card, CardContent } from "@/components/ui/card"
+import { EncabezadoPagina } from "@/components/EncabezadoPagina"
 
 export function HistorialMovimientoTable() {
   const { datos, paginacion, filtros } = useHistorialMovimientoHook()
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-          Historial de Movimientos
-          <Badge>{datos.total}</Badge>
-        </h2>
-        
-        <div className="flex items-center gap-2 text-sm">
-          <span className="text-muted-foreground">Mostrar:</span>
-          <Select
-            value={String(filtros.valores.per_page)}
-            onValueChange={(value) => filtros.cambiarFiltros({ per_page: Number(value) })}
-          >
-            <SelectTrigger className="w-[80px] h-9">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="10">10</SelectItem>
-              <SelectItem value="20">20</SelectItem>
-              <SelectItem value="50">50</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-
-      <HistorialMovimientoFilters filtros={filtros} />
+      <EncabezadoPagina
+        titulo="Historial de Movimientos"
+        total={datos.total}
+        acciones={
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-muted-foreground">Mostrar:</span>
+            <Select
+              value={String(filtros.valores.per_page)}
+              onValueChange={(value) => filtros.cambiarFiltros({ per_page: Number(value) })}
+            >
+              <SelectTrigger className="w-[80px] h-9">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="10">10</SelectItem>
+                <SelectItem value="20">20</SelectItem>
+                <SelectItem value="50">50</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        }
+      >
+        <HistorialMovimientoFilters filtros={filtros} />
+      </EncabezadoPagina>
 
       <Card>
         <CardContent className="p-0">

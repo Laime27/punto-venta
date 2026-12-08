@@ -9,6 +9,7 @@ import {
   obtenerProveedorId,
 } from "../services/ProveedorService";
 import type { ProveedorType } from "../types/ProveedorType";
+import type { ProveedorFormData } from "../validations/ProveedorValidation";
 import { getErrorMessage } from "@/lib/errorHandler";
 import { useDebounce } from "@/hooks/useDebounce";
 
@@ -31,7 +32,7 @@ export const useProveedorHook = () => {
   const total: number = data?.total ?? 0;
 
   const { mutateAsync: crear } = useMutation({
-    mutationFn: (data: ProveedorType) => crearProveedor(data),
+    mutationFn: (data: ProveedorFormData) => crearProveedor(data),
     onSuccess: () => {
       toast.success("Proveedor creado correctamente");
       queryClient.invalidateQueries({ queryKey: ["proveedores"] });
@@ -40,7 +41,7 @@ export const useProveedorHook = () => {
   });
 
   const { mutateAsync: actualizar } = useMutation({
-    mutationFn: ({ id, data }: { id: number; data: ProveedorType }) => actualizarProveedor(id, data),
+    mutationFn: ({ id, data }: { id: number; data: ProveedorFormData }) => actualizarProveedor(id, data),
     onSuccess: () => {
       toast.success("Proveedor actualizado correctamente");
       queryClient.invalidateQueries({ queryKey: ["proveedores"] });
@@ -78,7 +79,7 @@ export const useProveedorHook = () => {
 
   const cerrarModal = () => setModalOpen(false);
 
-  const onModalSubmit = async (data: any) => {
+  const onModalSubmit = async (data: ProveedorFormData) => {
     if (selected) {
       await actualizar({ id: selected.id, data });
     } else {

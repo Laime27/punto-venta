@@ -104,7 +104,7 @@ export function POSBuscadorProducto() {
             onFocus={() => {
               if (estado.resultados.length > 0) modificadores.setEstaAbierto(true);
             }}
-            placeholder="Buscar producto por nombre o código de barras..." 
+            placeholder="Escanee o escriba el nombre o código del producto..."
             className="pl-9 pr-12 h-11 bg-card border-border rounded-2xl shadow-sm text-sm font-medium"
           />
           {estado.estaCargando ? (
@@ -127,7 +127,7 @@ export function POSBuscadorProducto() {
       
       <POSModalCantidadDecimal 
         isOpen={!!estado.productoAConfigurar}
-        onClose={() => modificadores.setProductoAConfigurar(null)}
+        onClose={funciones.cerrarConfiguracion}
         producto={estado.productoAConfigurar}
         onConfirm={handleConfirmModal}
       />

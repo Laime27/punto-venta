@@ -111,6 +111,7 @@ export const useCotizacionActualizar = (id: number) => {
     detalles,
     enviando,
     isLoading,
+    clienteInicial: cotizacion?.cliente ?? null,
     funciones: {
       agregarProducto,
       actualizarCantidad,

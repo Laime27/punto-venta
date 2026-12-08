@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Loader2 } from "lucide-react";
+import { CircleHelp, Loader2 } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -54,7 +55,19 @@ export function ReporteTabla<T>({
             <TableRow>
               {columnas.map((columna) => (
                 <TableHead key={columna.titulo} className={ALINEACION[columna.alinear ?? "left"]}>
-                  {columna.titulo}
+                  {columna.ayuda ? (
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span className="inline-flex cursor-help items-center gap-1">
+                          {columna.titulo}
+                          <CircleHelp className="h-3.5 w-3.5 text-muted-foreground" />
+                        </span>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-64 text-left">{columna.ayuda}</TooltipContent>
+                    </Tooltip>
+                  ) : (
+                    columna.titulo
+                  )}
                 </TableHead>
               ))}
             </TableRow>

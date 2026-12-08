@@ -7,6 +7,7 @@ use App\Models\ComprobanteCredito;
 use App\Models\ComprobantePago;
 use App\Enums\EstadoComprobanteEnum;
 use App\Enums\EstadoComprobanteCreditoEnum;
+use App\Enums\TipoComprobantePagoEnum;
 use App\Exceptions\BusinessException;
 use App\Services\Caja\CajaService;
 use Illuminate\Support\Facades\DB;
@@ -53,6 +54,7 @@ class ComprobanteCreditoService
                     'comprobante_id' => $comprobante->id,
                     'caja_id' => $cajaAbierta->id,
                     'metodo_pago_id' => $pago['metodo_pago_id'],
+                    'tipo' => TipoComprobantePagoEnum::ABONO->value,
                     'monto' => $pago['monto'],
                     'referencia' => 'Abono del credito de la venta #' . $comprobante->serie . '-' . $comprobante->correlativo,
                 ]);

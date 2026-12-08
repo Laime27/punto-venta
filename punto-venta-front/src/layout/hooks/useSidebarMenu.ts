@@ -3,7 +3,7 @@ import { configItems, dashboardItem, menuGroups, puntoVentaItem, type MenuItemsP
 
 export const useSidebarMenu = () => {
   const { puede, esAdministrador } = usePermisos();
-  const permitido = (item: MenuItemsProps) => puede(item.permiso) && (!item.soloAdministrador || esAdministrador);
+  const permitido = (item: MenuItemsProps) => puede(item.permiso);
 
   return {
     puntoVenta: permitido(puntoVentaItem) ? puntoVentaItem : null,

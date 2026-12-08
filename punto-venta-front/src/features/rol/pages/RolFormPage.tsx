@@ -1,8 +1,8 @@
-import { ArrowLeft, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Loader2 } from "lucide-react";
 import { SinAcceso } from "@/features/auth/components/SinAcceso";
 import { useRolFormulario } from "../hooks/useRolFormulario";
 import { RolFormulario } from "../components/RolFormulario";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function RolFormPage() {
   const { form, grupos, esEdicion, esAdministrador, cargando, guardando, seleccion, funciones } = useRolFormulario();
@@ -19,15 +19,11 @@ export function RolFormPage() {
 
   return (
     <div className="p-6 space-y-6">
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={funciones.cancelar}>
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">{esEdicion ? "Editar rol" : "Nuevo rol"}</h1>
-          <p className="text-sm text-muted-foreground">Marca un grupo completo o elige permisos individuales.</p>
-        </div>
-      </div>
+      <EncabezadoPagina
+        titulo={esEdicion ? "Editar rol" : "Nuevo rol"}
+        descripcion="Marca un grupo completo o elige permisos individuales."
+        onVolver={funciones.cancelar}
+      />
 
       <RolFormulario
         form={form}

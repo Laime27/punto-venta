@@ -93,6 +93,10 @@ function DashboardSidebar() {
               </SidebarGroupContent>
             </SidebarGroup>
           )}
+
+          <p className="py-3 text-center text-[11px] font-medium text-sidebar-foreground/50">
+            <span className="group-data-[collapsible=icon]:hidden">Versión </span>v{__VERSION_APP__}
+          </p>
         </SidebarContent>
 
         {hayMasAbajo && (

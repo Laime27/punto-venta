@@ -14,29 +14,40 @@ import { Input } from "@/components/ui/input"
 import { useClienteHook } from "../hooks/ClienteHook"
 import { ClienteModal } from "./ClienteModal"
 import { ClienteTableBody } from "./ClienteTableBody"
-import { Badge } from "@/components/ui/badge"
 import { Puede } from "@/features/auth/components/Puede"
+import { EncabezadoPagina } from "@/components/EncabezadoPagina"
+import { AccionesExcel } from "@/components/importacion/AccionesExcel"
+import { ImportacionModal } from "@/components/importacion/ImportacionModal"
+import { useClienteExcel } from "../hooks/useClienteExcel"
 
 export function ClienteTable() {
   const { data, pagination, modal, eliminar, searchTerm, setSearchTerm } = useClienteHook()
   const confirm = useConfirmDialog()
+  const { importacion, exportacion } = useClienteExcel()
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-            Clientes
-            <Badge>{data.total}</Badge>
-          </h2>
-        </div>
-        <Puede permiso="cliente.crear">
-          <Button onClick={modal.abrirCrear} className="gap-2">
-            <Plus className="h-4 w-4" />
-            Nuevo cliente
-          </Button>
-        </Puede>
-      </div>
+      <EncabezadoPagina
+        titulo="Clientes"
+        total={data.total}
+        acciones={
+          <>
+            <AccionesExcel
+              permisoImportar="cliente.importar"
+              permisoExportar="cliente.exportar"
+              exportando={exportacion.exportando}
+              onImportar={importacion.funciones.abrirModal}
+              onExportar={exportacion.exportar}
+            />
+            <Puede permiso="cliente.crear">
+              <Button onClick={modal.abrirCrear} className="gap-2">
+                <Plus className="h-4 w-4" />
+                Nuevo cliente
+              </Button>
+            </Puede>
+          </>
+        }
+      />
 
       <Card>
         <CardContent className="p-0">
@@ -98,6 +109,7 @@ export function ClienteTable() {
         onConfirm={() => eliminar(confirm.idSeleccionado!)}
         title="¿Eliminar cliente?"
       />
+      <ImportacionModal importacion={importacion} />
     </div>
   )
 }

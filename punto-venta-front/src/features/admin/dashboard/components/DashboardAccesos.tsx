@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { usePermisos } from "@/features/auth/hooks/usePermisos";
 import { useSidebarMenu } from "@/layout/hooks/useSidebarMenu";
 import type { MenuItemsProps } from "@/layout/sidebarItems";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 function TarjetaAcceso({ item }: { item: MenuItemsProps }) {
   return (
@@ -26,10 +27,7 @@ export function DashboardAccesos() {
 
   return (
     <div className="space-y-6 p-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Hola, {usuario?.name}</h1>
-        <p className="text-sm text-muted-foreground">{rol} · Elige a dónde quieres ir.</p>
-      </div>
+      <EncabezadoPagina titulo={`Hola, ${usuario?.name ?? ""}`} descripcion={`${rol} · Elige a dónde quieres ir.`} />
 
       {puntoVenta && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

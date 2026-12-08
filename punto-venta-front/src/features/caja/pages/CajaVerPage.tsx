@@ -9,6 +9,7 @@ import { CajaVerResumen } from "../components/ver/CajaVerResumen";
 import { CajaVerInfoGeneral } from "../components/ver/CajaVerInfoGeneral";
 import { CajaVerMovimientos } from "../components/ver/CajaVerMovimientos";
 import { CajaVerComprobantes } from "../components/ver/CajaVerComprobantes";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function CajaVerPage() {
   const navigate = useNavigate();
@@ -38,37 +39,34 @@ export function CajaVerPage() {
 
   return (
     <div className="p-6 space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/caja")}>
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
-          <h1 className="text-2xl font-bold tracking-tight">Caja #{caja.id}</h1>
-          <CajaEstadoBadge estado={caja.estado} />
-        </div>
-
-        {caja.estado === "abierta" && (
-          <div className="flex gap-2">
-            <RegistrarMovimientoModal
-              trigger={
-                <Button variant="outline" className="gap-2">
-                  <PlusCircle className="h-4 w-4" />
-                  Registrar movimiento
-                </Button>
-              }
-            />
-            <CerrarCajaModal
-              cajaId={caja.id}
-              trigger={
-                <Button variant="destructive" className="gap-2">
-                  <Lock className="h-4 w-4" />
-                  Cerrar caja
-                </Button>
-              }
-            />
-          </div>
-        )}
-      </div>
+      <EncabezadoPagina
+        titulo={`Caja #${caja.id}`}
+        etiquetas={<CajaEstadoBadge estado={caja.estado} />}
+        onVolver={() => navigate("/caja")}
+        acciones={
+          caja.estado === "abierta" && (
+            <>
+              <RegistrarMovimientoModal
+                trigger={
+                  <Button variant="outline" className="gap-2">
+                    <PlusCircle className="h-4 w-4" />
+                    Registrar movimiento
+                  </Button>
+                }
+              />
+              <CerrarCajaModal
+                cajaId={caja.id}
+                trigger={
+                  <Button variant="destructive" className="gap-2">
+                    <Lock className="h-4 w-4" />
+                    Cerrar caja
+                  </Button>
+                }
+              />
+            </>
+          )
+        }
+      />
 
       <CajaVerResumen resumen={resumen} />
       <CajaVerInfoGeneral caja={caja} resumen={resumen} />

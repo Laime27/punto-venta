@@ -1,27 +1,44 @@
-import { ChevronDown } from "lucide-react";
-import { useTextoExpandible } from "@/hooks/useTextoExpandible";
+import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface Props {
-  texto: string;
+  texto?: string | null;
   className?: string;
+  vacio?: string;
 }
 
-export function TextoExpandible({ texto, className }: Props) {
-  const { referencia, expandido, esLargo, alternar } = useTextoExpandible(texto);
+export function TextoExpandible({ texto, className, vacio = "—" }: Props) {
+  const parrafoRef = useRef<HTMLParagraphElement>(null);
+  const [expandido, setExpandido] = useState(false);
+  const [desborda, setDesborda] = useState(false);
+
+  useLayoutEffect(() => {
+    const parrafo = parrafoRef.current;
+    if (!parrafo || expandido) return;
+
+    const medir = () => setDesborda(parrafo.scrollHeight > parrafo.clientHeight + 1);
+    medir();
+
+    const observador = new ResizeObserver(medir);
+    observador.observe(parrafo);
+    return () => observador.disconnect();
+  }, [texto, expandido]);
+
+  if (!texto?.trim()) {
+    return <span className="text-muted-foreground">{vacio}</span>;
+  }
 
   return (
-    <div className={cn("whitespace-normal", className)}>
-      <p ref={referencia} className={cn("break-words", !expandido && "line-clamp-2")}>
+    <div className={cn("max-w-xs text-left", className)}>
+      <p ref={parrafoRef} className={cn("whitespace-pre-line break-words", !expandido && "line-clamp-2")}>
         {texto}
       </p>
-      {esLargo && (
+      {(desborda || expandido) && (
         <button
           type="button"
-          onClick={alternar}
-          className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+          onClick={() => setExpandido((valor) => !valor)}
+          className="mt-0.5 text-xs font-medium text-primary hover:underline"
         >
-          <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", expandido && "rotate-180")} />
           {expandido ? "Ver menos" : "Ver más"}
         </button>
       )}

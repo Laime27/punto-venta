@@ -3,12 +3,12 @@ import { Plus } from "lucide-react";
 import { AppPagination } from "@/components/AppPagination";
 import { Table, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAjusteInventarioListar } from "../../hooks/general/useAjusteInventarioListar";
 import { AjusteInventarioTableBody } from "./AjusteInventarioTableBody";
 import { AjusteInventarioFilters } from "./AjusteInventarioFilters";
 import { Puede } from "@/features/auth/components/Puede";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function AjusteInventarioTable() {
   const navigate = useNavigate();
@@ -16,25 +16,21 @@ export function AjusteInventarioTable() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            Ajustes de Inventario
-            <Badge>{data.total}</Badge>
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Recuentos físicos, pérdidas y productos dañados.
-          </p>
-        </div>
-        <Puede permiso="ajuste.crear">
-          <Button onClick={() => navigate("/ajuste-inventario/crear")} className="gap-2">
-            <Plus className="h-4 w-4" />
-            Nuevo ajuste
-          </Button>
-        </Puede>
-      </div>
-
-      <AjusteInventarioFilters filtros={filtros} />
+      <EncabezadoPagina
+        titulo="Ajustes de Inventario"
+        total={data.total}
+        descripcion="Recuentos físicos, pérdidas y productos dañados."
+        acciones={
+          <Puede permiso="ajuste.crear">
+            <Button onClick={() => navigate("/ajuste-inventario/crear")} className="gap-2">
+              <Plus className="h-4 w-4" />
+              Nuevo ajuste
+            </Button>
+          </Puede>
+        }
+      >
+        <AjusteInventarioFilters filtros={filtros} />
+      </EncabezadoPagina>
 
       <Card>
         <CardContent className="p-0">

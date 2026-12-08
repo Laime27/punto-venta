@@ -41,7 +41,7 @@ class ReporteDatosService
             ReporteEnum::VENTAS, ReporteEnum::PRODUCTOS => $this->reporteVentasService->productos($filtros),
             ReporteEnum::CUENTAS_POR_COBRAR => $this->reporteCobranzaService->clientes($filtros),
             ReporteEnum::INVENTARIO => $this->reporteInventarioService->productos($filtros),
-            ReporteEnum::PERDIDAS => $this->reporteInventarioService->perdidasPorProducto($filtros),
+            ReporteEnum::PERDIDAS => $this->reporteInventarioService->perdidasDetalle($filtros),
         };
     }
 }

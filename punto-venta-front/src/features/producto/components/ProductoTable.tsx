@@ -1,4 +1,4 @@
-import { Plus, Upload } from "lucide-react"
+import { Plus } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { AppPagination } from "@/components/AppPagination"
 import { ConfirmDialog } from "@/components/ConfirmDialog"
@@ -10,45 +10,47 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { useProductoHook } from "../hooks/ProductoHook"
 import { ProductoCarts } from "./ProductoCarts"
 import { ProductoTableBody } from "./ProductoTableBody"
 import { ProductoFilters } from "./ProductoFilters"
-import { ProductoImportModal } from "./ProductoImportModal"
-import { useProductoImportHook } from "../hooks/ProductoImportHook"
+import { useProductoExcel } from "../hooks/useProductoExcel"
+import { EncabezadoPagina } from "@/components/EncabezadoPagina"
+import { AccionesExcel } from "@/components/importacion/AccionesExcel"
+import { ImportacionModal } from "@/components/importacion/ImportacionModal"
 import { Card, CardContent } from "@/components/ui/card"
 import { StockLeyenda } from "@/components/StockBadge"
 import { Puede } from "@/features/auth/components/Puede"
 
 export function ProductoTable() {
   const { datos, paginacion, eliminar, filtrosState, listarSelectCategoria } = useProductoHook()
-  const importHook = useProductoImportHook()
+  const { importacion, exportacion } = useProductoExcel()
   const confirm = useConfirmDialog()
   const navigate = useNavigate()
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-          Productos
-          <Badge>{datos.total}</Badge>
-        </h2>
-        <div className="flex items-center gap-2">
-          <Puede permiso="producto.importar">
-            <Button variant="outline" onClick={importHook.funciones.abrirModal} className="gap-2">
-              <Upload className="h-4 w-4" />
-              Importar Excel
-            </Button>
-          </Puede>
-          <Puede permiso="producto.crear">
-            <Button onClick={() => navigate("/producto/crear")} className="gap-2">
-              <Plus className="h-4 w-4" />
-              Nuevo producto
-            </Button>
-          </Puede>
-        </div>
-      </div>
+      <EncabezadoPagina
+        titulo="Productos"
+        total={datos.total}
+        acciones={
+          <>
+            <AccionesExcel
+              permisoImportar="producto.importar"
+              permisoExportar="producto.exportar"
+              exportando={exportacion.exportando}
+              onImportar={importacion.funciones.abrirModal}
+              onExportar={exportacion.exportar}
+            />
+            <Puede permiso="producto.crear">
+              <Button onClick={() => navigate("/producto/crear")} className="gap-2">
+                <Plus className="h-4 w-4" />
+                Nuevo producto
+              </Button>
+            </Puede>
+          </>
+        }
+      />
 
       <div className="w-full">
         <ProductoCarts />
@@ -109,9 +111,7 @@ export function ProductoTable() {
         title="¿Eliminar producto?"
       />
 
-      <ProductoImportModal
-        importHook={importHook}
-      />
+      <ImportacionModal importacion={importacion} />
     </div>
   )
 }

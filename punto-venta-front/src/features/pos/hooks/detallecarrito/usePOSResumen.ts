@@ -65,6 +65,11 @@ export function usePOSResumen() {
     setTipoVenta("contado");
   };
 
+  const cambiarTipoVenta = (tipo: string) => {
+    setTipoVenta(tipo);
+    if (tipo === "credito") cuotasHook.iniciar(totalsHook.estado.porPagar);
+  };
+
   const abrirConfirmarCancelar = () => setConfirmarCancelarAbierto(true);
   const cerrarConfirmarCancelar = () => setConfirmarCancelarAbierto(false);
 
@@ -96,10 +101,7 @@ export function usePOSResumen() {
       }
     } else {
       const { porPagar } = totalsHook.estado;
-      const totalCuotas = cuotasHook.cuotas.reduce(
-        (sum, cuota) => sum + (Number(cuota.monto) || 0),
-        0
-      );
+      const { totalCuotas } = cuotasHook;
 
       if (cuotasHook.cuotas.length === 0) {
         toast.error("Debe agregar al menos una cuota");
@@ -204,7 +206,7 @@ export function usePOSResumen() {
       confirmarCancelarAbierto,
     },
     modificadores: {
-      setTipoVenta,
+      setTipoVenta: cambiarTipoVenta,
       abrirConfirmarCancelar,
       cerrarConfirmarCancelar,
     },

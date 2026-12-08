@@ -94,7 +94,7 @@ class DatabaseSeeder extends Seeder
         Empresa::create([
             'nombre' => 'Mi Empresa POS',
             'ruc' => '12345678901',
-            'telefono' => '987654321',
+            'telefono' => '995305303',
             'email' => 'contacto@miempresa.com',
             'direccion' => 'Calle Principal 123, Ciudad',
             'moneda_simbolo' => 'S/',

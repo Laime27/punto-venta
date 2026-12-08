@@ -87,7 +87,7 @@ export function MultiSearchableSelect({
     <div className="relative w-full" ref={dropdownRef}>
       <div
         onClick={() => setOpen(!open)}
-        className="flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-3 py-1.5 text-sm ring-offset-background placeholder:text-muted-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-text"
+        className="flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow] dark:bg-input/30 px-3 py-1.5 text-sm placeholder:text-muted-foreground focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 cursor-text"
       >
         {displaySelected.length > 0 ? (
           displaySelected.map((opt) => (

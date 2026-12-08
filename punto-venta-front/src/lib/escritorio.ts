@@ -36,3 +36,11 @@ export const guardarEnEscritorio = async (archivo: Blob, nombre: string) =>
   window.__TAURI__!.core.invoke<string | null>("guardar_archivo", new Uint8Array(await archivo.arrayBuffer()), {
     headers: { "x-nombre-archivo": encodeURIComponent(nombre) },
   });
+
+export const abrirEnNavegador = (url: string) => {
+  if (!esEscritorio()) {
+    window.open(url, "_blank", "noopener");
+    return Promise.resolve();
+  }
+  return window.__TAURI__!.core.invoke<void>("plugin:opener|open_url", { url });
+};

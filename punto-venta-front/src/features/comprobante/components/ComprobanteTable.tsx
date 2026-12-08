@@ -5,7 +5,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Select,
@@ -22,6 +21,7 @@ import { ComprobanteDetalleModal } from "./ComprobanteDetalleModal";
 import { ComprobanteMetricasCards } from "./ComprobanteMetricasCards";
 import { AnularComprobanteModal } from "./AnularComprobanteModal";
 import { useImprimirComprobanteHook } from "../hooks/useImprimirComprobanteHook";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function ComprobanteTable() {
   const navigate = useNavigate();
@@ -34,31 +34,28 @@ export function ComprobanteTable() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="flex items-center gap-2 text-2xl font-black tracking-tight text-foreground">
-            Comprobantes
-            <Badge> {datos.total} </Badge>
-          </h2>
-        </div>
-
-        <div className="flex items-center gap-2 text-sm self-end sm:self-auto">
-          <span className="text-sm font-bold text-foreground">Mostrar:</span>
-          <Select
-            value={String(filtrosState.filtros.per_page || 10)}
-            onValueChange={handlePerPageChange}
-          >
-            <SelectTrigger className="w-[85px] h-9 text-sm font-bold text-foreground">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="10" className="text-sm font-medium">10</SelectItem>
-              <SelectItem value="25" className="text-sm font-medium">25</SelectItem>
-              <SelectItem value="50" className="text-sm font-medium">50</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
+      <EncabezadoPagina
+        titulo="Comprobantes"
+        total={datos.total}
+        acciones={
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-sm font-medium text-muted-foreground">Mostrar:</span>
+            <Select
+              value={String(filtrosState.filtros.per_page || 10)}
+              onValueChange={handlePerPageChange}
+            >
+              <SelectTrigger className="w-[85px] h-9 text-sm">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="10">10</SelectItem>
+                <SelectItem value="25">25</SelectItem>
+                <SelectItem value="50">50</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        }
+      />
 
       <ComprobanteMetricasCards metricas={datos.metricas} isLoading={datos.isLoading} />
 
@@ -70,6 +67,7 @@ export function ComprobanteTable() {
             filtros={filtrosState.filtros}
             setFiltros={filtrosState.setFiltros}
             onLimpiar={filtrosState.limpiarFiltros}
+            clienteInicial={filtrosState.clienteInicial}
           />
         </CardContent>
       </Card>

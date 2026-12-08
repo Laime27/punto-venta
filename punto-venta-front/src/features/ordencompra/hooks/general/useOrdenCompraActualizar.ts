@@ -107,6 +107,7 @@ export const useOrdenCompraActualizar = () => {
     detalles,
     enviando,
     cargandoOrden,
+    proveedorInicial: ordenCompra?.proveedor ?? null,
     funciones: {
       agregarProducto,
       actualizarCantidad,

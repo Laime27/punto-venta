@@ -6,6 +6,7 @@ import {
   obtenerClienteId,
 } from "../services/ClienteService"
 import type { ClienteType } from "../types/ClienteType"
+import type { ClienteFormData } from "../validations/ClienteValidation"
 import {
   useCreateClienteMutation,
   useUpdateClienteMutation,
@@ -62,7 +63,7 @@ export const useClienteHook = () => {
 
   const cerrarModal = () => setModalOpen(false)
 
-  const onModalSubmit = async (data: any) => {
+  const onModalSubmit = async (data: ClienteFormData) => {
     if (selected) {
       await actualizar({ id: selected.id, data })
     } else {

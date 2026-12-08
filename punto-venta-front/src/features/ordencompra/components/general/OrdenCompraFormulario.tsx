@@ -8,6 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { SearchableSelect } from "@/components/SearchableSelect";
+import { CampoConCreacion } from "@/components/CampoConCreacion";
+import { ProveedorModal } from "@/features/proveedor/components/ProveedorModal";
+import { useProveedorCreacionRapida } from "@/features/proveedor/hooks/useProveedorCreacionRapida";
+import type { ProveedorType } from "@/features/proveedor/types/ProveedorType";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { OrdenCompraBuscadorProducto } from "./OrdenCompraBuscadorProducto";
 import { listarSelectProveedor } from "@/features/proveedor/services/ProveedorService";
@@ -21,6 +25,7 @@ interface Props {
   detalles: OrdenCompraDetalleType[];
   enviando: boolean;
   isEditMode?: boolean;
+  proveedorInicial?: ProveedorType | null;
   funciones: {
     agregarProducto: (producto: { id: number; nombre: string; precio_compra?: number }) => void;
     actualizarCantidad: (index: number, valor: number) => void;
@@ -36,11 +41,15 @@ export function OrdenCompraFormulario({
   detalles,
   enviando,
   isEditMode = false,
+  proveedorInicial = null,
   funciones,
 }: Props) {
   const { simbolo } = useMonedaHook();
   const { register, control, formState: { errors } } = form;
   const navigate = useNavigate();
+  const proveedorRapido = useProveedorCreacionRapida((id) =>
+    form.setValue("proveedor_id", id, { shouldDirty: true, shouldValidate: true })
+  );
 
   return (
     <form onSubmit={funciones.onSubmit} onKeyDown={evitarEnvioConEnter}>
@@ -145,16 +154,30 @@ export function OrdenCompraFormulario({
                 control={control}
                 name="proveedor_id"
                 render={({ field }) => (
-                  <SearchableSelect
-                    value={field.value ?? null}
-                    onChange={field.onChange}
-                    queryKey="selectProveedores"
-                    fetchFn={listarSelectProveedor}
-                    placeholder="Seleccionar proveedor..."
-                    searchPlaceholder="Buscar proveedor..."
-                    allowClear
-                    clearText="Sin proveedor"
-                  />
+                  <CampoConCreacion
+                    titulo="Nuevo proveedor"
+                    permiso="proveedor.crear"
+                    onCrear={proveedorRapido.abrir}
+                    modal={
+                      <ProveedorModal
+                        open={proveedorRapido.abierto}
+                        onClose={proveedorRapido.cerrar}
+                        onSubmit={proveedorRapido.guardar}
+                      />
+                    }
+                  >
+                    <SearchableSelect
+                      value={field.value ?? null}
+                      onChange={field.onChange}
+                      queryKey="selectProveedores"
+                      fetchFn={listarSelectProveedor}
+                      placeholder="Seleccionar proveedor..."
+                      searchPlaceholder="Buscar proveedor..."
+                      allowClear
+                      clearText="Sin proveedor"
+                      initialOption={proveedorRapido.ultimaCreada ?? proveedorInicial}
+                    />
+                  </CampoConCreacion>
                 )}
               />
               {errors.proveedor_id && (

@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Exports\PlantillaExport;
 use App\Exports\ProductoExport;
-use App\Http\Requests\ImportarFilasProductoRequest;
+use App\Http\Requests\ImportarFilasRequest;
 use App\Http\Requests\ProductoRequest;
 use App\Services\ProductoService;
 use Illuminate\Http\Request;
@@ -66,12 +65,12 @@ class ProductoController extends Controller
 
     public function exportar()
     {
-        return Excel::download(new ProductoExport, 'productos.xlsx');
+        return Excel::download(ProductoExport::productos(), 'productos.xlsx');
     }
 
-    public function descargarPlantilla()
+    public function plantilla()
     {
-        return Excel::download(new PlantillaExport, 'plantilla_productos.xlsx');
+        return Excel::download(ProductoExport::plantilla(), 'plantilla_productos.xlsx');
     }
 
     public function importar(Request $request)
@@ -93,7 +92,7 @@ class ProductoController extends Controller
         return response()->json(['mensaje' => $resultado['mensaje']], 200);
     }
 
-    public function importarFilas(ImportarFilasProductoRequest $request)
+    public function importarFilas(ImportarFilasRequest $request)
     {
         $resultado = $this->productoService->importarFilasProductos($request->input('filas'), auth()->id());
 

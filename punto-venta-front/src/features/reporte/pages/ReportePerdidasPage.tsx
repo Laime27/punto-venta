@@ -2,10 +2,10 @@ import { useReporte } from "../hooks/useReporte";
 import { ReporteEncabezado } from "../components/ReporteEncabezado";
 import { ReporteFiltros } from "../components/ReporteFiltros";
 import { ReportePerdidasContenido } from "../components/perdidas/ReportePerdidasContenido";
-import type { PerdidaProductoType, ReportePerdidasType } from "../types/ReporteType";
+import type { PerdidaDetalleType, ReportePerdidasType } from "../types/ReporteType";
 
 export function ReportePerdidasPage() {
-  const { filtros, datos, cargando, detalle, exportacion } = useReporte<ReportePerdidasType, PerdidaProductoType>("perdidas", true);
+  const { filtros, datos, cargando, detalle, exportacion } = useReporte<ReportePerdidasType, PerdidaDetalleType>("perdidas", true);
 
   return (
     <div className="p-6 space-y-6">

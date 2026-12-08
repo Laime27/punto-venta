@@ -5,6 +5,7 @@ import { useOrdenCompraRecibir } from "../hooks/recibir/useOrdenCompraRecibir";
 import { OrdenCompraRecibirForm } from "../components/recibir/OrdenCompraRecibirForm";
 import { OrdenCompraRecibirInfoGeneral } from "../components/recibir/OrdenCompraRecibirInfoGeneral";
 import { OrdenCompraEstadoBadge } from "../components/general/OrdenCompraEstadoBadge";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function OrdenCompraRecibirPage() {
   const {
@@ -35,20 +36,12 @@ export function OrdenCompraRecibirPage() {
 
   return (
     <div className="p-6 mx-auto space-y-6">
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={cancelar}>
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
-        <div className="flex-1">
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight">Recibir Orden de Compra</h1>
-            <OrdenCompraEstadoBadge estado={ordenCompra.estado} />
-          </div>
-          <p className="text-sm text-muted-foreground">
-            Registra los productos que van llegando al almacén.
-          </p>
-        </div>
-      </div>
+      <EncabezadoPagina
+        titulo="Recibir Orden de Compra"
+        etiquetas={<OrdenCompraEstadoBadge estado={ordenCompra.estado} />}
+        descripcion="Registra los productos que van llegando al almacén."
+        onVolver={cancelar}
+      />
 
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

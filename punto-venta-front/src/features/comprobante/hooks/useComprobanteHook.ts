@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "react-router-dom";
 import { useDebounce } from "@/hooks/useDebounce";
 import { listarComprobantes } from "../services/ComprobanteService";
 import type {
@@ -28,10 +29,21 @@ const METRICAS_INICIALES: ComprobanteMetricasType = {
   monto_anulado: 0,
 };
 
+interface EstadoNavegacion {
+  cliente?: { id: number; nombre: string };
+}
+
 export const useComprobanteHook = () => {
+  const location = useLocation();
+  const clienteInicial = (location.state as EstadoNavegacion | null)?.cliente ?? null;
+
   const [pagina, setPagina] = useState(1);
   const [search, setSearch] = useState("");
-  const [filtros, setFiltros] = useState<FiltrosComprobanteType>(FILTROS_INICIALES);
+  const [filtros, setFiltros] = useState<FiltrosComprobanteType>(() =>
+    clienteInicial
+      ? { ...FILTROS_INICIALES, cliente_id: clienteInicial.id, forma_pago: "credito", estado: "pendiente" }
+      : FILTROS_INICIALES
+  );
 
   const [detalleId, setDetalleId] = useState<number | null>(null);
   const [modalDetalleOpen, setModalDetalleOpen] = useState(false);
@@ -120,6 +132,7 @@ export const useComprobanteHook = () => {
       filtros,
       setFiltros: handleFiltrosChange,
       limpiarFiltros,
+      clienteInicial,
     },
     modales: {
       detalleId,

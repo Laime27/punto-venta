@@ -13,9 +13,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Http\UploadedFile;
-use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\ProductoImport;
-use App\Imports\ProductoLecturaImport;
+use App\Support\LectorExcel;
+use App\Support\Texto;
 
 class ProductoService
 {
@@ -143,7 +143,7 @@ class ProductoService
         $producto = Producto::findOrFail($id);
 
         $proveedores = $datos['proveedores'] ?? null;
-        unset($datos['proveedores']);
+        unset($datos['proveedores'], $datos['stock']);
         $datos = $this->sinCostoSiNoAutorizado($datos);
         $this->validarDatosProducto($datos, $producto);
 
@@ -156,13 +156,7 @@ class ProductoService
         }
 
         DB::transaction(function () use ($producto, $datos, $proveedores) {
-            $stockAnterior = (float) Producto::whereKey($producto->id)->lockForUpdate()->value('stock');
-
             $producto->update($datos);
-
-            if (array_key_exists('stock', $datos) && $datos['stock'] !== null) {
-                $this->registrarCambioStock($producto, $stockAnterior, (float) $datos['stock'], TipoMovimientoEnum::ARTICULO_EDITADO, 'Stock modificado al editar el producto');
-            }
 
             if ($proveedores !== null) {
                 $producto->proveedores()->sync($proveedores);
@@ -290,10 +284,6 @@ class ProductoService
         ];
     }
 
-    /**
-     * Valida TODAS las filas (no se detiene en la primera con error)
-     * para que el usuario vea y corrija todos los errores de una vez.
-     */
     private function validarFilasImportacion(array $filas, ProductoImport $import): array
     {
         $errores = [];
@@ -334,7 +324,6 @@ class ProductoService
                 continue;
             }
 
-            // Igual que la collation de la BD (ai_ci): ignora mayúsculas y tildes
             $claveNombre = Str::lower(Str::ascii($nombre));
 
             if (isset($nombresVistos[$claveNombre])) {
@@ -360,10 +349,6 @@ class ProductoService
         return $errores;
     }
 
-    /**
-     * Sin código de barras la fila actualiza el producto por nombre, así que no hay conflicto.
-     * Con código, el nombre no puede pertenecer a un producto con otro código (nombre único, igual que ProductoRequest).
-     */
     private function productoConMismoNombre(string $nombre, string $codigo): ?Producto
     {
         if ($codigo === '') {
@@ -375,10 +360,6 @@ class ProductoService
             ->first();
     }
 
-    /**
-     * Quita espacios al inicio/fin y deja un solo espacio entre palabras
-     * ("  Coca   Cola " => "Coca Cola"), incluidos espacios no separables pegados desde Excel.
-     */
     private function normalizarFilaImportacion(array $fila): array
     {
         foreach (['nombre', 'categoria', 'unidad', 'codigo_barras', 'descripcion'] as $campo) {
@@ -386,11 +367,9 @@ class ProductoService
                 continue;
             }
 
-            $valor = $campo === 'descripcion'
-                ? trim($fila[$campo])
-                : trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $fila[$campo]));
-
-            $fila[$campo] = $valor === '' ? null : $valor;
+            $fila[$campo] = $campo === 'descripcion'
+                ? (trim($fila[$campo]) ?: null)
+                : Texto::compactar($fila[$campo]);
         }
 
         return $fila;
@@ -398,20 +377,6 @@ class ProductoService
 
     private function leerFilasExcel(UploadedFile $archivo): array
     {
-        $hoja = Excel::toArray(new ProductoLecturaImport, $archivo)[0] ?? [];
-        $filas = [];
-
-        foreach ($hoja as $indice => $fila) {
-            if (collect($fila)->filter(fn ($valor) => !blank($valor))->isEmpty()) {
-                continue;
-            }
-
-            $filas[] = $this->normalizarFilaImportacion(['fila' => $indice + 2] + array_map(
-                fn ($valor) => is_float($valor) && floor($valor) == $valor ? (int) $valor : $valor,
-                $fila
-            ));
-        }
-
-        return $filas;
+        return array_map(fn (array $fila) => $this->normalizarFilaImportacion($fila), LectorExcel::leerFilas($archivo));
     }
 }

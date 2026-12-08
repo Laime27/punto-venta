@@ -6,6 +6,7 @@ import { useCotizacionVer } from "../hooks/ver/useCotizacionVer";
 import { CotizacionEstadoBadge } from "../components/general/CotizacionEstadoBadge";
 import { CotizacionVerDetalles } from "../components/ver/CotizacionVerDetalles";
 import { CotizacionVerInformacionGeneral } from "../components/ver/CotizacionVerInformacionGeneral";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function CotizacionVerPage() {
   const { cotizacion, isLoading } = useCotizacionVer();
@@ -32,17 +33,11 @@ export function CotizacionVerPage() {
 
   return (
     <div className="p-6 mx-auto space-y-6">
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate("/cotizacion")}>
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
-        <div className="flex-1">
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight">Detalle de Cotización</h1>
-            <CotizacionEstadoBadge estado={cotizacion.estado} />
-          </div>
-        </div>
-      </div>
+      <EncabezadoPagina
+        titulo="Detalle de Cotización"
+        etiquetas={<CotizacionEstadoBadge estado={cotizacion.estado} />}
+        onVolver={() => navigate("/cotizacion")}
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="md:col-span-2 space-y-6">

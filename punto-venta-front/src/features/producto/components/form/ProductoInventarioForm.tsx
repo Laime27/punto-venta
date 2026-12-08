@@ -6,9 +6,10 @@ import type { ProductoFormValues } from "../../validations/ProductoValidation"
 
 interface ProductoInventarioFormProps {
   form: UseFormReturn<ProductoFormValues>
+  edicion?: boolean
 }
 
-export function ProductoInventarioForm({ form }: ProductoInventarioFormProps) {
+export function ProductoInventarioForm({ form, edicion = false }: ProductoInventarioFormProps) {
   const {
     register,
     formState: { errors },
@@ -27,8 +28,15 @@ export function ProductoInventarioForm({ form }: ProductoInventarioFormProps) {
               id="stock"
               type="number"
               step="0.01"
+              readOnly={edicion}
+              className={edicion ? "bg-muted cursor-not-allowed" : undefined}
               {...register("stock")}
             />
+            {edicion && (
+              <p className="text-xs text-muted-foreground">
+                Para cambiar el stock usa una orden de compra o un ajuste de inventario.
+              </p>
+            )}
             {errors.stock && (
               <p className="text-xs text-destructive">
                 {errors.stock.message}

@@ -43,7 +43,7 @@ export function ComprobanteDetalleCreditos({
                 <span className="font-semibold text-foreground">{cuota.fecha}</span>
               </div>
               <div className="text-right">
-                <span className="text-muted-foreground block text-[11px]">Monto</span>
+                <span className="text-muted-foreground block text-[11px]">Monto a crédito</span>
                 <span className="font-bold text-foreground">
                   {simbolo} {formatearMoneda(cuota.monto)}
                 </span>
@@ -64,7 +64,7 @@ export function ComprobanteDetalleCreditos({
           <div className="grid grid-cols-[50px_1fr_130px_130px_110px] gap-2 px-4 py-3 bg-muted text-sm font-bold text-foreground border-b">
             <div className="text-center">#</div>
             <div>VENCIMIENTO</div>
-            <div className="text-right">MONTO</div>
+            <div className="text-right">MONTO A CRÉDITO</div>
             <div className="text-right">SALDO PENDIENTE</div>
             <div className="text-center">ESTADO</div>
           </div>

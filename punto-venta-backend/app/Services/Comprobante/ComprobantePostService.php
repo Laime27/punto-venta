@@ -17,6 +17,7 @@ use App\Enums\EstadoComprobanteEnum;
 use App\Enums\EstadoComprobanteCreditoEnum;
 use App\Enums\FormaPagoEnum;
 use App\Enums\TipoMetodoPagoEnum;
+use App\Enums\TipoComprobantePagoEnum;
 use App\Models\MetodoPago;
 use App\Models\TipoComprobante;
 use App\Models\Cliente;
@@ -226,6 +227,7 @@ class ComprobantePostService
                 'comprobante_id' => $comprobante->id,
                 'caja_id' => $comprobante->caja_id,
                 'metodo_pago_id' => $pago['metodo_pago_id'],
+                'tipo' => TipoComprobantePagoEnum::VENTA->value,
                 'monto' => $pago['monto'],
                 'monto_devuelto' => $montoDevuelto,
                 'referencia' => null

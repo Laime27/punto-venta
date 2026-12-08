@@ -21,6 +21,7 @@ interface Props {
   filtros: FiltrosComprobanteType;
   setFiltros: (nuevosFiltros: Partial<FiltrosComprobanteType>) => void;
   onLimpiar: () => void;
+  clienteInicial?: { id: number; nombre: string } | null;
 }
 
 export function ComprobanteFilters({
@@ -29,6 +30,7 @@ export function ComprobanteFilters({
   filtros,
   setFiltros,
   onLimpiar,
+  clienteInicial,
 }: Props) {
   const {
     estados,
@@ -130,6 +132,7 @@ export function ComprobanteFilters({
           onChange={(val) => setFiltros({ cliente_id: val })}
           queryKey="select-clientes-comprobantes"
           fetchFn={listarSelectCliente}
+          initialOption={clienteInicial}
           placeholder="Todos los clientes"
           searchPlaceholder="Buscar cliente..."
           allowClear

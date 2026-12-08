@@ -9,6 +9,7 @@ import type { IndicadorReporte } from "@/features/reporte/types/ReporteType";
 import { useDashboardHook } from "../hooks/useDashboardHook";
 import { DashboardStockBajo } from "./DashboardStockBajo";
 import { DashboardUltimasVentas } from "./DashboardUltimasVentas";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function DashboardAdministrador() {
   const { datos, cargando } = useDashboardHook();
@@ -48,10 +49,7 @@ export function DashboardAdministrador() {
 
   return (
     <div className="space-y-6 p-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-        <p className="text-sm text-muted-foreground">Resumen del negocio al día de hoy.</p>
-      </div>
+      <EncabezadoPagina titulo="Dashboard" descripcion="Resumen del negocio al día de hoy." />
 
       <ReporteIndicadores indicadores={indicadores} cargando={cargando} />
 

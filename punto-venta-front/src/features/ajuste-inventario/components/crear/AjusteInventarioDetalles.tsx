@@ -2,7 +2,8 @@ import { PackageOpen } from "lucide-react";
 import { useWatch, type FieldArrayWithId, type UseFormReturn } from "react-hook-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AjusteInventarioBuscadorProducto } from "./AjusteInventarioBuscadorProducto";
-import { AjusteInventarioDetalleFila } from "./AjusteInventarioDetalleFila";
+import { AjusteInventarioDetalleFila, columnasFila } from "./AjusteInventarioDetalleFila";
+import { AjusteColumnaExtraEncabezado } from "../general/AjusteColumnaExtra";
 import type { AjusteInventarioFormValues } from "../../validations/AjusteInventarioValidation";
 import type { ProductoAjusteResultado, TipoAjusteType } from "../../types/AjusteInventarioType";
 
@@ -16,6 +17,7 @@ interface Props {
 
 export function AjusteInventarioDetalles({ form, fields, tipoSeleccionado, onAgregar, onEliminar }: Props) {
   const detalles = useWatch({ control: form.control, name: "detalles" }) ?? [];
+  const { columnaExtra } = tipoSeleccionado;
 
   return (
     <Card>
@@ -27,12 +29,16 @@ export function AjusteInventarioDetalles({ form, fields, tipoSeleccionado, onAgr
         <AjusteInventarioBuscadorProducto onAgregar={onAgregar} />
 
         <div className="rounded-lg border overflow-hidden">
-          <div className="grid grid-cols-[1fr_90px_130px_90px_90px_40px] gap-2 px-4 py-2 bg-muted/50 text-xs font-semibold uppercase text-muted-foreground border-b">
+          <div className={`grid ${columnasFila(columnaExtra)} gap-2 px-4 py-2 bg-muted/50 text-xs font-semibold uppercase text-muted-foreground border-b`}>
             <div>Producto</div>
             <div className="text-center">Stock actual</div>
             <div className="text-center">{tipoSeleccionado.etiquetaCantidad}</div>
             <div className="text-center">Stock nuevo</div>
-            <div className="text-center">Diferencia</div>
+            {columnaExtra && (
+              <div className="text-center">
+                <AjusteColumnaExtraEncabezado columna={columnaExtra} />
+              </div>
+            )}
             <div />
           </div>
 
@@ -50,6 +56,7 @@ export function AjusteInventarioDetalles({ form, fields, tipoSeleccionado, onAgr
                   index={index}
                   detalle={detalles[index] ?? field}
                   tipo={tipoSeleccionado.id}
+                  columnaExtra={columnaExtra}
                   onEliminar={() => onEliminar(index)}
                 />
               ))}

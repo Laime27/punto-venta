@@ -95,7 +95,7 @@ export function AnularComprobanteModal({
               value={motivo}
               onChange={(e) => setMotivo(e.target.value)}
               placeholder="Ej: Cliente solicitó devolución por producto defectuoso..."
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-none"
+              className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm text-foreground shadow-xs dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 resize-none"
               disabled={estaEnviando}
               autoFocus
             />

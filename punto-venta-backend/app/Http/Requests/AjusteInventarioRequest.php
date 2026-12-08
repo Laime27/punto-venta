@@ -17,6 +17,7 @@ class AjusteInventarioRequest extends FormRequest
     {
         return [
             'tipo_movimiento_id' => ['required', 'integer', Rule::in([
+                TipoMovimientoEnum::RECIBIR_ARTICULOS->value,
                 TipoMovimientoEnum::RECUENTO_INVENTARIO->value,
                 TipoMovimientoEnum::PERDIDA->value,
                 TipoMovimientoEnum::DANO->value,
@@ -32,7 +33,7 @@ class AjusteInventarioRequest extends FormRequest
     {
         return [
             'tipo_movimiento_id.required' => 'El tipo de ajuste es obligatorio.',
-            'tipo_movimiento_id.in' => 'El tipo de ajuste debe ser recuento, pérdida o daño.',
+            'tipo_movimiento_id.in' => 'El tipo de ajuste debe ser recibir artículos, recuento, pérdida o daño.',
             'detalles.required' => 'Debe agregar al menos un producto.',
             'detalles.min' => 'Debe agregar al menos un producto.',
             'detalles.*.producto_id.distinct' => 'Un producto no puede repetirse en el mismo ajuste.',

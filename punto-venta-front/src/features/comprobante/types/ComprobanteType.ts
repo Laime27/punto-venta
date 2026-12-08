@@ -12,12 +12,16 @@ export interface TipoComprobanteType {
   activo?: boolean;
 }
 
+export type TipoComprobantePagoType = "venta" | "abono";
+
 export interface ComprobantePagoType {
   id: number;
   comprobante_id: number;
   metodo_pago_id: number;
+  tipo: TipoComprobantePagoType;
   monto: string | number;
   referencia?: string | null;
+  created_at: string;
   metodo_pago?: MetodoPagoType;
 }
 

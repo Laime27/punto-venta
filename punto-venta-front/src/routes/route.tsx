@@ -3,7 +3,7 @@ import DashboardLayout from "@/layout/dashboard";
 import { PaginaNoEncontrada } from "@/components/PaginaNoEncontrada";
 import Auth from "@/features/auth";
 import { ProtectedRoute, PublicRoute } from "./ProtectedRoute";
-import { AdministradorRoute, PermisoRoute } from "./PermisoRoute";
+import { PermisoRoute } from "./PermisoRoute";
 import type { RequisitoPermiso } from "@/features/auth/hooks/usePermisos";
 import Dashboard from "@/features/admin/dashboard";
 import Categoria from "@/features/categoria";
@@ -42,6 +42,7 @@ import Usuario from "@/features/usuario";
 import Rol from "@/features/rol";
 import { RolFormPage } from "@/features/rol/pages/RolFormPage";
 import Respaldo from "@/features/respaldo";
+import AcercaDe from "@/features/acerca-de";
 
 const ruta = (path: string, permiso: RequisitoPermiso, element: ReactNode) => ({
   path,
@@ -102,7 +103,8 @@ export const routes = [
           ruta("/roles", "rol.gestionar", <Rol />),
           ruta("/roles/crear", "rol.gestionar", <RolFormPage />),
           ruta("/roles/:id/editar", "rol.gestionar", <RolFormPage />),
-          { path: "/respaldo", element: <AdministradorRoute><Respaldo /></AdministradorRoute> },
+          ruta("/respaldo", "configuracion.respaldo", <Respaldo />),
+          ruta("/acerca-de", "configuracion.acerca_de", <AcercaDe />),
           { path: "*", element: <PaginaNoEncontrada /> },
         ]
       }

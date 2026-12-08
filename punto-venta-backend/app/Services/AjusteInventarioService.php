@@ -81,7 +81,11 @@ class AjusteInventarioService
         $this->validarCantidad($tipo, $producto, $cantidad);
 
         $stockAnterior = (float) $producto->stock;
-        $stockActual = $tipo === TipoMovimientoEnum::RECUENTO_INVENTARIO ? $cantidad : round($stockAnterior - $cantidad, 2);
+        $stockActual = match ($tipo) {
+            TipoMovimientoEnum::RECUENTO_INVENTARIO => $cantidad,
+            TipoMovimientoEnum::RECIBIR_ARTICULOS => round($stockAnterior + $cantidad, 2),
+            default => round($stockAnterior - $cantidad, 2),
+        };
         $diferencia = round($stockActual - $stockAnterior, 2);
 
         AjusteInventarioDetalle::create([
@@ -125,7 +129,7 @@ class AjusteInventarioService
             throw new BusinessException("La cantidad de {$producto->nombre} debe ser mayor a 0.");
         }
 
-        if ($cantidad > (float) $producto->stock) {
+        if ($tipo !== TipoMovimientoEnum::RECIBIR_ARTICULOS && $cantidad > (float) $producto->stock) {
             throw new BusinessException("La cantidad de {$producto->nombre} ({$cantidad}) supera el stock disponible ({$producto->stock}).");
         }
     }

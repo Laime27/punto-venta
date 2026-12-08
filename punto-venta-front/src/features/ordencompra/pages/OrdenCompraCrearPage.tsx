@@ -1,8 +1,7 @@
-import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import { OrdenCompraFormulario } from "../components/general/OrdenCompraFormulario";
 import { useOrdenCompraCrear } from "../hooks/general/useOrdenCompraCrear";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function OrdenCompraCrearPage() {
   const {
@@ -16,17 +15,11 @@ export function OrdenCompraCrearPage() {
 
   return (
     <div className="p-6 space-y-6">
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate("/orden-compra")}>
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Nueva Orden de Compra</h1>
-          <p className="text-sm text-muted-foreground">
-            Complete los datos y agregue los productos a pedir.
-          </p>
-        </div>
-      </div>
+      <EncabezadoPagina
+        titulo="Nueva Orden de Compra"
+        descripcion="Complete los datos y agregue los productos a pedir."
+        onVolver={() => navigate("/orden-compra")}
+      />
 
       <OrdenCompraFormulario
         form={form}

@@ -15,7 +15,7 @@ export default function CategoriaPageDashboard() {
 
   return (
     <TooltipProvider delayDuration={0}>
-      <SidebarProvider className=" bg-background">
+      <SidebarProvider className="bg-app">
         <DashboardSidebar />
 
         <div className="flex flex-1 flex-col min-w-0 h-full">

@@ -105,14 +105,14 @@ class ReporteInventarioService
 
     public function perdidasPaginadas(array $filtros): LengthAwarePaginator
     {
-        return $this->consultaPerdidasProducto($filtros)
+        return $this->consultaPerdidasDetalle($filtros)
             ->paginate($filtros['per_page'])
-            ->through(fn($fila) => $this->mapearPerdida($fila));
+            ->through(fn($fila) => $this->mapearPerdidaDetalle($fila));
     }
 
-    public function perdidasPorProducto(array $filtros): Collection
+    public function perdidasDetalle(array $filtros): Collection
     {
-        return $this->consultaPerdidasProducto($filtros)->get()->map(fn($fila) => $this->mapearPerdida($fila));
+        return $this->consultaPerdidasDetalle($filtros)->get()->map(fn($fila) => $this->mapearPerdidaDetalle($fila));
     }
 
     private function valorPorCategoria(array $filtros): Collection
@@ -179,6 +179,28 @@ class ReporteInventarioService
             ->orderByDesc('valor');
     }
 
+    private function consultaPerdidasDetalle(array $filtros): Builder
+    {
+        return $this->ajustesConPerdida($filtros)
+            ->join('productos', 'productos.id', '=', 'ajuste_inventario_detalles.producto_id')
+            ->join('tipos_movimientos', 'tipos_movimientos.id', '=', 'ajustes_inventario.tipo_movimiento_id')
+            ->selectRaw('
+                ajuste_inventario_detalles.id,
+                ajustes_inventario.id as ajuste_id,
+                ajustes_inventario.serie,
+                ajustes_inventario.correlativo,
+                ajustes_inventario.fecha_emision,
+                ajustes_inventario.motivo,
+                tipos_movimientos.nombre as tipo,
+                productos.nombre,
+                productos.codigo_barras,
+                -ajuste_inventario_detalles.diferencia as unidades,
+                ajuste_inventario_detalles.costo_unitario
+            ')
+            ->orderByDesc('ajustes_inventario.fecha_emision')
+            ->orderByDesc('ajuste_inventario_detalles.id');
+    }
+
     private function ajustesConPerdida(array $filtros): Builder
     {
         return DB::table('ajuste_inventario_detalles')
@@ -223,6 +245,26 @@ class ReporteInventarioService
             'codigo_barras' => $fila->codigo_barras,
             'unidades' => round((float) $fila->unidades, 2),
             'valor' => round((float) $fila->valor, 2),
+        ];
+    }
+
+    private function mapearPerdidaDetalle(object $fila): array
+    {
+        $unidades = (float) $fila->unidades;
+        $costoUnitario = (float) $fila->costo_unitario;
+
+        return [
+            'id' => $fila->id,
+            'ajuste_id' => $fila->ajuste_id,
+            'documento' => $fila->serie && $fila->correlativo ? "{$fila->serie}-{$fila->correlativo}" : null,
+            'fecha' => $fila->fecha_emision,
+            'tipo' => $fila->tipo,
+            'nombre' => $fila->nombre,
+            'codigo_barras' => $fila->codigo_barras,
+            'unidades' => round($unidades, 2),
+            'costo_unitario' => round($costoUnitario, 2),
+            'total' => round($unidades * $costoUnitario, 2),
+            'observacion' => $fila->motivo,
         ];
     }
 }

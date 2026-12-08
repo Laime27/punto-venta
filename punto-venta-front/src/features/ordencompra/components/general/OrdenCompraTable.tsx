@@ -9,11 +9,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { useOrdenCompraListar } from "../../hooks/general/useOrdenCompraListar";
 import { OrdenCompraTableBody } from "./OrdenCompraTableBody";
 import { Card, CardContent } from "@/components/ui/card";
 import { Puede } from "@/features/auth/components/Puede";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function OrdenCompraTable() {
   const navigate = useNavigate();
@@ -21,20 +21,18 @@ export function OrdenCompraTable() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            Órdenes de Compra
-            <Badge>{data.total}</Badge>
-          </h2>
-        </div>
-        <Puede permiso="orden_compra.crear">
-          <Button onClick={() => navigate("/orden-compra/crear")} className="gap-2">
-            <Plus className="h-4 w-4" />
-            Nueva orden
-          </Button>
-        </Puede>
-      </div>
+      <EncabezadoPagina
+        titulo="Órdenes de Compra"
+        total={data.total}
+        acciones={
+          <Puede permiso="orden_compra.crear">
+            <Button onClick={() => navigate("/orden-compra/crear")} className="gap-2">
+              <Plus className="h-4 w-4" />
+              Nueva orden
+            </Button>
+          </Puede>
+        }
+      />
 
       <Card>
         <CardContent className="p-0">

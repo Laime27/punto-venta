@@ -117,7 +117,7 @@ class ReporteExcelService
                 'Clientes con atraso' => $ind['clientes_con_vencidos'],
             ]),
             $this->hoja('Clientes',
-                ['Cliente', 'Teléfono', 'Ventas', 'Cuotas pendientes', 'Saldo', 'Vencido', 'Por vencer', 'Vencimiento más antiguo'],
+                ['Cliente', 'Teléfono', 'Ventas', 'Cuotas pendientes', 'Saldo pendiente', 'Vencido (no pagado a tiempo)', 'Por vencer', 'Próximo vencimiento'],
                 $clientes,
                 fn($fila) => [$fila['cliente'], $fila['telefono'], $fila['ventas'], $fila['cuotas_pendientes'], $fila['saldo'], $fila['saldo_vencido'], $fila['saldo_por_vencer'], $fila['vencimiento_mas_antiguo']]),
         ];
@@ -151,8 +151,8 @@ class ReporteExcelService
         return [
             $this->hoja('Por tipo', ['Tipo', 'Ajustes', 'Unidades', 'Valor'], $resumen['por_tipo'],
                 fn($fila) => [$fila['tipo'], $fila['ajustes'], $fila['unidades'], $fila['valor']]),
-            $this->hoja('Por producto', ['Producto', 'Código', 'Unidades', 'Valor'], $productos,
-                fn($fila) => [$fila['nombre'], $fila['codigo_barras'], $fila['unidades'], $fila['valor']]),
+            $this->hoja('Detalle', ['Fecha', 'Ajuste', 'Tipo', 'Producto', 'Código', 'Unidades', 'Costo unitario', 'Total perdido', 'Observación'], $productos,
+                fn($fila) => [$fila['fecha'], $fila['documento'], $fila['tipo'], $fila['nombre'], $fila['codigo_barras'], $fila['unidades'], $fila['costo_unitario'], $fila['total'], $fila['observacion']]),
         ];
     }
 

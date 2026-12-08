@@ -20,6 +20,8 @@ import { useSubirImagen } from "@/hooks/useImageUpload"
 import { listarSelectCategoria } from "@/features/categoria/services/CategoriaService"
 import { listarSelectProveedor } from "@/features/proveedor/services/ProveedorService"
 
+const UNIDAD_POR_DEFECTO = "Unidad"
+
 export const useProductoFormHook = () => {
   const navigate = useNavigate()
   const { id } = useParams()
@@ -56,6 +58,12 @@ export const useProductoFormHook = () => {
       disponible_venta: true,
     },
   })
+
+  useEffect(() => {
+    if (Edicion || form.getValues("unidad_id")) return
+    const unidadPorDefecto = unidades.find((unidad) => unidad.nombre === UNIDAD_POR_DEFECTO) ?? unidades[0]
+    if (unidadPorDefecto) form.setValue("unidad_id", unidadPorDefecto.id)
+  }, [Edicion, unidades, form])
 
   const { data: productoData, isLoading: cargandoProducto } = useQuery({
     queryKey: ["producto", idProducto],

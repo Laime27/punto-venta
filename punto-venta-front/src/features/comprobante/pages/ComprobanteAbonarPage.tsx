@@ -7,6 +7,7 @@ import { ComprobanteAbonarMetodosPago } from "../components/abonar/ComprobanteAb
 import { ComprobanteAbonarResumen } from "../components/abonar/ComprobanteAbonarResumen";
 import { ComprobanteAbonarHistorialPagos } from "../components/abonar/ComprobanteAbonarHistorialPagos";
 import { ComprobanteEstadoBadge } from "../components/ComprobanteEstadoBadge";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function ComprobanteAbonarPage() {
   const {
@@ -65,35 +66,20 @@ export function ComprobanteAbonarPage() {
 
   return (
     <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b">
-        <div className="flex items-center gap-3">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={volver}
-            className="h-9 w-9 shrink-0"
-            title="Volver"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
-                Abonar Deuda: {comprobante.serie}-{comprobante.correlativo}
-              </h1>
-              <Badge variant="outline" className="text-xs font-bold uppercase bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-300">
-                <CreditCard className="h-3 w-3 mr-1" />
-                {comprobante.forma_pago || "Crédito"}
-              </Badge>
-              <ComprobanteEstadoBadge estado={comprobante.estado} />
-            </div>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Registra pagos parciales o totales sobre las cuotas pendientes del cliente.
-            </p>
-          </div>
-        </div>
-      </div>
+      <EncabezadoPagina
+        titulo={`Abonar Deuda: ${comprobante.serie}-${comprobante.correlativo}`}
+        etiquetas={
+          <>
+            <Badge variant="outline" className="text-xs font-bold uppercase bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-300">
+              <CreditCard className="h-3 w-3 mr-1" />
+              {comprobante.forma_pago || "Crédito"}
+            </Badge>
+            <ComprobanteEstadoBadge estado={comprobante.estado} />
+          </>
+        }
+        descripcion="Registra pagos parciales o totales sobre las cuotas pendientes del cliente."
+        onVolver={volver}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">

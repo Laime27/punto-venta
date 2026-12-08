@@ -1,13 +1,17 @@
 import type { UnidadType } from "@/features/unidad/types/UnidadType";
 
-export type TipoAjusteId = 2 | 3 | 4;
+export type TipoAjusteId = 1 | 2 | 3 | 4;
 
 export interface TipoAjusteType {
   id: TipoAjusteId;
   nombre: string;
   descripcion: string;
   etiquetaCantidad: string;
+  // Columna final de la tabla: solo se muestra cuando aporta un dato que no se ve en las otras columnas
+  columnaExtra: ColumnaExtraAjuste | null;
 }
+
+export type ColumnaExtraAjuste = "diferencia" | "valor_perdido";
 
 export interface AjusteInventarioProductoType {
   id: number;

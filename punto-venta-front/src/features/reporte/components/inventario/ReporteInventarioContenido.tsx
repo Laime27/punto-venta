@@ -48,9 +48,20 @@ export function ReporteInventarioContenido({ datos, cargando, detalle }: Props) 
     { titulo: "Categoría", celda: (fila) => fila.categoria },
     { titulo: "Stock", celda: (fila) => <StockBadge stock={fila.stock} stockMinimo={fila.stock_minimo} />, alinear: "right" },
     { titulo: "Mínimo", celda: (fila) => numero(fila.stock_minimo), alinear: "right" },
-    { titulo: "P. compra", celda: (fila) => moneda(fila.precio_compra), alinear: "right" },
-    { titulo: "Valor costo", celda: (fila) => moneda(fila.valor_costo), alinear: "right" },
-    { titulo: "Valor venta", celda: (fila) => moneda(fila.valor_venta), alinear: "right" },
+    { titulo: "P. compra", celda: (fila) => moneda(fila.precio_compra), alinear: "right", ayuda: "Lo que te cuesta comprar una unidad." },
+    { titulo: "P. venta", celda: (fila) => moneda(fila.precio_venta), alinear: "right", ayuda: "A cuánto vendes una unidad." },
+    {
+      titulo: "Invertido",
+      celda: (fila) => moneda(fila.valor_costo),
+      alinear: "right",
+      ayuda: "Dinero que tienes invertido en el stock actual: stock × precio de compra.",
+    },
+    {
+      titulo: "Si vendes todo",
+      celda: (fila) => <span className="font-medium">{moneda(fila.valor_venta)}</span>,
+      alinear: "right",
+      ayuda: "Lo que cobrarías si vendes todo el stock actual: stock × precio de venta.",
+    },
   ];
 
   return (

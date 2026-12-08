@@ -9,11 +9,21 @@ export const fechaHoy = () => {
   return `${hoy.getFullYear()}-${mes}-${dia}`;
 };
 
+const redondear = (valor: number) => Math.round(valor * 100) / 100;
+
+const montoSugerido = (monto: number) => (monto > 0 ? redondear(monto).toFixed(2) : "");
+
 export function useCuotas() {
   const [cuotas, setCuotas] = useState<CuotaType[]>([]);
 
-  const agregarCuota = () => {
-    setCuotas([...cuotas, { fecha: fechaHoy(), monto: "" }]);
+  const totalCuotas = redondear(cuotas.reduce((suma, cuota) => suma + (Number(cuota.monto) || 0), 0));
+
+  const iniciar = (porPagar: number) => {
+    setCuotas((actuales) => (actuales.length > 0 ? actuales : [{ fecha: fechaHoy(), monto: montoSugerido(porPagar) }]));
+  };
+
+  const agregarCuota = (porPagar: number) => {
+    setCuotas([...cuotas, { fecha: fechaHoy(), monto: montoSugerido(porPagar - totalCuotas) }]);
   };
 
   const eliminarCuota = (index: number) => {
@@ -29,9 +39,16 @@ export function useCuotas() {
     setCuotas(newCuotas);
   };
 
+  const completarUltimaCuota = (porPagar: number) => {
+    if (cuotas.length === 0) return;
+    const ultima = cuotas.length - 1;
+    const nuevoMonto = (Number(cuotas[ultima].monto) || 0) + porPagar - totalCuotas;
+    actualizarCuota(ultima, "monto", montoSugerido(nuevoMonto));
+  };
+
   const reiniciar = () => {
     setCuotas([]);
   };
 
-  return { cuotas, agregarCuota, eliminarCuota, actualizarCuota, reiniciar };
+  return { cuotas, totalCuotas, iniciar, agregarCuota, eliminarCuota, actualizarCuota, completarUltimaCuota, reiniciar };
 }

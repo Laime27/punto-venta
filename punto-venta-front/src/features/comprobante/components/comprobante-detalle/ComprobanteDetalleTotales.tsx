@@ -2,6 +2,7 @@ import { formatearMoneda } from "@/lib/utils";
 import { ReceiptText } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
+import { useComprobantePagos } from "../../hooks/useComprobantePagos";
 import type { ComprobanteType } from "../../types/ComprobanteType";
 
 interface Props {
@@ -10,11 +11,11 @@ interface Props {
 
 export function ComprobanteDetalleTotales({ comprobante }: Props) {
   const { simbolo } = useMonedaHook();
+  const { totalAlVender, totalAbonos, cantidadAbonos } = useComprobantePagos(comprobante.pagos);
+  const creditos = comprobante.creditos || [];
+  const esCredito = creditos.length > 0;
   const tieneDescuento = Number(comprobante.descuento || 0) > 0;
-  const totalCreditoPendiente = (comprobante.creditos || []).reduce(
-    (acc, c) => acc + Number(c.saldo_pendiente || 0),
-    0
-  );
+  const saldoPendiente = creditos.reduce((total, credito) => total + Number(credito.saldo_pendiente || 0), 0);
 
   return (
     <Card className="p-3.5 sm:p-4 shadow-sm space-y-3">
@@ -26,7 +27,6 @@ export function ComprobanteDetalleTotales({ comprobante }: Props) {
           <span>Subtotal</span>
           <span>{simbolo} {formatearMoneda(comprobante.subtotal || 0)}</span>
         </div>
-       
         {tieneDescuento && (
           <div className="flex justify-between text-sm font-semibold text-foreground">
             <span>Descuento</span>
@@ -39,10 +39,22 @@ export function ComprobanteDetalleTotales({ comprobante }: Props) {
             {simbolo} {formatearMoneda(comprobante.total || 0)}
           </span>
         </div>
-        {totalCreditoPendiente > 0 && (
+        {esCredito && (
+          <div className="space-y-1.5 text-sm font-semibold text-muted-foreground">
+            <div className="flex justify-between">
+              <span>Pagado al vender</span>
+              <span>-{simbolo} {formatearMoneda(totalAlVender)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>Abonos ({cantidadAbonos})</span>
+              <span>-{simbolo} {formatearMoneda(totalAbonos)}</span>
+            </div>
+          </div>
+        )}
+        {saldoPendiente > 0 && (
           <div className="flex justify-between text-sm font-bold text-amber-900 bg-amber-100/70 p-2 rounded border border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800">
             <span>Saldo Pendiente</span>
-            <span>{simbolo} {formatearMoneda(totalCreditoPendiente)}</span>
+            <span>{simbolo} {formatearMoneda(saldoPendiente)}</span>
           </div>
         )}
       </div>

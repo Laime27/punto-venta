@@ -6,6 +6,8 @@ use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ProveedorController;
 use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\ClienteImportacionController;
+use App\Http\Controllers\ProveedorImportacionController;
 use App\Http\Controllers\UnidadController;
 use App\Http\Controllers\MetodoPagoController;
 use App\Http\Controllers\ComprobanteController;
@@ -28,14 +30,12 @@ use App\Models\Rol;
 
 Route::post('auth/login', [AuthController::class, 'login']);
 
-Route::get('producto/plantilla', [ProductoController::class, 'descargarPlantilla']);
-
 Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('auth/me', [AuthController::class, 'me']);
     Route::post('auth/logout', [AuthController::class, 'logout']);
 
     Route::get('dashboard', [DashboardController::class, 'index'])->role(Rol::ADMINISTRADOR);
-    Route::get('respaldo/descargar', [RespaldoController::class, 'descargar'])->role(Rol::ADMINISTRADOR);
+    Route::get('respaldo/descargar', [RespaldoController::class, 'descargar'])->permission('configuracion.respaldo');
 
     Route::get('notificacion', [NotificacionController::class, 'index']);
     Route::post('notificacion/sincronizar', [NotificacionController::class, 'sincronizar']);
@@ -62,6 +62,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::get('producto/generar-codigo', [ProductoController::class, 'generarCodigo'])->permission(['producto.crear', 'producto.editar']);
     Route::get('producto/exportar', [ProductoController::class, 'exportar'])->permission('producto.exportar');
+    Route::get('producto/plantilla', [ProductoController::class, 'plantilla'])->permission('producto.importar');
     Route::post('producto/importar', [ProductoController::class, 'importar'])->permission('producto.importar');
     Route::post('producto/importar-filas', [ProductoController::class, 'importarFilas'])->permission('producto.importar');
     Route::get('producto/{id}/kardex', [KardexController::class, 'show'])->permission('inventario.movimientos');
@@ -72,12 +73,20 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::put('producto/{producto}', [ProductoController::class, 'update'])->permission('producto.editar');
     Route::delete('producto/{producto}', [ProductoController::class, 'destroy'])->permission('producto.eliminar');
 
+    Route::get('proveedor/exportar', [ProveedorImportacionController::class, 'exportar'])->permission('proveedor.exportar');
+    Route::get('proveedor/plantilla', [ProveedorImportacionController::class, 'plantilla'])->permission('proveedor.importar');
+    Route::post('proveedor/importar', [ProveedorImportacionController::class, 'importar'])->permission('proveedor.importar');
+    Route::post('proveedor/importar-filas', [ProveedorImportacionController::class, 'importarFilas'])->permission('proveedor.importar');
     Route::get('proveedor', [ProveedorController::class, 'index'])->permission('proveedor.ver');
     Route::get('proveedor/{proveedor}', [ProveedorController::class, 'show'])->permission('proveedor.ver');
     Route::post('proveedor', [ProveedorController::class, 'store'])->permission('proveedor.crear');
     Route::put('proveedor/{proveedor}', [ProveedorController::class, 'update'])->permission('proveedor.editar');
     Route::delete('proveedor/{proveedor}', [ProveedorController::class, 'destroy'])->permission('proveedor.eliminar');
 
+    Route::get('cliente/exportar', [ClienteImportacionController::class, 'exportar'])->permission('cliente.exportar');
+    Route::get('cliente/plantilla', [ClienteImportacionController::class, 'plantilla'])->permission('cliente.importar');
+    Route::post('cliente/importar', [ClienteImportacionController::class, 'importar'])->permission('cliente.importar');
+    Route::post('cliente/importar-filas', [ClienteImportacionController::class, 'importarFilas'])->permission('cliente.importar');
     Route::get('cliente', [ClienteController::class, 'index'])->permission('cliente.ver');
     Route::get('cliente/{cliente}', [ClienteController::class, 'show'])->permission('cliente.ver');
     Route::post('cliente', [ClienteController::class, 'store'])->permission(['cliente.crear', 'venta.registrar']);

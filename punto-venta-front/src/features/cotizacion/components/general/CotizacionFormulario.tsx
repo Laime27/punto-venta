@@ -8,6 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { SearchableSelect } from "@/components/SearchableSelect";
+import { CampoConCreacion } from "@/components/CampoConCreacion";
+import { ClienteModal } from "@/features/cliente/components/ClienteModal";
+import { useClienteCreacionRapida } from "@/features/cliente/hooks/useClienteCreacionRapida";
+import type { ClienteType } from "@/features/cliente/types/ClienteType";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CotizacionBuscadorProducto } from "./CotizacionBuscadorProducto";
 import { listarSelectCliente } from "@/features/cliente/services/ClienteService";
@@ -21,6 +25,7 @@ interface Props {
   detalles: CotizacionDetalleType[];
   enviando: boolean;
   isEditMode?: boolean;
+  clienteInicial?: ClienteType | null;
   funciones: {
     agregarProducto: (producto: { id: number; nombre: string; precio_venta?: number }) => void;
     actualizarCantidad: (index: number, valor: number) => void;
@@ -39,12 +44,16 @@ export function CotizacionFormulario({
   detalles,
   enviando,
   isEditMode = false,
+  clienteInicial = null,
   funciones,
 }: Props) {
   const { simbolo } = useMonedaHook();
   const { register, control, formState: { errors } } = form;
   const navigate = useNavigate();
   const descuentoGlobal = form.watch("descuento_global") || 0;
+  const clienteRapido = useClienteCreacionRapida((id) =>
+    form.setValue("cliente_id", id, { shouldDirty: true, shouldValidate: true })
+  );
 
   return (
     <form onSubmit={funciones.onSubmit} onKeyDown={evitarEnvioConEnter}>
@@ -152,16 +161,30 @@ export function CotizacionFormulario({
                 control={control}
                 name="cliente_id"
                 render={({ field }) => (
-                  <SearchableSelect
-                    value={field.value ?? null}
-                    onChange={field.onChange}
-                    queryKey="selectClientes"
-                    fetchFn={listarSelectCliente}
-                    placeholder="Seleccionar cliente..."
-                    searchPlaceholder="Buscar cliente..."
-                    allowClear
-                    clearText="Sin cliente"
-                  />
+                  <CampoConCreacion
+                    titulo="Nuevo cliente"
+                    permiso="cliente.crear"
+                    onCrear={clienteRapido.abrir}
+                    modal={
+                      <ClienteModal
+                        open={clienteRapido.abierto}
+                        onClose={clienteRapido.cerrar}
+                        onSubmit={clienteRapido.guardar}
+                      />
+                    }
+                  >
+                    <SearchableSelect
+                      value={field.value ?? null}
+                      onChange={field.onChange}
+                      queryKey="selectClientes"
+                      fetchFn={listarSelectCliente}
+                      placeholder="Seleccionar cliente..."
+                      searchPlaceholder="Buscar cliente..."
+                      allowClear
+                      clearText="Sin cliente"
+                      initialOption={clienteRapido.ultimaCreada ?? clienteInicial}
+                    />
+                  </CampoConCreacion>
                 )}
               />
               {errors.cliente_id && (
@@ -204,6 +227,12 @@ export function CotizacionFormulario({
                   <span>Descuentos Item</span>
                   <span>{simbolo} {formatearMoneda(funciones.calcularTotalDescuento())}</span>
                 </div>
+                {descuentoGlobal > 0 && (
+                  <div className="flex justify-between text-muted-foreground text-sm">
+                    <span>Descuento Global</span>
+                    <span>{simbolo} {formatearMoneda(descuentoGlobal)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between font-bold pt-2 border-t">
                   <span>Total Estimado</span>
                   <span className="text-lg text-primary">{simbolo} {formatearMoneda(Math.max(0, funciones.calcularTotal() - descuentoGlobal))}</span>

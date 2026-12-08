@@ -10,26 +10,24 @@ import { Button } from "@/components/ui/button";
 import { useMetodoPagoHook } from "../hooks/MetodopagoHook";
 import { MetodoPagoModal } from "./MetodoPagoModal";
 import { MetodoPagoTableBody } from "./MetodoPagoTableBody";
-import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card";
+import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function MetodoPagoTable() {
   const { data, pagination, modal, cambiarEstado } = useMetodoPagoHook();
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            Métodos de Pago
-            <Badge>{data.total}</Badge>
-          </h2>
-        </div>
-        <Button onClick={modal.abrirCrear} className="gap-2">
-          <Plus className="h-4 w-4" />
-          Nuevo método
-        </Button>
-      </div>
+      <EncabezadoPagina
+        titulo="Métodos de Pago"
+        total={data.total}
+        acciones={
+          <Button onClick={modal.abrirCrear} className="gap-2">
+            <Plus className="h-4 w-4" />
+            Nuevo método
+          </Button>
+        }
+      />
 
       <Card>
         <CardContent className="p-0">
