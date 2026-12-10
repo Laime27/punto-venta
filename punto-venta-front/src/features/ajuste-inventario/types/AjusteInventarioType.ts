@@ -47,13 +47,6 @@ export interface AjusteInventarioType {
   detalles?: AjusteInventarioDetalleType[];
 }
 
-export interface AjusteInventarioPaginadoType {
-  data: AjusteInventarioType[];
-  current_page: number;
-  last_page: number;
-  total: number;
-}
-
 export interface FiltrosAjusteInventario {
   tipo_movimiento_id: "todos" | `${TipoAjusteId}`;
   fecha_inicio: string;

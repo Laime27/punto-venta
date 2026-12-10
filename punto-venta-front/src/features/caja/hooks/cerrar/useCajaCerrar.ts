@@ -39,9 +39,9 @@ export const useCajaCerrar = (cajaId: number) => {
         monto_real: values.monto_real,
         observaciones: values.observaciones?.trim() || undefined,
       }),
-    onSuccess: (res) => {
-      toast.success(res?.message || "Caja cerrada exitosamente");
-      setResultado(res?.data ?? null);
+    onSuccess: (cierre) => {
+      toast.success("Caja cerrada exitosamente");
+      setResultado(cierre);
       setConfirmacionAbierta(false);
     },
     onError: (error) => {

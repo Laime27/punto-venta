@@ -22,7 +22,7 @@ export const imprimirPdfEnAgente = async ({ printerName, file }: AgenteImprimirP
 export const ARCHIVO_INSTALADOR_AGENTE = "PrintService.exe";
 const RUTA_INSTALADOR_AGENTE = `${import.meta.env.BASE_URL}descargas/${ARCHIVO_INSTALADOR_AGENTE}`;
 
-export const obtenerInstaladorAgente = async (): Promise<Blob> => {
+export const obtenerInstaladorAgente = async () => {
   const respuesta = await fetch(RUTA_INSTALADOR_AGENTE);
   const tipo = respuesta.headers.get("content-type") ?? "";
 

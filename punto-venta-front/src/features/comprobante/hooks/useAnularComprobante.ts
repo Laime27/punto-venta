@@ -43,11 +43,11 @@ export function useAnularComprobante({
 
     try {
       setEstaEnviando(true);
-      const res = await anularComprobante(comprobante.id, {
+      await anularComprobante(comprobante.id, {
         motivo_anulacion: motivo.trim(),
       });
 
-      toast.success(res?.message || "Comprobante anulado exitosamente");
+      toast.success("Comprobante anulado exitosamente");
 
       queryClient.invalidateQueries({ queryKey: ["comprobantes"] });
       queryClient.invalidateQueries({ queryKey: ["caja"] });

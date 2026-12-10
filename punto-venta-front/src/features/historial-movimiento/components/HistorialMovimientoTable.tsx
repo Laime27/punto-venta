@@ -19,7 +19,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { EncabezadoPagina } from "@/components/EncabezadoPagina"
 
 export function HistorialMovimientoTable() {
-  const { datos, paginacion, filtros } = useHistorialMovimientoHook()
+  const { datos, pagination, filtros } = useHistorialMovimientoHook()
 
   return (
     <div className="space-y-4">
@@ -71,12 +71,7 @@ export function HistorialMovimientoTable() {
             </Table>
 
           <div className="p-6">
-            <AppPagination
-              page={paginacion.pagina}
-              totalPages={paginacion.totalPaginas}
-              onPageChange={paginacion.setPagina}
-              disabled={datos.isLoading}
-            />
+            <AppPagination pagination={pagination} disabled={datos.isLoading} />
           </div>
         </CardContent>
       </Card>

@@ -7,7 +7,7 @@ import {
 } from "@/features/cliente/services/ClienteService"
 import type { ClienteType } from "@/features/cliente/types/ClienteType"
 import type { ClienteFormData } from "@/features/cliente/validations/ClienteValidation"
-import { usePosContextoo } from "../../context/PosContexto"
+import { usePosContexto } from "../../context/PosContexto"
 import { toast } from "sonner"
 import { useCreateClienteMutation, useUpdateClienteMutation } from "@/features/cliente/hooks/useClienteMutations"
 
@@ -16,7 +16,7 @@ export function useBuscadorCliente() {
   const { 
     estado: { clienteSeleccionado }, 
     funciones: { setClienteSeleccionado } 
-  } = usePosContextoo()
+  } = usePosContexto()
 
   const [busqueda, setBusqueda] = useState("")
   const busquedaDebounce = useDebounce(busqueda, 300)

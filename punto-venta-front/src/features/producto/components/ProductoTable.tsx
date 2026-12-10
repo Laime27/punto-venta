@@ -23,7 +23,7 @@ import { StockLeyenda } from "@/components/StockBadge"
 import { Puede } from "@/features/auth/components/Puede"
 
 export function ProductoTable() {
-  const { datos, paginacion, eliminar, filtrosState, listarSelectCategoria } = useProductoHook()
+  const { datos, pagination, eliminar, filtros } = useProductoHook()
   const { importacion, exportacion } = useProductoExcel()
   const confirm = useConfirmDialog()
   const navigate = useNavigate()
@@ -53,16 +53,13 @@ export function ProductoTable() {
       />
 
       <div className="w-full">
-        <ProductoCarts />
+        <ProductoCarts stats={datos.stats} />
       </div>
 
       <Card>
         <CardContent className="p-0">
           <div className="p-6 w-full space-y-4">
-            <ProductoFilters
-              filtrosState={filtrosState}
-              listarSelectCategoria={listarSelectCategoria}
-            />
+            <ProductoFilters filtros={filtros} />
             <StockLeyenda />
           </div>
 
@@ -94,12 +91,7 @@ export function ProductoTable() {
           </div>
 
           <div className="p-6">
-            <AppPagination
-              page={paginacion.pagina}
-              totalPages={paginacion.totalPaginas}
-              onPageChange={paginacion.setPagina}
-              disabled={datos.isLoading}
-            />
+            <AppPagination pagination={pagination} disabled={datos.isLoading} />
           </div>
         </CardContent>
       </Card>

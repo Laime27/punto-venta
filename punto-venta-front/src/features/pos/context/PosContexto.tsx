@@ -7,10 +7,10 @@ export type PosContextoType = ReturnType<typeof useCarritoProducto>;
 // no lo vuelva a crear al editar el carrito; el proveedor está en PosProveedor.tsx
 export const PosContexto = createContext<PosContextoType | undefined>(undefined);
 
-export function usePosContextoo() {
+export function usePosContexto() {
   const context = useContext(PosContexto);
   if (context === undefined) {
-    throw new Error("usePosContextoo debe ser usado dentro de un PosProveedor");
+    throw new Error("usePosContexto debe ser usado dentro de un PosProveedor");
   }
   return context;
 }

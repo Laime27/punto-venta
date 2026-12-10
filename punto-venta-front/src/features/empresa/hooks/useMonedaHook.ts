@@ -1,10 +1,10 @@
 import { SIMBOLO_MONEDA_DEFAULT } from "@/lib/constants";
 import { formatearMoneda } from "@/lib/utils";
-import { useEmpresaHook } from "./useEmpresaHook";
+import { useVerificarSesion } from "@/features/auth/hooks/useVerificarSesion";
 
 export const useMonedaHook = () => {
-  const { empresa } = useEmpresaHook();
-  const simbolo = empresa?.moneda_simbolo ?? SIMBOLO_MONEDA_DEFAULT;
+  const { sesion } = useVerificarSesion();
+  const simbolo = sesion?.empresa?.moneda_simbolo ?? SIMBOLO_MONEDA_DEFAULT;
 
   const formatearMonto = (valor: number | string | null | undefined) =>
     `${simbolo} ${formatearMoneda(valor)}`;

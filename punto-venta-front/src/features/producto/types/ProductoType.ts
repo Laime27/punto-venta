@@ -1,3 +1,4 @@
+import type { RespuestaPaginada } from "@/types/PaginacionType";
 
 import { type CategoriaType } from "@/features/categoria/types/CategoriaType";
 import { type UnidadType } from "@/features/unidad/types/UnidadType";
@@ -7,7 +8,7 @@ export interface ProductoType {
   id: number;
   nombre: string;
   descripcion: string | null;
-  precio_compra: number;
+  precio_compra?: number;
   precio_venta: number;
   precio_mayoreo: number;
   stock: number;
@@ -20,14 +21,17 @@ export interface ProductoType {
   categoria: CategoriaType | null;
   unidad: UnidadType | null;
   proveedores: ProveedorType[];
-  created_at: string;
-  updated_at: string;
 }
 
 export interface StatsType {
-  total_costo: string;
-  total_venta: string;
-  utilidad_proyectada: string;
+  total_costo: string | null;
+  total_venta: string | null;
+  utilidad_proyectada: string | null;
+}
+
+export interface ProductoListadoType {
+  productos: RespuestaPaginada<ProductoType>;
+  stats: StatsType;
 }
 
 export interface FiltrosProductosType {

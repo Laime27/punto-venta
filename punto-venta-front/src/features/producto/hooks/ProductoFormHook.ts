@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { marcarErroresDelServidor } from "@/lib/erroresFormulario"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useNavigate, useParams } from "react-router-dom"
@@ -111,7 +112,7 @@ export const useProductoFormHook = () => {
       toast.error(getErrorMessage(error, "No se pudo generar el código")),
   })
 
-  const onSubmit = form.handleSubmit((valores) => guardar(valores))
+  const onSubmit = form.handleSubmit((valores) => guardar(valores).catch((error) => marcarErroresDelServidor(error, form.setError)))
 
   return {
     form,

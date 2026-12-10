@@ -1,15 +1,15 @@
 import axios from "@/lib/axiosConfig";
 import type {
   AjusteInventarioCreatePayload,
-  AjusteInventarioPaginadoType,
   AjusteInventarioType,
   FiltrosAjusteInventario,
 } from "../types/AjusteInventarioType";
+import type { RespuestaPaginada } from "@/types/PaginacionType";
 
 const BASE = "/ajuste-inventario";
 
-export const listarAjustesInventario = async (page = 1, filtros: FiltrosAjusteInventario): Promise<AjusteInventarioPaginadoType> => {
-  const { data } = await axios.get(BASE, {
+export const listarAjustesInventario = async (page = 1, filtros: FiltrosAjusteInventario) => {
+  const { data } = await axios.get<RespuestaPaginada<AjusteInventarioType>>(BASE, {
     params: {
       page,
       tipo_movimiento_id: filtros.tipo_movimiento_id === "todos" ? undefined : filtros.tipo_movimiento_id,
@@ -21,12 +21,12 @@ export const listarAjustesInventario = async (page = 1, filtros: FiltrosAjusteIn
   return data;
 };
 
-export const obtenerAjusteInventario = async (id: number): Promise<AjusteInventarioType> => {
-  const { data } = await axios.get(`${BASE}/${id}`);
+export const obtenerAjusteInventario = async (id: number) => {
+  const { data } = await axios.get<AjusteInventarioType>(`${BASE}/${id}`);
   return data;
 };
 
-export const crearAjusteInventario = async (payload: AjusteInventarioCreatePayload): Promise<AjusteInventarioType> => {
-  const { data } = await axios.post(BASE, payload);
+export const crearAjusteInventario = async (payload: AjusteInventarioCreatePayload) => {
+  const { data } = await axios.post<AjusteInventarioType>(BASE, payload);
   return data;
 };

@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useFiltros } from "@/hooks/useFiltros";
+import { useListadoPaginado } from "@/hooks/useListadoPaginado";
 import { listarCajas } from "../../services/CajaService";
 import { useCajaEstado } from "./useCajaEstado";
-import type { Caja, FiltrosCaja } from "../../types/CajaType";
+import type { FiltrosCaja } from "../../types/CajaType";
 
 export const ESTADOS_CAJA = [
   { id: "todos", nombre: "Todos los estados" },
@@ -18,41 +18,23 @@ const FILTROS_INICIALES: FiltrosCaja = {
 };
 
 export const useCajaListar = () => {
-  const [page, setPage] = useState(1);
-  const [filtros, setFiltros] = useState<FiltrosCaja>(FILTROS_INICIALES);
+  const filtros = useFiltros(FILTROS_INICIALES);
   const { cajaActiva, isLoading: cargandoEstado } = useCajaEstado();
 
-  const { data, isLoading } = useQuery({
-    queryKey: ["caja", "listado", page, filtros],
-    queryFn: () => listarCajas(page, filtros),
+  const listado = useListadoPaginado({
+    clave: "caja",
+    filtros: filtros.consulta,
+    consultar: listarCajas,
   });
 
-  const cajas: Caja[] = data?.data ?? [];
-  const totalPages: number = data?.last_page ?? 1;
-  const total: number = data?.total ?? 0;
-
-  const cambiarFiltros = (nuevos: Partial<FiltrosCaja>) => {
-    setFiltros((prev) => ({ ...prev, ...nuevos }));
-    setPage(1);
-  };
-
-  const limpiarFiltros = () => {
-    setFiltros(FILTROS_INICIALES);
-    setPage(1);
-  };
-
-  const tieneFiltrosActivos =
-    filtros.estado !== "todos" || Boolean(filtros.fecha_inicio) || Boolean(filtros.fecha_fin);
-
   return {
-    data: { cajas, total, isLoading, puedeAbrirCaja: !cargandoEstado && !cajaActiva },
-    pagination: { page, totalPages, setPage },
-    filtros: {
-      valores: filtros,
-      estados: ESTADOS_CAJA,
-      tieneFiltrosActivos,
-      cambiarFiltros,
-      limpiarFiltros,
+    data: {
+      cajas: listado.items,
+      total: listado.total,
+      isLoading: listado.isLoading,
+      puedeAbrirCaja: !cargandoEstado && !cajaActiva,
     },
+    pagination: listado.pagination,
+    filtros: { ...filtros, estados: ESTADOS_CAJA },
   };
 };

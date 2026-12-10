@@ -8,13 +8,6 @@ export interface Empresa {
   logo: string | null;
   moneda_simbolo: string;
   timezone: string;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface EmpresaGuardarResponse {
-  message: string;
-  data: Empresa;
 }
 
 export interface EmpresaValidacionError {

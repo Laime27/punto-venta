@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { marcarErroresDelServidor } from "@/lib/erroresFormulario";
 import {
   Dialog,
   DialogContent,
@@ -29,6 +30,7 @@ export function ProveedorModal({ open, onClose, onSubmit, proveedor }: Proveedor
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<ProveedorFormData>({
     resolver: zodResolver(ProveedorSchema),
@@ -48,7 +50,7 @@ export function ProveedorModal({ open, onClose, onSubmit, proveedor }: Proveedor
   }, [open, proveedor, reset]);
 
   const onFormSubmit = async (values: ProveedorFormData) => {
-    await onSubmit(values);
+    await onSubmit(values).catch((error) => marcarErroresDelServidor(error, setError));
   };
 
   return (

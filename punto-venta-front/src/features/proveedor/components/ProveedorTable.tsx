@@ -21,7 +21,7 @@ import { ImportacionModal } from "@/components/importacion/ImportacionModal"
 import { useProveedorExcel } from "../hooks/useProveedorExcel"
 
 export function ProveedorTable() {
-  const { data, pagination, modal, eliminar, searchTerm, setSearchTerm } = useProveedorHook()
+  const { data, pagination, modal, eliminar, filtros } = useProveedorHook()
   const confirm = useConfirmDialog()
   const { importacion, exportacion } = useProveedorExcel()
 
@@ -58,8 +58,8 @@ export function ProveedorTable() {
                 type="search"
                 placeholder="Buscar proveedor..."
                 className="pl-9"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                value={filtros.valores.search}
+                onChange={(e) => filtros.cambiarFiltros({ search: e.target.value })}
               />
             </div>
           </div>
@@ -86,12 +86,7 @@ export function ProveedorTable() {
           </div>
 
           <div className="p-6">
-            <AppPagination
-              page={pagination.page}
-              totalPages={pagination.totalPages}
-              onPageChange={pagination.setPage}
-              disabled={data.isLoading}
-            />
+            <AppPagination pagination={pagination} disabled={data.isLoading} />
           </div>
         </CardContent>
       </Card>

@@ -1,65 +1,43 @@
-import { useState, useEffect } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useFiltros } from "@/hooks/useFiltros";
+import { usePaginacion } from "@/hooks/usePaginacion";
+import { useMutacionConAviso } from "@/hooks/useMutacionConAviso";
 import { listarProductos, eliminarProducto } from "../services/ProductoService";
-import { getErrorMessage } from "@/lib/errorHandler";
-import type { ProductoType, StatsType, FiltrosProductosType  } from "../types/ProductoType";
-import { listarSelectCategoria } from "@/features/categoria/services/CategoriaService";
-import { useDebounce } from "@/hooks/useDebounce";
+import type { FiltrosProductosType } from "../types/ProductoType";
 
+const CLAVE = "productos";
+
+const FILTROS_INICIALES: FiltrosProductosType = {
+  categoria_id: null,
+  disponibilidad: undefined,
+  stock: "todos",
+  search: "",
+};
 
 export const useProductoHook = () => {
-  const queryClient = useQueryClient();
-  const [pagina, setPagina] = useState(1);
-  const [filtros, setFiltros] = useState<FiltrosProductosType>({
-    categoria_id: null as number | null,
-    disponibilidad: undefined,
-    stock: "todos",
-    search: "",
-  });
-
-  const [searchTerm, setSearchTerm] = useState(filtros.search || "");
-  const debouncedSearchTerm = useDebounce(searchTerm, 500);
-
-  useEffect(() => {
-    setFiltros((prev) =>
-      prev.search === debouncedSearchTerm
-        ? prev
-        : { ...prev, search: debouncedSearchTerm }
-    );
-  }, [debouncedSearchTerm]);
-
-  useEffect(() => {
-    setSearchTerm(filtros.search || "");
-  }, [filtros.search]);
+  const filtros = useFiltros(FILTROS_INICIALES);
+  const { page, paginar } = usePaginacion(filtros.consulta);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["productos", pagina, filtros],
-    queryFn: () => listarProductos(pagina, filtros),
+    queryKey: [CLAVE, page, filtros.consulta],
+    queryFn: () => listarProductos(page, filtros.consulta),
+    placeholderData: keepPreviousData,
   });
 
-  const productos: ProductoType[] = data?.productos?.data ?? [];
-  const totalPaginas: number = data?.productos?.last_page ?? 1;
-  const total: number = data?.productos?.total ?? 0;
-  const stats: StatsType = data?.stats;
+  const listado = paginar(data?.productos);
 
-  const { mutateAsync: eliminar } = useMutation({
+  const eliminar = useMutacionConAviso({
     mutationFn: (id: number) => eliminarProducto(id),
-    onSuccess: () => {
-      toast.success("Producto eliminado correctamente");
-      if (productos.length === 1 && pagina > 1) setPagina((p) => p - 1);
-      else queryClient.invalidateQueries({ queryKey: ["productos"] });
-    },
-    onError: (error) =>
-      toast.error(getErrorMessage(error, "Error al eliminar el producto")),
+    exito: "Producto eliminado correctamente",
+    error: "Error al eliminar el producto",
+    invalidar: [CLAVE],
+    onSuccess: listado.retrocederSiQuedaVacia,
   });
 
   return {
-    datos: { productos, isLoading, total, stats },
-    paginacion: { pagina, totalPaginas, setPagina },
-    filtrosState: { filtros, setFiltros, searchTerm, setSearchTerm },
-    eliminar,
-    listarSelectCategoria
+    datos: { productos: listado.items, isLoading, total: listado.total, stats: data?.stats },
+    pagination: listado.pagination,
+    filtros,
+    eliminar: eliminar.mutateAsync,
   };
 };
-

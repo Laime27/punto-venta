@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom";
-import { useDebounce } from "@/hooks/useDebounce";
+import { useFiltros } from "@/hooks/useFiltros";
+import { usePaginacion } from "@/hooks/usePaginacion";
 import { listarComprobantes } from "../services/ComprobanteService";
 import type {
   FiltrosComprobanteType,
@@ -37,112 +38,44 @@ export const useComprobanteHook = () => {
   const location = useLocation();
   const clienteInicial = (location.state as EstadoNavegacion | null)?.cliente ?? null;
 
-  const [pagina, setPagina] = useState(1);
-  const [search, setSearch] = useState("");
-  const [filtros, setFiltros] = useState<FiltrosComprobanteType>(() =>
+  const filtros = useFiltros(
+    FILTROS_INICIALES,
     clienteInicial
       ? { ...FILTROS_INICIALES, cliente_id: clienteInicial.id, forma_pago: "credito", estado: "pendiente" }
       : FILTROS_INICIALES
   );
+  const { page, paginar } = usePaginacion(filtros.consulta);
 
   const [detalleId, setDetalleId] = useState<number | null>(null);
-  const [modalDetalleOpen, setModalDetalleOpen] = useState(false);
-
   const [comprobanteAnular, setComprobanteAnular] = useState<ComprobanteType | null>(null);
-  const [modalAnularOpen, setModalAnularOpen] = useState(false);
 
-  const debouncedSearch = useDebounce(search, 400);
-
-  const { data, isLoading, isFetching, refetch } = useQuery({
-    queryKey: [
-      "comprobantes",
-      pagina,
-      debouncedSearch,
-      filtros.estado,
-      filtros.forma_pago,
-      filtros.fecha_inicio,
-      filtros.fecha_fin,
-      filtros.cliente_id,
-      filtros.per_page,
-    ],
-    queryFn: () =>
-      listarComprobantes(pagina, {
-        ...filtros,
-        search: debouncedSearch,
-      }),
+  const { data, isLoading, isFetching } = useQuery({
+    queryKey: ["comprobantes", page, filtros.consulta],
+    queryFn: () => listarComprobantes(page, filtros.consulta),
+    placeholderData: keepPreviousData,
   });
 
-  const comprobantes: ComprobanteType[] = data?.comprobantes?.data ?? [];
-  const totalPaginas: number = data?.comprobantes?.last_page ?? 1;
-  const total: number = data?.comprobantes?.total ?? 0;
-  const metricas: ComprobanteMetricasType = data?.metricas ?? METRICAS_INICIALES;
-
-  const handleFiltrosChange = (nuevosFiltros: Partial<FiltrosComprobanteType>) => {
-    setFiltros((prev) => ({ ...prev, ...nuevosFiltros }));
-    setPagina(1);
-  };
-
-  const limpiarFiltros = () => {
-    setSearch("");
-    setFiltros(FILTROS_INICIALES);
-    setPagina(1);
-  };
-
-  const abrirDetalle = (id: number) => {
-    setDetalleId(id);
-    setModalDetalleOpen(true);
-  };
-
-  const cerrarDetalle = () => {
-    setModalDetalleOpen(false);
-    setDetalleId(null);
-  };
-
-  const abrirAnular = (comprobante: ComprobanteType) => {
-    setComprobanteAnular(comprobante);
-    setModalAnularOpen(true);
-  };
-
-  const cerrarAnular = () => {
-    setModalAnularOpen(false);
-    setComprobanteAnular(null);
-  };
+  const listado = paginar(data?.comprobantes);
 
   return {
     datos: {
-      comprobantes,
-      metricas,
-      total,
+      comprobantes: listado.items,
+      metricas: data?.metricas ?? METRICAS_INICIALES,
+      total: listado.total,
       isLoading,
       isFetching,
-      refetch,
     },
-    paginacion: {
-      pagina,
-      totalPaginas,
-      setPagina,
-    },
-    filtrosState: {
-      search,
-      debouncedSearch,
-      setSearch: (term: string) => {
-        setSearch(term);
-        setPagina(1);
-      },
-      filtros,
-      setFiltros: handleFiltrosChange,
-      limpiarFiltros,
-      clienteInicial,
-    },
+    pagination: listado.pagination,
+    filtros: { ...filtros, clienteInicial },
     modales: {
       detalleId,
-      modalDetalleOpen,
-      abrirDetalle,
-      cerrarDetalle,
+      modalDetalleOpen: detalleId !== null,
+      abrirDetalle: setDetalleId,
+      cerrarDetalle: () => setDetalleId(null),
       comprobanteAnular,
-      modalAnularOpen,
-      abrirAnular,
-      cerrarAnular,
+      modalAnularOpen: comprobanteAnular !== null,
+      abrirAnular: setComprobanteAnular,
+      cerrarAnular: () => setComprobanteAnular(null),
     },
   };
 };

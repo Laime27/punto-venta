@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { marcarErroresDelServidor } from "@/lib/erroresFormulario";
 import {
   Dialog,
   DialogContent,
@@ -29,6 +30,7 @@ export function MetodoPagoModal({ open, onClose, onSubmit, metodoPago }: MetodoP
     register,
     handleSubmit,
     reset,
+    setError,
     control,
     formState: { errors, isSubmitting },
   } = useForm<MetodoPagoFormData>({
@@ -44,7 +46,7 @@ export function MetodoPagoModal({ open, onClose, onSubmit, metodoPago }: MetodoP
   }, [open, metodoPago, reset]);
 
   const onFormSubmit = async (values: MetodoPagoFormData) => {
-    await onSubmit(values);
+    await onSubmit(values).catch((error) => marcarErroresDelServidor(error, setError));
   };
 
   return (

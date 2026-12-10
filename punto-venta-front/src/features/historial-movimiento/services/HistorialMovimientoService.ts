@@ -1,14 +1,15 @@
 import axios from "@/lib/axiosConfig";
 import type {
   FiltrosHistorialType,
-  HistorialRespuestaType,
+  HistorialMovimientoType,
   TipoMovimientoType,
 } from "../types/HistorialMovimientoType";
+import type { RespuestaPaginada } from "@/types/PaginacionType";
 
 const BASE = "/historial-movimiento";
 
-export const listarHistorial = async (pagina: number, filtros: FiltrosHistorialType): Promise<HistorialRespuestaType> => {
-  const { data } = await axios.get(BASE, {
+export const listarHistorial = async (pagina: number, filtros: FiltrosHistorialType) => {
+  const { data } = await axios.get<RespuestaPaginada<HistorialMovimientoType>>(BASE, {
     params: {
       page: pagina,
       per_page: filtros.per_page,
@@ -22,7 +23,7 @@ export const listarHistorial = async (pagina: number, filtros: FiltrosHistorialT
   return data;
 };
 
-export const listarTiposMovimiento = async (): Promise<TipoMovimientoType[]> => {
-  const { data } = await axios.get(`${BASE}/tipos`);
+export const listarTiposMovimiento = async () => {
+  const { data } = await axios.get<TipoMovimientoType[]>(`${BASE}/tipos`);
   return data;
 };

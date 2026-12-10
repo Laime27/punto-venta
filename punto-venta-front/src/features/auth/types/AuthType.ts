@@ -72,10 +72,16 @@ export interface UsuarioSesionType {
   email: string;
 }
 
+export interface EmpresaSesionType {
+  moneda_simbolo: string;
+  timezone: string;
+}
+
 export interface SesionType {
   user: UsuarioSesionType;
   rol: string | null;
   permisos: Permiso[];
+  empresa: EmpresaSesionType;
 }
 
 export interface LoginRespuestaType extends SesionType {

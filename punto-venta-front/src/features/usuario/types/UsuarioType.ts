@@ -23,10 +23,3 @@ export interface FiltrosUsuarioType {
   activo: FiltroActivo;
   per_page: number;
 }
-
-export interface UsuarioPaginadoType {
-  data: UsuarioType[];
-  current_page: number;
-  last_page: number;
-  total: number;
-}

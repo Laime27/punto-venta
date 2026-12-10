@@ -1,5 +1,6 @@
 import axios from "@/lib/axiosConfig";
-import type { FiltrosReporteType, FormatoExportacion, OpcionSelect, PaginadoType, ReporteId } from "../types/ReporteType";
+import type { RespuestaPaginada } from "@/types/PaginacionType";
+import type { FiltrosReporteType, FormatoExportacion, OpcionSelect, ReporteId } from "../types/ReporteType";
 
 const BASE = "/reporte";
 
@@ -13,7 +14,7 @@ const parametros = (filtros: FiltrosReporteType) => ({
   solo_stock_bajo: filtros.solo_stock_bajo ? 1 : undefined,
 });
 
-export const obtenerReporte = async <T>(reporte: ReporteId, filtros: FiltrosReporteType): Promise<T> => {
+export const obtenerReporte = async <T>(reporte: ReporteId, filtros: FiltrosReporteType) => {
   const { data } = await axios.get<T>(`${BASE}/${reporte}`, { params: parametros(filtros) });
   return data;
 };
@@ -23,14 +24,14 @@ export const obtenerDetalleReporte = async <T>(
   filtros: FiltrosReporteType,
   pagina: number,
   porPagina: number
-): Promise<PaginadoType<T>> => {
-  const { data } = await axios.get<PaginadoType<T>>(`${BASE}/${reporte}/detalle`, {
+) => {
+  const { data } = await axios.get<RespuestaPaginada<T>>(`${BASE}/${reporte}/detalle`, {
     params: { ...parametros(filtros), page: pagina, per_page: porPagina },
   });
   return data;
 };
 
-export const exportarReporte = async (reporte: ReporteId, filtros: FiltrosReporteType, formato: FormatoExportacion): Promise<Blob> => {
+export const exportarReporte = async (reporte: ReporteId, filtros: FiltrosReporteType, formato: FormatoExportacion) => {
   const { data } = await axios.get<Blob>(`${BASE}/${reporte}/exportar`, {
     params: { ...parametros(filtros), formato },
     responseType: "blob",
@@ -38,7 +39,7 @@ export const exportarReporte = async (reporte: ReporteId, filtros: FiltrosReport
   return data;
 };
 
-export const listarVendedores = async (search: string = ""): Promise<OpcionSelect[]> => {
+export const listarVendedores = async (search: string = "") => {
   const { data } = await axios.get<OpcionSelect[]>(`${BASE}/vendedores`, { params: { search } });
   return data;
 };

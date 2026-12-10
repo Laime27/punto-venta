@@ -8,7 +8,7 @@ import { KardexResumen } from "../components/KardexResumen";
 import { KardexTabla } from "../components/KardexTabla";
 
 export default function KardexPage() {
-  const { estado, paginacion, filtros, funciones } = useKardexHook();
+  const { estado, pagination, filtros, funciones } = useKardexHook();
 
   if (estado.isLoading && !estado.producto) {
     return (
@@ -53,7 +53,7 @@ export default function KardexPage() {
         movimientos={estado.movimientos}
         isLoading={estado.isFetching}
         hayFiltros={filtros.tieneFiltrosActivos}
-        paginacion={paginacion}
+        pagination={pagination}
       />
     </div>
   );

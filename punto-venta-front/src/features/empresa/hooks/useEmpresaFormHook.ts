@@ -10,6 +10,8 @@ import type { Empresa, EmpresaValidacionError } from "../types/EmpresaType";
 import { EMPRESA_QUERY_KEY, useEmpresaHook } from "./useEmpresaHook";
 import { useZonasHorariasHook } from "./useZonasHorariasHook";
 import { getErrorMessage } from "@/lib/errorHandler";
+import { SESION_QUERY_KEY } from "@/features/auth/services/AuthService";
+import type { SesionType } from "@/features/auth/types/AuthType";
 
 const ZONA_HORARIA_DEFAULT = "America/Lima";
 
@@ -72,10 +74,13 @@ export const useEmpresaFormHook = () => {
 
   const { mutate: guardar, isPending: guardando } = useMutation({
     mutationFn: guardarEmpresa,
-    onSuccess: (respuesta) => {
-      toast.success(respuesta.message || "Empresa actualizada correctamente");
-      queryClient.setQueryData(EMPRESA_QUERY_KEY, respuesta.data);
-      restablecer(respuesta.data);
+    onSuccess: (empresa) => {
+      toast.success("Empresa actualizada correctamente");
+      queryClient.setQueryData(EMPRESA_QUERY_KEY, empresa);
+      queryClient.setQueryData<SesionType>(SESION_QUERY_KEY, (sesion) =>
+        sesion && { ...sesion, empresa: { moneda_simbolo: empresa.moneda_simbolo, timezone: empresa.timezone } },
+      );
+      restablecer(empresa);
     },
     onError: (error) => {
       const errores = isAxiosError<EmpresaValidacionError>(error) && error.response?.status === 422

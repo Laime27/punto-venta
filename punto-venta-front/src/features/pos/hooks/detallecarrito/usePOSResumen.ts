@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { usePosHook } from "./PosHook";
 import { useMetodosPago } from "./useMetodosPago";
 import { useTotales } from "./useTotales";
-import { usePosContextoo } from "../../context/PosContexto";
+import { usePosContexto } from "../../context/PosContexto";
 import { fechaHoy, useCuotas } from "./useCuotas";
 import { toast } from "sonner";
 import { registrarVenta } from "../../services/PosService";
@@ -20,7 +20,7 @@ export function usePOSResumen() {
   const {
     estado: { clienteSeleccionado, carrito, cotizacionOrigen },
     funciones: { reiniciarCarrito },
-  } = usePosContextoo();
+  } = usePosContexto();
   const cuotasHook = useCuotas();
   const paymentMethodsHook = useMetodosPago();
   const adelantoMethodsHook = useMetodosPago();
@@ -185,7 +185,7 @@ export function usePOSResumen() {
       toast.success("Venta registrada con éxito");
 
       // La venta ya quedó registrada: si la impresión falla solo se avisa, se puede reimprimir desde comprobantes
-      if (respuesta?.data?.id) void imprimirComprobante(respuesta.data.id);
+      void imprimirComprobante(respuesta.id);
     } catch (error) {
       // Si falló por stock, el buscador vuelve a traer el stock actualizado
       queryClient.invalidateQueries({ queryKey: ["productos-select"] });

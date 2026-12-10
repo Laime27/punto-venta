@@ -4,14 +4,14 @@ import { Input } from "@/components/ui/input";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import { useBuscadorProducto} from "../../hooks/buscadores/useBuscadorProducto";
 import { POSModalCantidadDecimal } from "./POSModalCantidadDecimal";
-import { usePosContextoo } from "../../context/PosContexto";
+import { usePosContexto } from "../../context/PosContexto";
 import { Kbd} from "@/components/ui/kbd";
 import { Badge } from "@/components/ui/badge";
 
 export function POSBuscadorProducto() {
   const { simbolo } = useMonedaHook();
   const { estado, modificadores, referencias, funciones } = useBuscadorProducto();
-  const { funciones: { agregarProductoAlCarrito } } = usePosContextoo();
+  const { funciones: { agregarProductoAlCarrito } } = usePosContexto();
 
   const handleConfirmModal = (cantidad: number, precioUsado: number, esMayoreo: boolean) => {
     if (estado.productoAConfigurar) {

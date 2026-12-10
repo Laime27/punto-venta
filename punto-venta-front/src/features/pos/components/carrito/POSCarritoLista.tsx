@@ -2,7 +2,7 @@ import { formatearMoneda } from "@/lib/utils";
 import { ShoppingCart, Trash2, Minus, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook"
-import { usePosContextoo } from "@/features/pos/context/PosContexto"
+import { usePosContexto } from "@/features/pos/context/PosContexto"
 import { POSCarritoCantidadDecimal } from "./POSCarritoCantidadDecimal"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
@@ -17,7 +17,7 @@ export function POSCarritoLista() {
       eliminarProductoDelCarrito,
       actualizarPrecio,
     },
-  } = usePosContextoo()
+  } = usePosContexto()
 
   if (carrito.length === 0) {
     return (

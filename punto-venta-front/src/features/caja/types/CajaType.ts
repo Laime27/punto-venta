@@ -20,14 +20,11 @@ export interface Caja {
   diferencia: string | null;
   estado: EstadoCaja;
   observaciones: string | null;
-  created_at: string;
-  updated_at: string;
 }
 
 export interface MovimientoCaja {
   id: number;
   caja_id: number;
-  user_id: number;
   user?: UsuarioBasico;
   tipo: TipoMovimientoCaja;
   monto: string;
@@ -87,22 +84,9 @@ export interface CajaDetalleResponse {
   resumen: CajaResumen;
 }
 
-export interface CajaMensajeResponse<T> {
-  message: string;
-  data: T;
-}
-
 export interface CajaCierreResultado {
   caja: Caja;
   resumen: CajaResumen;
-}
-
-export interface CajaPaginada {
-  data: Caja[];
-  current_page: number;
-  last_page: number;
-  per_page: number;
-  total: number;
 }
 
 export type FiltroEstadoCaja = EstadoCaja | "todos";

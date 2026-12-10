@@ -1,3 +1,4 @@
+import type { RespuestaPaginada } from "@/types/PaginacionType";
 import type { ClienteType } from "@/features/cliente/types/ClienteType";
 import type { UsuarioType } from "@/features/usuario/types/UsuarioType";
 import type { MetodoPagoType } from "@/features/metodopago/types/MetodopagoType";
@@ -116,10 +117,6 @@ export interface ComprobanteMetricasType {
 
 export interface ComprobanteListadoResponse {
   metricas: ComprobanteMetricasType;
-  comprobantes: {
-    data: ComprobanteType[];
-    total: number;
-    last_page: number;
-  };
+  comprobantes: RespuestaPaginada<ComprobanteType>;
 }
 

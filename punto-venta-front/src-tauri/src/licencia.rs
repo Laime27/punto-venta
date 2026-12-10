@@ -9,7 +9,7 @@ use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};
 
 use crate::BackendActivo;
 
-const DIAS_PRUEBA: i64 = 2;
+const DIAS_PRUEBA: i64 = 7;
 const SEGUNDOS_POR_DIA: i64 = 86_400;
 const TOLERANCIA_RELOJ: i64 = 300;
 const HASH_CODIGO: &str = "11070803560ffe9acd158a96c2f58ce61b4ae1dd2915ac36ca6cc1b103a28c5a";

@@ -1,9 +1,10 @@
 import axios from "@/lib/axiosConfig";
 import type { CotizacionParaVentaType } from "../types/PosType";
+import type { ComprobanteType } from "@/features/comprobante/types/ComprobanteType";
 
 export const registrarVenta = async (data: any) => {
-  const { data: response } = await axios.post("/comprobante/registrar-venta", data);
-  return response;
+  const { data: comprobante } = await axios.post<ComprobanteType>("/comprobante/registrar-venta", data);
+  return comprobante;
 };
 
 export const obtenerCotizacionParaVenta = async (id: number) => {

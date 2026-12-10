@@ -38,7 +38,10 @@ export function ReportePaginacion({ paginacion, deshabilitado }: Props) {
           {desde}–{hasta} de {total}
         </span>
       </div>
-      <AppPagination page={pagina} totalPages={totalPaginas} onPageChange={cambiarPagina} disabled={deshabilitado} />
+      <AppPagination
+        pagination={{ page: pagina, totalPages: totalPaginas, setPage: cambiarPagina }}
+        disabled={deshabilitado}
+      />
     </div>
   );
 }

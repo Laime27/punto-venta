@@ -49,11 +49,12 @@ export function MultiSearchableSelect({
 
   useEffect(() => {
     setCachedOptions((prev) => {
+      const conocidas = new Map(prev.map((opt) => [opt.id, opt.nombre]));
+      const nuevas = [...initialOptions, ...options].filter((opt) => conocidas.get(opt.id) !== opt.nombre);
+      if (nuevas.length === 0) return prev;
+
       const newMap = new Map(prev.map((opt) => [opt.id, opt]));
-      if (initialOptions && initialOptions.length > 0) {
-        initialOptions.forEach((opt) => newMap.set(opt.id, opt));
-      }
-      options.forEach((opt) => newMap.set(opt.id, opt));
+      nuevas.forEach((opt) => newMap.set(opt.id, opt));
       return Array.from(newMap.values());
     });
   }, [options, initialOptions]);

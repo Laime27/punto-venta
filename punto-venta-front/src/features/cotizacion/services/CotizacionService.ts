@@ -1,9 +1,10 @@
 import api from "@/lib/axiosConfig";
 
+import type { RespuestaPaginada } from "@/types/PaginacionType";
 import type { CotizacionType, CotizacionPayload, FiltrosCotizacionType } from "../types/CotizacionType";
 
 export const listarCotizaciones = async (page: number, filtros: FiltrosCotizacionType) => {
-  const { data } = await api.get("/cotizacion", {
+  const { data } = await api.get<RespuestaPaginada<CotizacionType>>("/cotizacion", {
     params: {
       page,
       search: filtros.search || undefined,
@@ -42,7 +43,7 @@ export const cambiarEstadoCotizacion = async (id: number, payload: { estado: str
 };
 
 export const descargarPdfCotizacion = async (id: number) => {
-  const { data } = await api.get(`/cotizacion/${id}/pdf`, { responseType: 'blob' });
+  const { data } = await api.get<Blob>(`/cotizacion/${id}/pdf`, { responseType: 'blob' });
   return data;
 };
 

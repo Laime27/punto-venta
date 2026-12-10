@@ -21,7 +21,7 @@ import { ImportacionModal } from "@/components/importacion/ImportacionModal"
 import { useClienteExcel } from "../hooks/useClienteExcel"
 
 export function ClienteTable() {
-  const { data, pagination, modal, eliminar, searchTerm, setSearchTerm } = useClienteHook()
+  const { data, pagination, modal, eliminar, filtros } = useClienteHook()
   const confirm = useConfirmDialog()
   const { importacion, exportacion } = useClienteExcel()
 
@@ -58,8 +58,8 @@ export function ClienteTable() {
                 type="search"
                 placeholder="Buscar cliente..."
                 className="pl-9"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                value={filtros.valores.search}
+                onChange={(e) => filtros.cambiarFiltros({ search: e.target.value })}
               />
             </div>
           </div>
@@ -86,12 +86,7 @@ export function ClienteTable() {
           </div>
 
           <div className="p-6">
-            <AppPagination
-              page={pagination.page}
-              totalPages={pagination.totalPages}
-              onPageChange={pagination.setPage}
-              disabled={data.isLoading}
-            />
+            <AppPagination pagination={pagination} disabled={data.isLoading} />
           </div>
         </CardContent>
       </Card>

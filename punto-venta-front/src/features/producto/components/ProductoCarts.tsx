@@ -1,4 +1,3 @@
-import { useProductoHook } from "../hooks/ProductoHook";
 import { Card, CardContent } from "@/components/ui/card";
 import { Package } from "lucide-react";
 import type { StatsType } from "../types/ProductoType";
@@ -7,10 +6,8 @@ import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import { Puede } from "@/features/auth/components/Puede";
 import { IconoMoneda } from "@/components/IconoMoneda";
 
-export function ProductoCarts() {
+export function ProductoCarts({ stats }: { stats?: StatsType }) {
   const { simbolo } = useMonedaHook();
-  const { datos } = useProductoHook();
-  const stats: StatsType = datos.stats;
 
   return (
     <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">

@@ -14,18 +14,13 @@ export interface DocumentoType {
 
 export interface HistorialMovimientoType {
   id: number;
-  producto_id: number;
-  user_id: number;
-  tipo_movimiento_id: number;
-  documento_id?: number | null;
-  documento_type?: string | null;
   operacion: string;
   cantidad: number;
   stock_anterior: number;
   stock_actual: number;
   observacion?: string | null;
-  producto?: ProductoType;
-  user?: UsuarioType;
+  producto?: Pick<ProductoType, "id" | "nombre" | "codigo_barras">;
+  user?: Pick<UsuarioType, "id" | "name">;
   tipo_movimiento?: TipoMovimientoType;
   documento?: DocumentoType;
   fecha_emision: string;
@@ -41,16 +36,4 @@ export interface FiltrosHistorialType {
   operacion: FiltroOperacion;
   fecha_inicio: string;
   fecha_fin: string;
-}
-
-export interface HistorialPaginadoType {
-  data: HistorialMovimientoType[];
-  current_page: number;
-  last_page: number;
-  total: number;
-}
-
-export interface HistorialRespuestaType {
-  status: string;
-  data: HistorialPaginadoType;
 }

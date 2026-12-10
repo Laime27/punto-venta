@@ -1,35 +1,40 @@
 import axios from "@/lib/axiosConfig";
+import type { RespuestaPaginada } from "@/types/PaginacionType";
+import type { MetodoPagoType } from "../types/MetodopagoType";
 
 const BASE = "/metodo-pago";
 
+export interface MetodoPagoPayload {
+  nombre: string;
+  tipo: string;
+}
+
 export const listarMetodoPago = async (page = 1) => {
-  const { data } = await axios.get(BASE, { params: { page } });
+  const { data } = await axios.get<RespuestaPaginada<MetodoPagoType>>(BASE, { params: { page } });
   return data;
 };
 
 export const listarMetodoPagoTodos = async () => {
-  const { data } = await axios.get(`${BASE}/listar-todos`);
+  const { data } = await axios.get<MetodoPagoType[]>(`${BASE}/listar-todos`);
   return data;
 };
 
-
-export const crearMetodoPago = async (payload: { nombre: string; tipo: string }) => {
-  const { data } = await axios.post(BASE, payload);
+export const crearMetodoPago = async (payload: MetodoPagoPayload) => {
+  const { data } = await axios.post<MetodoPagoType>(BASE, payload);
   return data;
 };
 
 export const obtenerMetodoPagoId = async (id: number) => {
-  const { data } = await axios.get(`${BASE}/${id}`);
+  const { data } = await axios.get<MetodoPagoType>(`${BASE}/${id}`);
   return data;
 };
- 
-export const actualizarMetodoPago = async (id: number, payload: { nombre: string; tipo: string }) => {
-  const { data } = await axios.put(`${BASE}/${id}`, payload);
+
+export const actualizarMetodoPago = async (id: number, payload: MetodoPagoPayload) => {
+  const { data } = await axios.put<MetodoPagoType>(`${BASE}/${id}`, payload);
   return data;
 };
 
 export const cambiarEstadoMetodoPago = async (id: number) => {
-  const { data } = await axios.patch(`${BASE}/${id}/estado`);
+  const { data } = await axios.patch<{ mensaje: string; activo: boolean }>(`${BASE}/${id}/estado`);
   return data;
 };
-

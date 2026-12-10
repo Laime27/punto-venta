@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
-import { usePosContextoo } from "../../context/PosContexto";
+import { usePosContexto } from "../../context/PosContexto";
 import { obtenerCotizacionParaVenta } from "../../services/PosService";
 import { getErrorMessage } from "@/lib/errorHandler";
 
@@ -21,7 +21,7 @@ function avisarStockInsuficiente(items: CotizacionParaVenta["items"]) {
 export function useCargarCotizacionPOS(establecerDescuento: (monto: number) => void) {
   const [searchParams, setSearchParams] = useSearchParams();
   const cotizacionId = Number(searchParams.get("cotizacion")) || null;
-  const { funciones: { cargarDesdeCotizacion } } = usePosContextoo();
+  const { funciones: { cargarDesdeCotizacion } } = usePosContexto();
 
   useEffect(() => {
     if (!cotizacionId) return;

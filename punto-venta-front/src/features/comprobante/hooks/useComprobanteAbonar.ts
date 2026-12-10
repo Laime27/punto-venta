@@ -171,8 +171,8 @@ export function useComprobanteAbonar() {
         })),
       };
 
-      const res = await abonarCredito(cuotaSeleccionada.id, payload);
-      toast.success(res?.message || "Abono registrado exitosamente.");
+      await abonarCredito(cuotaSeleccionada.id, payload);
+      toast.success("Abono registrado exitosamente.");
 
       queryClient.invalidateQueries({ queryKey: ["comprobantes"] });
       queryClient.invalidateQueries({ queryKey: ["caja"] });

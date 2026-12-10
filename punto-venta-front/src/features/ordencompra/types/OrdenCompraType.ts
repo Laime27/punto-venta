@@ -1,6 +1,5 @@
 import type { ProductoType } from "@/features/producto/types/ProductoType";
 import { type ProveedorType } from "@/features/proveedor/types/ProveedorType";
-import type { UsuarioType } from "@/features/usuario/types/UsuarioType";
 
 
 export interface OrdenCompraDetalleType {
@@ -16,7 +15,6 @@ export interface OrdenCompraDetalleType {
 
 export interface OrdenCompraType {
   id: number;
-  serie_id: number | null;
   serie: string | null;
   correlativo: string | null;
   proveedor_id: number | null;
@@ -29,7 +27,7 @@ export interface OrdenCompraType {
   observaciones: string | null;
   detalles: OrdenCompraDetalleType[];
   proveedor?: ProveedorType;
-  usuario?: UsuarioType;
+  user?: { id: number; name: string };
 }
 
 export interface OrdenCompraCreatePayload {

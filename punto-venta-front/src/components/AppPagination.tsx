@@ -7,15 +7,15 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import type { Paginacion } from "@/types/PaginacionType";
 
 interface AppPaginationProps {
-  page: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
+  pagination: Paginacion;
   disabled?: boolean;
 }
 
-export function AppPagination({ page, totalPages, onPageChange, disabled }: AppPaginationProps) {
+export function AppPagination({ pagination, disabled }: AppPaginationProps) {
+  const { page, totalPages, setPage } = pagination;
   if (totalPages <= 1) return null;
 
   const getPages = (): (number | "...")[] => {
@@ -41,7 +41,7 @@ export function AppPagination({ page, totalPages, onPageChange, disabled }: AppP
 
   const handleClick = (target: number) => {
     if (target === page || disabled) return;
-    onPageChange(target);
+    setPage(target);
   };
 
   return (

@@ -28,8 +28,8 @@ export const useCajaMovimiento = () => {
 
   const mutation = useMutation({
     mutationFn: registrarMovimientoCaja,
-    onSuccess: (res) => {
-      toast.success(res?.message || "Movimiento registrado exitosamente");
+    onSuccess: () => {
+      toast.success("Movimiento registrado exitosamente");
       queryClient.invalidateQueries({ queryKey: ["caja"] });
       setAbierto(false);
     },

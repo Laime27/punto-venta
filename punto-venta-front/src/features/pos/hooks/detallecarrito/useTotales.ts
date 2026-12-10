@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { usePosContextoo } from "../../context/PosContexto";
+import { usePosContexto } from "../../context/PosContexto";
 import { type PagoAgregado } from "../../types/PosType";
 import { esNumeroDecimalValido } from "@/lib/utils";
 
 export function useTotales(pagosAgregados: PagoAgregado[] = []) {
-  const { estado: { total } } = usePosContextoo();
+  const { estado: { total } } = usePosContexto();
   const [descuentoText, setDescuentoText] = useState("");
 
   const subtotal = total;

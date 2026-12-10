@@ -4,7 +4,7 @@ import { useDebounce } from "@/hooks/useDebounce"
 import { listarSelectProductos } from "@/features/producto/services/ProductoService"
 import { type ProductoBuscadoType } from "../../types/PosType"
 import { toast } from "sonner"
-import { usePosContextoo } from "../../context/PosContexto"
+import { usePosContexto } from "../../context/PosContexto"
 
 const normalizarResultados = (respuesta: unknown): ProductoBuscadoType[] => {
   if (Array.isArray(respuesta)) return respuesta
@@ -20,7 +20,7 @@ const esCampoEditable = (elemento: EventTarget | null) => {
 const hayVentanaAbierta = () => Boolean(document.querySelector('[role="dialog"], [role="alertdialog"]'))
 
 export function useBuscadorProducto() {
-  const { funciones: { agregarProductoAlCarrito } } = usePosContextoo()
+  const { funciones: { agregarProductoAlCarrito } } = usePosContexto()
   const queryClient = useQueryClient()
 
   const [busqueda, setBusqueda] = useState("")

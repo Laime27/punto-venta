@@ -1,7 +1,7 @@
-import { useEmpresaHook } from "./useEmpresaHook";
+import { useVerificarSesion } from "@/features/auth/hooks/useVerificarSesion";
 
 export const useFechaHoyEmpresa = () => {
-  const { empresa } = useEmpresaHook();
+  const { sesion } = useVerificarSesion();
 
-  return new Date().toLocaleDateString("en-CA", { timeZone: empresa?.timezone });
+  return new Date().toLocaleDateString("en-CA", { timeZone: sesion?.empresa?.timezone });
 };

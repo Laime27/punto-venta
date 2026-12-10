@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { marcarErroresDelServidor } from "@/lib/erroresFormulario";
 import {
   Dialog,
   DialogContent,
@@ -28,6 +29,7 @@ export function CategoriaModal({ open, onClose, onSubmit, categoria }: Categoria
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<CategoriaFormData>({
     resolver: zodResolver(CategoriaSchema),
@@ -39,7 +41,7 @@ export function CategoriaModal({ open, onClose, onSubmit, categoria }: Categoria
   }, [open, categoria, reset]);
 
   const onFormSubmit = async (values: CategoriaFormData) => {
-    await onSubmit(values.nombre);
+    await onSubmit(values.nombre).catch((error) => marcarErroresDelServidor(error, setError));
   };
 
   return (

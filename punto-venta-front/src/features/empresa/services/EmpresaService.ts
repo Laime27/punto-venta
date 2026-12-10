@@ -1,21 +1,21 @@
 import axios from "@/lib/axiosConfig";
-import type { Empresa, EmpresaGuardarResponse, ZonaHorariaOpcion } from "../types/EmpresaType";
+import type { Empresa, ZonaHorariaOpcion } from "../types/EmpresaType";
 import type { EmpresaFormValues } from "../validations/EmpresaValidation";
 
 const BASE = "/empresa";
 
-export const obtenerEmpresa = async (): Promise<Empresa> => {
-  const { data } = await axios.get(BASE);
+export const obtenerEmpresa = async () => {
+  const { data } = await axios.get<Empresa>(BASE);
   return data;
 };
 
-export const listarZonasHorarias = async (): Promise<ZonaHorariaOpcion[]> => {
-  const { data } = await axios.get(`${BASE}/zonas-horarias`);
+export const listarZonasHorarias = async () => {
+  const { data } = await axios.get<ZonaHorariaOpcion[]>(`${BASE}/zonas-horarias`);
   return data;
 };
 
-export const guardarEmpresa = async (valores: EmpresaFormValues): Promise<EmpresaGuardarResponse> => {
-  const { data } = await axios.post(BASE, construirFormData(valores));
+export const guardarEmpresa = async (valores: EmpresaFormValues) => {
+  const { data } = await axios.post<Empresa>(BASE, construirFormData(valores));
   return data;
 };
 

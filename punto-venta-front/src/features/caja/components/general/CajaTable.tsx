@@ -55,12 +55,7 @@ export function CajaTable() {
           </div>
 
           <div className="p-4 sm:p-6 border-t">
-            <AppPagination
-              page={pagination.page}
-              totalPages={pagination.totalPages}
-              onPageChange={pagination.setPage}
-              disabled={data.isLoading}
-            />
+            <AppPagination pagination={pagination} disabled={data.isLoading} />
           </div>
         </CardContent>
       </Card>

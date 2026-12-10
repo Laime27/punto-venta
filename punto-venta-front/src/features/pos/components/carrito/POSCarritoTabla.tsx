@@ -4,11 +4,11 @@ import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import { POSBuscadorProducto } from "../buscadores/POSBuscadorProducto";
 import { POSBuscadorCliente } from "../buscadores/POSBuscadorCliente";
 import { POSCarritoLista } from "./POSCarritoLista";
-import { usePosContextoo } from "../../context/PosContexto";
+import { usePosContexto } from "../../context/PosContexto";
 
 export function POSCarritoTabla() {
   const { simbolo } = useMonedaHook();
-  const { estado: { total } } = usePosContextoo();
+  const { estado: { total } } = usePosContexto();
 
   return (
     <div className="flex flex-col h-full gap-3 overflow-hidden">

@@ -51,12 +51,7 @@ export function MetodoPagoTable() {
           </Table>
 
           <div className="p-6">
-            <AppPagination
-              page={pagination.page}
-              totalPages={pagination.totalPages}
-              onPageChange={pagination.setPage}
-              disabled={data.isLoading}
-            />
+            <AppPagination pagination={pagination} disabled={data.isLoading} />
           </div>
         </CardContent>
       </Card>

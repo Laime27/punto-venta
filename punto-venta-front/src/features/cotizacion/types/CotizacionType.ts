@@ -1,6 +1,5 @@
 import type { ProductoType } from "@/features/producto/types/ProductoType";
 import type { ClienteType } from "@/features/cliente/types/ClienteType";
-import type { UsuarioType } from "@/features/usuario/types/UsuarioType";
 
 export interface CotizacionDetalleType {
   id?: number;
@@ -30,7 +29,6 @@ export interface CotizacionType {
   observaciones: string | null;
   detalles: CotizacionDetalleType[];
   cliente?: ClienteType;
-  usuario?: UsuarioType;
   // Venta generada desde esta cotización (null si no se convirtió o si esa venta se anuló)
   comprobante_id?: number | null;
   comprobante?: { id: number; serie: string; correlativo: string } | null;

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { marcarErroresDelServidor } from "@/lib/erroresFormulario";
 import {
   Dialog,
   DialogContent,
@@ -29,6 +30,7 @@ export function ClienteModal({ open, onClose, onSubmit, cliente }: ClienteModalP
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<ClienteFormData>({
     resolver: zodResolver(ClienteSchema),
@@ -48,7 +50,7 @@ export function ClienteModal({ open, onClose, onSubmit, cliente }: ClienteModalP
   }, [open, cliente, reset]);
 
   const onFormSubmit = async (values: ClienteFormData) => {
-    await onSubmit(values);
+    await onSubmit(values).catch((error) => marcarErroresDelServidor(error, setError));
   };
 
   return (

@@ -10,7 +10,6 @@ import {
   listarNotificaciones,
   marcarNotificacionLeida,
   marcarTodasLeidas,
-  sincronizarNotificaciones,
 } from "../services/NotificacionService";
 import type { NotificacionType } from "../types/NotificacionType";
 
@@ -34,12 +33,6 @@ export const useNotificacionesHook = () => {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: QUERY_KEY }),
     onError: (error: unknown) => toast.error(getErrorMessage(error, "No se pudo actualizar la notificación")),
   };
-
-  const { mutate: sincronizar } = useMutation({ mutationFn: sincronizarNotificaciones, ...opciones });
-
-  useEffect(() => {
-    sincronizar();
-  }, [sincronizar]);
 
   useEffect(
     () => alModificarDatos(() => queryClient.invalidateQueries({ queryKey: QUERY_KEY })),

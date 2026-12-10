@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { marcarErroresDelServidor } from "@/lib/erroresFormulario";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -39,6 +40,6 @@ export const useUsuarioFormulario = (usuario: UsuarioType | null, cerrarModal: (
     form,
     esEdicion,
     guardando,
-    onSubmit: form.handleSubmit((valores) => guardar(valores)),
+    onSubmit: form.handleSubmit((valores) => guardar(valores).catch((error) => marcarErroresDelServidor(error, form.setError))),
   };
 };

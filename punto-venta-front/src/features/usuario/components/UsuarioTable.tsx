@@ -13,7 +13,7 @@ import { UsuarioModal } from "./UsuarioModal";
 import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function UsuarioTable() {
-  const { datos, paginacion, filtros, modal, estado } = useUsuarioListar();
+  const { datos, pagination, filtros, modal, estado } = useUsuarioListar();
   const { usuario: usuarioActual, puede } = usePermisos();
 
   return (
@@ -66,10 +66,10 @@ export function UsuarioTable() {
               {!datos.isLoading && datos.usuarios.map((usuario) => (
                 <TableRow key={usuario.id} className={usuario.activo ? "" : "opacity-60"}>
                   <TableCell>
-                    <p className="flex items-center gap-2 font-medium">
+                    <div className="flex items-center gap-2 font-medium">
                       {usuario.name}
                       {usuario.es_dueno && <Badge variant="outline">Dueño</Badge>}
-                    </p>
+                    </div>
                     <p className="text-xs text-muted-foreground">{usuario.email}</p>
                   </TableCell>
                   <TableCell>
@@ -104,12 +104,7 @@ export function UsuarioTable() {
           </Table>
 
           <div className="p-6">
-            <AppPagination
-              page={paginacion.pagina}
-              totalPages={paginacion.totalPaginas}
-              onPageChange={paginacion.setPagina}
-              disabled={datos.isLoading}
-            />
+            <AppPagination pagination={pagination} disabled={datos.isLoading} />
           </div>
         </CardContent>
       </Card>

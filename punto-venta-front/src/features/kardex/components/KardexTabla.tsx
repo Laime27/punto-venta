@@ -10,17 +10,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { AppPagination } from "@/components/AppPagination";
+import type { Paginacion } from "@/types/PaginacionType";
 import type { KardexMovimientoType } from "../types/KardexType";
 
 interface Props {
   movimientos: KardexMovimientoType[];
   isLoading: boolean;
   hayFiltros: boolean;
-  paginacion: {
-    pagina: number;
-    totalPaginas: number;
-    setPagina: (pagina: number) => void;
-  };
+  pagination: Paginacion;
 }
 
 const COLUMNAS = 8;
@@ -33,7 +30,7 @@ const capitalizar = (texto = "") => {
   return minusculas.charAt(0).toLocaleUpperCase("es") + minusculas.slice(1);
 };
 
-export function KardexTabla({ movimientos, isLoading, hayFiltros, paginacion }: Props) {
+export function KardexTabla({ movimientos, isLoading, hayFiltros, pagination }: Props) {
   return (
     <Card>
       <CardContent className="p-0">
@@ -105,12 +102,7 @@ export function KardexTabla({ movimientos, isLoading, hayFiltros, paginacion }: 
         </Table>
 
         <div className="p-6">
-          <AppPagination
-            page={paginacion.pagina}
-            totalPages={paginacion.totalPaginas}
-            onPageChange={paginacion.setPagina}
-            disabled={isLoading}
-          />
+          <AppPagination pagination={pagination} disabled={isLoading} />
         </div>
       </CardContent>
     </Card>

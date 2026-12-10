@@ -1,3 +1,5 @@
+import type { RespuestaPaginada } from "@/types/PaginacionType";
+
 export interface KardexProductoType {
   id: number;
   nombre: string;
@@ -35,18 +37,10 @@ export interface KardexMovimientoType {
   documento?: { id: number; serie?: string; correlativo?: string } | null;
 }
 
-export interface KardexMovimientosPaginadoType {
-  data: KardexMovimientoType[];
-  current_page: number;
-  last_page: number;
-  per_page: number;
-  total: number;
-}
-
 export interface KardexRespuestaType {
   producto: KardexProductoType;
   resumen: KardexResumenType;
-  movimientos: KardexMovimientosPaginadoType;
+  movimientos: RespuestaPaginada<KardexMovimientoType>;
 }
 
 export interface FiltrosKardexType {

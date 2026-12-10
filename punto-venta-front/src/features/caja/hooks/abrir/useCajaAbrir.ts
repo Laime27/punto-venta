@@ -20,8 +20,8 @@ export const useCajaAbrir = () => {
 
   const mutation = useMutation({
     mutationFn: abrirCaja,
-    onSuccess: (res) => {
-      toast.success(res?.message || "Caja aperturada exitosamente");
+    onSuccess: () => {
+      toast.success("Caja aperturada exitosamente");
       queryClient.invalidateQueries({ queryKey: ["caja"] });
       setAbierto(false);
     },

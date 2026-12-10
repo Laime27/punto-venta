@@ -1,7 +1,7 @@
 import { CalendarDays, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn, formatearFecha, formatearHora, formatearMoneda } from "@/lib/utils";
-import { useEmpresaHook } from "@/features/empresa/hooks/useEmpresaHook";
+import { useVerificarSesion } from "@/features/auth/hooks/useVerificarSesion";
 import { useMonedaHook } from "@/features/empresa/hooks/useMonedaHook";
 import type { ComprobantePagoType } from "../types/ComprobanteType";
 
@@ -16,7 +16,7 @@ interface Props {
 
 export function ComprobantePagoFila({ pago }: Props) {
   const { simbolo } = useMonedaHook();
-  const { empresa } = useEmpresaHook();
+  const zonaHoraria = useVerificarSesion().sesion?.empresa?.timezone;
   const etiqueta = ETIQUETA_TIPO[pago.tipo] ?? ETIQUETA_TIPO.venta;
 
   return (
@@ -36,11 +36,11 @@ export function ComprobantePagoFila({ pago }: Props) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <CalendarDays className="h-4 w-4" />
-          {formatearFecha(pago.created_at, empresa?.timezone)}
+          {formatearFecha(pago.created_at, zonaHoraria)}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <Clock className="h-4 w-4" />
-          {formatearHora(pago.created_at, empresa?.timezone)}
+          {formatearHora(pago.created_at, zonaHoraria)}
         </span>
       </div>
     </div>

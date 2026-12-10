@@ -6,14 +6,14 @@ const parametros = (filtros: FiltrosKardexType) => ({
   fecha_fin: filtros.fecha_fin || undefined,
 });
 
-export const obtenerKardex = async (productoId: number, pagina: number, filtros: FiltrosKardexType): Promise<KardexRespuestaType> => {
-  const { data } = await axios.get(`/producto/${productoId}/kardex`, {
+export const obtenerKardex = async (productoId: number, pagina: number, filtros: FiltrosKardexType) => {
+  const { data } = await axios.get<KardexRespuestaType>(`/producto/${productoId}/kardex`, {
     params: { page: pagina, ...parametros(filtros) },
   });
   return data;
 };
 
-export const exportarKardex = async (productoId: number, filtros: FiltrosKardexType): Promise<Blob> => {
+export const exportarKardex = async (productoId: number, filtros: FiltrosKardexType) => {
   const { data } = await axios.get<Blob>(`/producto/${productoId}/kardex/exportar`, {
     params: parametros(filtros),
     responseType: "blob",

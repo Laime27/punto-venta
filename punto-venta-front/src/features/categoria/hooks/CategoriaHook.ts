@@ -1,6 +1,3 @@
-import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import {
   listarCategoria,
   crearCategoria,
@@ -9,90 +6,61 @@ import {
   obtenerCategoriaId,
 } from "../services/CategoriaService";
 import type { CategoriaType } from "../types/CategoriaType";
-import { getErrorMessage } from "@/lib/errorHandler";
-import { useDebounce } from "@/hooks/useDebounce";
+import { useFiltros } from "@/hooks/useFiltros";
+import { useListadoPaginado } from "@/hooks/useListadoPaginado";
+import { useModalEdicion } from "@/hooks/useModalEdicion";
+import { useMutacionConAviso } from "@/hooks/useMutacionConAviso";
+
+const CLAVE = "categorias";
 
 export const useCategoriaHook = () => {
-  const queryClient = useQueryClient();
-  const [page, setPage] = useState(1);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selected, setSelected] = useState<CategoriaType | null>(null);
+  const filtros = useFiltros({ search: "" });
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const debouncedSearchTerm = useDebounce(searchTerm, 500);
-
-  const { data, isLoading } = useQuery({
-    queryKey: ["categorias", page, debouncedSearchTerm],
-    queryFn: () => listarCategoria(page, debouncedSearchTerm),
+  const listado = useListadoPaginado({
+    clave: CLAVE,
+    filtros: filtros.consulta,
+    consultar: (page, { search }) => listarCategoria(page, search),
   });
 
-  const categorias: CategoriaType[] = data?.data ?? [];
-  const totalPages: number = data?.last_page ?? 1;
-  const total: number = data?.total ?? 0;
+  const modal = useModalEdicion<CategoriaType>({
+    clave: "categoria",
+    obtener: obtenerCategoriaId,
+    mensajeError: "Error al obtener la categoria",
+  });
 
-  const { mutateAsync: crear } = useMutation({
+  const crear = useMutacionConAviso({
     mutationFn: (nombre: string) => crearCategoria(nombre),
-    onSuccess: () => {
-      toast.success("Categoria creada correctamente");
-      queryClient.invalidateQueries({ queryKey: ["categorias"] });
-    },
-    onError: (error) => toast.error(getErrorMessage(error, "Error al crear la categoría")),
+    exito: "Categoria creada correctamente",
+    error: "Error al crear la categoría",
+    invalidar: [CLAVE],
   });
 
-  const { mutateAsync: actualizar } = useMutation({
+  const actualizar = useMutacionConAviso({
     mutationFn: ({ id, nombre }: { id: number; nombre: string }) => actualizarCategoria(id, nombre),
-    onSuccess: () => {
-      toast.success("Categoria actualizada correctamente");
-      queryClient.invalidateQueries({ queryKey: ["categorias"] });
-    },
-    onError: (error) => toast.error(getErrorMessage(error, "Error al actualizar la categoría")),
+    exito: "Categoria actualizada correctamente",
+    error: "Error al actualizar la categoría",
+    invalidar: [CLAVE],
   });
 
-  const { mutate: eliminar } = useMutation({
+  const eliminar = useMutacionConAviso({
     mutationFn: (id: number) => eliminarCategoria(id),
-    onSuccess: () => {
-      toast.success("Categoria eliminada correctamente");
-      if (categorias.length === 1 && page > 1) setPage((p) => p - 1);
-      else queryClient.invalidateQueries({ queryKey: ["categorias"] });
-    },
-    onError: (error) => toast.error(getErrorMessage(error, "Error al eliminar la categoría")),
+    exito: "Categoria eliminada correctamente",
+    error: "Error al eliminar la categoría",
+    invalidar: [CLAVE],
+    onSuccess: listado.retrocederSiQuedaVacia,
   });
-
-  const abrirCrear = () => {
-    setSelected(null);
-    setModalOpen(true);
-  };
-
-  const abrirEditar = async (id: number) => {
-    try {
-      const categoria = await queryClient.fetchQuery({
-        queryKey: ["categoria", id],
-        queryFn: () => obtenerCategoriaId(id),
-      });
-      setSelected(categoria);
-      setModalOpen(true);
-    } catch {
-      toast.error("Error al obtener la categoria");
-    }
-  };
-
-  const cerrarModal = () => setModalOpen(false);
 
   const onModalSubmit = async (nombre: string) => {
-    if (selected) {
-      await actualizar({ id: selected.id, nombre });
-    } else {
-      await crear(nombre);
-    }
-    cerrarModal();
+    if (modal.selected) await actualizar.mutateAsync({ id: modal.selected.id, nombre });
+    else await crear.mutateAsync(nombre);
+    modal.cerrarModal();
   };
 
   return {
-    data: { categorias, isLoading, total },
-    pagination: { page, totalPages, setPage },
-    searchTerm,
-    setSearchTerm,
-    modal: { modalOpen, selected, abrirCrear, abrirEditar, cerrarModal, onModalSubmit },
-    eliminar,
+    data: { categorias: listado.items, isLoading: listado.isLoading, total: listado.total },
+    pagination: listado.pagination,
+    filtros,
+    modal: { ...modal, onModalSubmit },
+    eliminar: eliminar.mutate,
   };
 };

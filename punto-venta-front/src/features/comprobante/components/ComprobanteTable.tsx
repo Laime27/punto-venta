@@ -25,11 +25,11 @@ import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function ComprobanteTable() {
   const navigate = useNavigate();
-  const { datos, paginacion, filtrosState, modales } = useComprobanteHook();
+  const { datos, pagination, filtros, modales } = useComprobanteHook();
   const { imprimirComprobante, imprimiendo } = useImprimirComprobanteHook();
 
   const handlePerPageChange = (valor: string) => {
-    filtrosState.setFiltros({ per_page: Number(valor) });
+    filtros.cambiarFiltros({ per_page: Number(valor) });
   };
 
   return (
@@ -41,7 +41,7 @@ export function ComprobanteTable() {
           <div className="flex items-center gap-2 text-sm">
             <span className="text-sm font-medium text-muted-foreground">Mostrar:</span>
             <Select
-              value={String(filtrosState.filtros.per_page || 10)}
+              value={String(filtros.valores.per_page || 10)}
               onValueChange={handlePerPageChange}
             >
               <SelectTrigger className="w-[85px] h-9 text-sm">
@@ -61,14 +61,7 @@ export function ComprobanteTable() {
 
       <Card>
         <CardContent className="p-4 sm:p-5">
-          <ComprobanteFilters
-            search={filtrosState.search}
-            setSearch={filtrosState.setSearch}
-            filtros={filtrosState.filtros}
-            setFiltros={filtrosState.setFiltros}
-            onLimpiar={filtrosState.limpiarFiltros}
-            clienteInicial={filtrosState.clienteInicial}
-          />
+          <ComprobanteFilters filtros={filtros} />
         </CardContent>
       </Card>
 
@@ -94,8 +87,8 @@ export function ComprobanteTable() {
               <ComprobanteTableBody
                 isLoading={datos.isLoading}
                 comprobantes={datos.comprobantes}
-                pagina={paginacion.pagina}
-                perPage={filtrosState.filtros.per_page || 10}
+                pagina={pagination.page}
+                perPage={filtros.valores.per_page || 10}
                 onVerDetalle={modales.abrirDetalle}
                 onAnular={modales.abrirAnular}
                 onAbonar={(id) => navigate(`/comprobante/${id}/abonar`)}
@@ -106,12 +99,7 @@ export function ComprobanteTable() {
           </div>
 
           <div className="p-4 sm:p-6 border-t">
-            <AppPagination
-              page={paginacion.pagina}
-              totalPages={paginacion.totalPaginas}
-              onPageChange={paginacion.setPagina}
-              disabled={datos.isLoading}
-            />
+            <AppPagination pagination={pagination} disabled={datos.isLoading} />
           </div>
         </CardContent>
       </Card>

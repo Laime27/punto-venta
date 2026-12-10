@@ -17,11 +17,7 @@ export const alModificarDatos = (alCambiar: () => void) => {
   return () => axios.interceptors.response.eject(interceptor);
 };
 
-export const sincronizarNotificaciones = async () => {
-  await axios.post(`${BASE}/sincronizar`);
-};
-
-export const listarNotificaciones = async (): Promise<NotificacionesRespuestaType> => {
+export const listarNotificaciones = async () => {
   const { data } = await axios.get<NotificacionesRespuestaType>(BASE);
   return data;
 };

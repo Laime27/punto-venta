@@ -18,7 +18,7 @@ import { Puede } from "@/features/auth/components/Puede";
 import { EncabezadoPagina } from "@/components/EncabezadoPagina";
 
 export function CategoriaTable() {
-  const { data, pagination, modal, eliminar, searchTerm, setSearchTerm } = useCategoriaHook();
+  const { data, pagination, modal, eliminar, filtros } = useCategoriaHook();
 
   const confirm = useConfirmDialog();
 
@@ -46,8 +46,8 @@ export function CategoriaTable() {
                 type="search"
                 placeholder="Buscar categoría..."
                 className="pl-9"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                value={filtros.valores.search}
+                onChange={(e) => filtros.cambiarFiltros({ search: e.target.value })}
               />
             </div>
           </div>
@@ -72,12 +72,7 @@ export function CategoriaTable() {
           </div>
 
           <div className="p-6">
-            <AppPagination
-              page={pagination.page}
-              totalPages={pagination.totalPages}
-              onPageChange={pagination.setPage}
-              disabled={data.isLoading}
-            />
+            <AppPagination pagination={pagination} disabled={data.isLoading} />
           </div>
         </CardContent>
       </Card>

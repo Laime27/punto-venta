@@ -1,61 +1,37 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { useMutacionConAviso } from "@/hooks/useMutacionConAviso";
 import { crearCliente, actualizarCliente, eliminarCliente } from "../services/ClienteService";
 import type { ClienteType } from "../types/ClienteType";
 import type { ClienteFormData } from "../validations/ClienteValidation";
-import { getErrorMessage } from "@/lib/errorHandler";
 
-interface MutationOptions<T> {
-  onSuccess?: (data: ClienteType, variables: T) => void;
+const CLAVE = "clientes";
+
+interface OpcionesMutacion {
+  onSuccess?: (cliente: ClienteType) => void;
 }
 
-export function useCreateClienteMutation(options?: MutationOptions<ClienteFormData>) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: crearCliente,
-    onSuccess: (data, variables) => {
-      toast.success("Cliente creado correctamente");
-      queryClient.invalidateQueries({ queryKey: ["clientes"] });
-      if (options?.onSuccess) {
-        options.onSuccess(data, variables);
-      }
-    },
-    onError: (error) => {
-      toast.error(getErrorMessage(error, "Error al crear el cliente"));
-    },
+export const useCreateClienteMutation = (opciones?: OpcionesMutacion) =>
+  useMutacionConAviso({
+    mutationFn: (datos: ClienteFormData) => crearCliente(datos),
+    exito: "Cliente creado correctamente",
+    error: "Error al crear el cliente",
+    invalidar: [CLAVE],
+    onSuccess: opciones?.onSuccess,
   });
-}
 
-export function useUpdateClienteMutation(options?: MutationOptions<{ id: number; data: ClienteFormData }>) {
-  const queryClient = useQueryClient();
-  return useMutation({
+export const useUpdateClienteMutation = (opciones?: OpcionesMutacion) =>
+  useMutacionConAviso({
     mutationFn: ({ id, data }: { id: number; data: ClienteFormData }) => actualizarCliente(id, data),
-    onSuccess: (data, variables) => {
-      toast.success("Cliente actualizado correctamente");
-      queryClient.invalidateQueries({ queryKey: ["clientes"] });
-      if (options?.onSuccess) {
-        options.onSuccess(data, variables);
-      }
-    },
-    onError: (error) => {
-      toast.error(getErrorMessage(error, "Error al actualizar el cliente"));
-    },
+    exito: "Cliente actualizado correctamente",
+    error: "Error al actualizar el cliente",
+    invalidar: [CLAVE],
+    onSuccess: opciones?.onSuccess,
   });
-}
 
-export function useDeleteClienteMutation(options?: { onSuccess?: (data: unknown, id: number) => void }) {
-  const queryClient = useQueryClient();
-  return useMutation({
+export const useDeleteClienteMutation = (opciones?: { onSuccess?: () => void }) =>
+  useMutacionConAviso({
     mutationFn: (id: number) => eliminarCliente(id),
-    onSuccess: (data, id) => {
-      toast.success("Cliente eliminado correctamente");
-      queryClient.invalidateQueries({ queryKey: ["clientes"] });
-      if (options?.onSuccess) {
-        options.onSuccess(data, id);
-      }
-    },
-    onError: (error) => {
-      toast.error(getErrorMessage(error, "Error al eliminar el cliente"));
-    },
+    exito: "Cliente eliminado correctamente",
+    error: "Error al eliminar el cliente",
+    invalidar: [CLAVE],
+    onSuccess: opciones?.onSuccess,
   });
-}

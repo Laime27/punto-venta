@@ -1,7 +1,7 @@
 import axios from "@/lib/axiosConfig"
 import type { UnidadType } from "../types/UnidadType"
 
-export const listarUnidades = async (): Promise<UnidadType[]> => {
-  const { data } = await axios.get("/unidad")
+export const listarUnidades = async () => {
+  const { data } = await axios.get<UnidadType[]>("/unidad")
   return data
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { marcarErroresDelServidor } from "@/lib/erroresFormulario";
 import { useNavigate, useParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -103,7 +104,7 @@ export const useRolFormulario = () => {
       alternarTodos,
     },
     funciones: {
-      onSubmit: form.handleSubmit((valores) => guardar(valores)),
+      onSubmit: form.handleSubmit((valores) => guardar(valores).catch((error) => marcarErroresDelServidor(error, form.setError))),
       cancelar: () => navigate("/roles"),
     },
   };

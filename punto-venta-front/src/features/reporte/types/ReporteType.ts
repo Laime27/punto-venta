@@ -24,18 +24,7 @@ export interface FiltrosReporteType {
   solo_stock_bajo: boolean;
 }
 
-export interface OpcionSelect {
-  id: number;
-  nombre: string;
-}
-
-export interface PaginadoType<T> {
-  data: T[];
-  current_page: number;
-  last_page: number;
-  per_page: number;
-  total: number;
-}
+export type { OpcionSelect } from "@/types/OpcionSelectType";
 
 export interface PaginacionTabla {
   pagina: number;
