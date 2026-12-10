@@ -19,16 +19,15 @@ class UsuarioService
             ->when($filtros['rol_id'] ?? null, fn ($query, $rolId) => $query->whereHas('roles', fn ($q) => $q->where('id', $rolId)))
             ->when(isset($filtros['activo']), fn ($query) => $query->where('activo', $filtros['activo']))
             ->orderBy('name')
-            ->paginate($filtros['per_page'] ?? 10)
-            ->through(fn (User $usuario) => $this->mapear($usuario));
+            ->paginate($filtros['per_page'] ?? 10);
     }
 
-    public function obtener(int $id): array
+    public function obtener(int $id): User
     {
-        return $this->mapear(User::with('roles:id,name')->findOrFail($id));
+        return User::with('roles:id,name')->findOrFail($id);
     }
 
-    public function crear(array $datos): array
+    public function crear(array $datos): User
     {
         return DB::transaction(function () use ($datos) {
             $usuario = User::create([
@@ -40,11 +39,11 @@ class UsuarioService
 
             $usuario->syncRoles(Rol::findOrFail($datos['rol_id']));
 
-            return $this->mapear($usuario->load('roles:id,name'));
+            return $usuario->load('roles:id,name');
         });
     }
 
-    public function actualizar(int $id, array $datos, int $usuarioActualId): array
+    public function actualizar(int $id, array $datos, int $usuarioActualId): User
     {
         $usuario = User::with('roles')->findOrFail($id);
 
@@ -71,11 +70,11 @@ class UsuarioService
 
             $usuario->syncRoles($rolNuevo);
 
-            return $this->mapear($usuario->load('roles:id,name'));
+            return $usuario->load('roles:id,name');
         });
     }
 
-    public function cambiarEstado(int $id, int $usuarioActualId): array
+    public function cambiarEstado(int $id, int $usuarioActualId): User
     {
         $usuario = User::with('roles')->findOrFail($id);
 
@@ -97,7 +96,7 @@ class UsuarioService
             $usuario->tokens()->delete();
         }
 
-        return $this->mapear($usuario);
+        return $usuario;
     }
 
     private function validarQuedaOtroAdministrador(User $usuario): void
@@ -110,20 +109,5 @@ class UsuarioService
         if (!$otrosAdministradores) {
             throw new BusinessException('Debe quedar al menos un administrador activo en el sistema.');
         }
-    }
-
-    private function mapear(User $usuario): array
-    {
-        $rol = $usuario->roles->first();
-
-        return [
-            'id' => $usuario->id,
-            'name' => $usuario->name,
-            'email' => $usuario->email,
-            'activo' => $usuario->activo,
-            'es_dueno' => $usuario->is_admin,
-            'rol' => $rol ? ['id' => $rol->id, 'nombre' => $rol->name] : null,
-            'created_at' => $usuario->created_at?->toDateTimeString(),
-        ];
     }
 }

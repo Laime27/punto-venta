@@ -7,6 +7,7 @@ use App\Models\Producto;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class NotificacionService
@@ -17,11 +18,14 @@ class NotificacionService
     private const SUFIJO_KARDEX = '/kardex';
     private const PERMISO_KARDEX = 'inventario.movimientos';
     private const URL_PRODUCTOS = '/producto';
+    private const CLAVE_REVISION_DIARIA = 'notificaciones.revisadas_el';
 
     public function __construct(protected AlertaService $alertaService) {}
 
     public function listar(User $usuario): array
     {
+        $this->revisarUnaVezAlDia();
+
         return [
             'no_leidas' => $this->visibles($usuario)->whereNull('nu.leida_at')->count(),
             'notificaciones' => $this->visibles($usuario)
@@ -66,6 +70,18 @@ class NotificacionService
     public function sincronizar(): void
     {
         $this->reemplazar($this->alertaService->obtenerActivas(), Notificacion::query());
+    }
+
+    private function revisarUnaVezAlDia(): void
+    {
+        $hoy = now()->toDateString();
+
+        if (Cache::get(self::CLAVE_REVISION_DIARIA) === $hoy) {
+            return;
+        }
+
+        $this->sincronizar();
+        Cache::forever(self::CLAVE_REVISION_DIARIA, $hoy);
     }
 
     public function sincronizarFechas(): void

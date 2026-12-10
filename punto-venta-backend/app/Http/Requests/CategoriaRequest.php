@@ -19,7 +19,7 @@ class CategoriaRequest extends FormRequest
                 'required',
                 'string',
                 'max:255',
-                Rule::unique('categorias', 'nombre')->whereNull('deleted_at')->ignore($this->categorium),
+                Rule::unique('categorias', 'nombre')->whereNull('deleted_at')->ignore($this->route('id')),
             ],
         ];
     }

@@ -14,6 +14,7 @@ use App\Observers\ProductoObserver;
 use App\Services\EmpresaService;
 use App\Support\BusquedaTexto;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -38,6 +39,8 @@ class AppServiceProvider extends ServiceProvider
         date_default_timezone_set($zonaHoraria);
 
         Gate::before(fn (User $user) => $user->esAdministrador() ? true : null);
+
+        JsonResource::withoutWrapping();
 
         $this->registrarBusquedaSinTildes();
         $this->registrarAlertasAlMomento();

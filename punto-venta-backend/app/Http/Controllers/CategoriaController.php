@@ -3,50 +3,44 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CategoriaRequest;
+use App\Http\Resources\CategoriaResource;
 use App\Services\CategoriaService;
 use Illuminate\Http\Request;
 
 class CategoriaController extends Controller
 {
-    protected CategoriaService $categoriaService;
-
-    public function __construct(CategoriaService $categoriaService)
-    {
-        $this->categoriaService = $categoriaService;
-    }
+    public function __construct(protected CategoriaService $categoriaService) {}
 
     public function index(Request $request)
     {
-        $categorias = $this->categoriaService->listarCategoria($request);
-        return response()->json($categorias);
+        return response()->json(CategoriaResource::paginado($this->categoriaService->listarCategoria($request)));
     }
 
     public function listarSelect(Request $request)
     {
-        $categorias = $this->categoriaService->listarSelect($request->query('search'));
-        return response()->json($categorias);
+        return response()->json($this->categoriaService->listarSelect($request->query('search')));
     }
 
     public function store(CategoriaRequest $request)
     {
         $categoria = $this->categoriaService->crearCategoria($request->validated());
-        return response()->json($categoria, 201);
+        return response()->json(new CategoriaResource($categoria), 201);
     }
 
     public function show(int $id)
     {
-        $categoria = $this->categoriaService->obtenerPorId($id);
-        return response()->json($categoria);
+        return response()->json(new CategoriaResource($this->categoriaService->obtenerPorId($id)));
     }
+
     public function update(CategoriaRequest $request, int $id)
     {
         $categoria = $this->categoriaService->actualizarCategoria($id, $request->validated());
-        return response()->json($categoria);
+        return response()->json(new CategoriaResource($categoria));
     }
 
     public function destroy(int $id)
     {
         $this->categoriaService->eliminarCategoria($id);
-        return response()->json(null, 204);
+        return response()->noContent();
     }
 }

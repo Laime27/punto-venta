@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AbrirCajaRequest;
 use App\Http\Requests\CerrarCajaRequest;
 use App\Http\Requests\MovimientoCajaRequest;
+use App\Http\Resources\Caja\CajaResource;
+use App\Http\Resources\Caja\MovimientoCajaResource;
 use App\Services\Caja\CajaService;
 use App\Services\Caja\MovimientoCajaService;
 use Illuminate\Http\Request;
@@ -18,17 +20,23 @@ class CajaController extends Controller
 
     public function index(Request $request)
     {
-        return response()->json($this->cajaService->listar($request));
+        return response()->json(CajaResource::paginado($this->cajaService->listar($request)));
     }
 
     public function show(int $id)
     {
-        return response()->json($this->cajaService->mostrar($id));
+        $detalle = $this->cajaService->mostrar($id);
+
+        return response()->json([
+            'caja' => new CajaResource($detalle['caja']),
+            'resumen' => $detalle['resumen'],
+        ]);
     }
 
     public function estadoActual()
     {
         $caja = $this->cajaService->obtenerCajaActiva();
+
         return response()->json([
             'activa' => (bool) $caja,
             'caja_id' => $caja?->id,
@@ -39,10 +47,7 @@ class CajaController extends Controller
     {
         $caja = $this->cajaService->abrir($request->validated());
 
-        return response()->json([
-            'message' => 'Caja aperturada exitosamente',
-            'data' => $caja,
-        ], 201);
+        return response()->json(new CajaResource($caja), 201);
     }
 
     public function cerrar(CerrarCajaRequest $request, int $id)
@@ -50,8 +55,8 @@ class CajaController extends Controller
         $resultado = $this->cajaService->cerrar($id, $request->validated());
 
         return response()->json([
-            'message' => 'Caja cerrada exitosamente',
-            'data' => $resultado,
+            'caja' => new CajaResource($resultado['caja']),
+            'resumen' => $resultado['resumen'],
         ]);
     }
 
@@ -64,14 +69,13 @@ class CajaController extends Controller
     {
         $movimiento = $this->movimientoCajaService->registrar($request->validated());
 
-        return response()->json([
-            'message' => 'Movimiento registrado exitosamente',
-            'data' => $movimiento,
-        ], 201);
+        return response()->json(new MovimientoCajaResource($movimiento), 201);
     }
 
     public function listarMovimientos(Request $request, int $id)
     {
-        return response()->json($this->movimientoCajaService->listarPorCaja($id, $request->query('tipo')));
+        $movimientos = $this->movimientoCajaService->listarPorCaja($id, $request->query('tipo'));
+
+        return response()->json(MovimientoCajaResource::collection($movimientos));
     }
 }

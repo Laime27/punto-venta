@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\OrdenCompraRequest;
 use App\Http\Requests\RecibirOrdenCompraRequest;
+use App\Http\Resources\OrdenCompra\OrdenCompraResource;
 use App\Services\OrdenCompra\OrdenCompraService;
 use App\Services\OrdenCompra\RecibirOrdenCompraService;
 
@@ -20,34 +21,34 @@ class OrdenCompraController extends Controller
 
     public function index()
     {
-        return response()->json($this->ordenCompraService->listarOrdenesCompra());
+        return response()->json(OrdenCompraResource::paginado($this->ordenCompraService->listarOrdenesCompra()));
     }
 
     public function store(OrdenCompraRequest $request)
     {
         $ordenCompra = $this->ordenCompraService->crearOrdenCompra($request->validated());
-        return response()->json($ordenCompra, 201);
+        return response()->json(new OrdenCompraResource($ordenCompra), 201);
     }
 
     public function update(OrdenCompraRequest $request, $id)
     {
-        $ordenCompra = $this->ordenCompraService->actualizarOrdenCompra($id, $request->validated());
+        $ordenCompra = new OrdenCompraResource($this->ordenCompraService->actualizarOrdenCompra($id, $request->validated()));
         return response()->json($ordenCompra, 200);
     }
 
     public function recibir(RecibirOrdenCompraRequest $request, $id)
     {
-        $ordenCompra = $this->recibirOrdenCompraService->recibir($id, $request->validated());
+        $ordenCompra = new OrdenCompraResource($this->recibirOrdenCompraService->recibir($id, $request->validated()));
         return response()->json($ordenCompra, 200);
     }
 
     public function anular($id)
     {
-        return response()->json($this->ordenCompraService->anular($id));
+        return response()->json(new OrdenCompraResource($this->ordenCompraService->anular($id)));
     }
 
     public function show($id)
     {
-        return response()->json($this->ordenCompraService->mostrar($id));
+        return response()->json(new OrdenCompraResource($this->ordenCompraService->mostrar($id)));
     }
 }

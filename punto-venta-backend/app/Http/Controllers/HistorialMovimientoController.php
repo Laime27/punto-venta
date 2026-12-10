@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\HistorialMovimientoRequest;
+use App\Http\Resources\HistorialMovimientoResource;
 use App\Services\HistorialMovimientoService;
 
 class HistorialMovimientoController extends Controller
@@ -13,10 +14,7 @@ class HistorialMovimientoController extends Controller
     {
         $historial = $this->historialMovimientoService->listarHistorialMovimientos($request->validated());
 
-        return response()->json([
-            'status' => 'success',
-            'data' => $historial
-        ]);
+        return response()->json(HistorialMovimientoResource::paginado($historial));
     }
 
     public function tipos()

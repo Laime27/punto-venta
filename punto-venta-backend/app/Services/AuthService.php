@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthService
 {
+    public function __construct(protected EmpresaService $empresaService) {}
+
     public function loginService($data)
     {
         $user = User::where('email', $data['email'])->first();
@@ -35,6 +37,7 @@ class AuthService
             'permisos' => $user->esAdministrador()
                 ? Permiso::pluck('name')
                 : $user->getAllPermissions()->pluck('name')->values(),
+            'empresa' => $this->empresaService->obtener()->only(['moneda_simbolo', 'timezone']),
         ];
     }
 

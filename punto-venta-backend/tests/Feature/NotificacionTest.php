@@ -59,21 +59,18 @@ it('quita el aviso cuando el stock se repone o se elimina el producto', function
     expect(clavesDeNotificaciones())->toBe([]);
 });
 
-it('no recalcula alertas al listar', function () {
+it('detecta al listar la caja que quedo abierta de otro dia', function () {
     $usuario = User::factory()->create();
-    Caja::withoutEvents(fn () => Caja::create([
+    $caja = Caja::withoutEvents(fn () => Caja::create([
         'abierto_por' => $usuario->id,
         'fecha_apertura' => now()->subDays(2),
         'monto_apertura' => 0,
         'estado' => EstadoCajaEnum::ABIERTA->value,
     ]));
-    $servicio = app(NotificacionService::class);
 
-    $servicio->listar($usuario);
-    expect(clavesDeNotificaciones())->toBe([]);
+    app(NotificacionService::class)->listar($usuario);
 
-    $servicio->sincronizar();
-    expect(clavesDeNotificaciones())->toHaveCount(1);
+    expect(clavesDeNotificaciones())->toBe(["caja_sin_cerrar:{$caja->id}"]);
 });
 
 it('quita el aviso de caja sin cerrar al cerrarla', function () {
@@ -117,10 +114,20 @@ it('avisa de la cotizacion por vencer al crearla y la quita al rechazarla', func
     expect(clavesDeNotificaciones())->toBe([]);
 });
 
-it('expone la sincronizacion al entrar por la api', function () {
+it('revisa las alertas una sola vez al dia al listar', function () {
     $usuario = User::factory()->create();
+    $usuario->assignRole(Rol::findOrCreate(Rol::ADMINISTRADOR));
+    $producto = crearProducto(5);
+    Notificacion::query()->delete();
 
-    $this->actingAs($usuario)->postJson('/api/notificacion/sincronizar')->assertNoContent();
+    $this->actingAs($usuario)->getJson('/api/notificacion')->assertOk()->assertJsonPath('no_leidas', 1);
+    expect(clavesDeNotificaciones())->toBe(["stock_bajo:{$producto->id}"]);
+
+    Notificacion::query()->delete();
+    $this->getJson('/api/notificacion')->assertOk()->assertJsonPath('no_leidas', 0);
+
+    $this->travel(1)->days();
+    $this->getJson('/api/notificacion')->assertOk()->assertJsonPath('no_leidas', 1);
 });
 
 function usuarioConNotificaciones(int $cantidad): array

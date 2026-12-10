@@ -56,9 +56,8 @@ class ProductoService
 
     public function listarProductos($request)
     {
+        $query = Producto::with(['categoria:id,nombre', 'unidad:id,nombre,abreviatura,permite_decimales', 'proveedores:id,nombre']);
 
-        $query = Producto::with(['categoria','unidad','proveedores:id,nombre']);
-       
         if ($request->categoria_id) {
             $query->where('categoria_id', $request->categoria_id);
         }
@@ -82,24 +81,23 @@ class ProductoService
             });
         }
 
-        $productos = $query->orderBy('id', 'desc')->paginate(10);
-        
-        $stats = (clone $query)->selectRaw("
+        $productos = (clone $query)->orderBy('id', 'desc')->paginate(10);
+
+        $stats = $query->toBase()->selectRaw("
             ROUND(SUM(stock * precio_compra), 2) as total_costo,
             ROUND(SUM(stock * precio_venta), 2) as total_venta,
             ROUND(SUM(stock * (precio_venta - precio_compra)), 2) as utilidad_proyectada
         ")->first();
 
-        $this->ocultarCosto($productos->getCollection());
-
-        if (!$this->puedeVerCosto()) {
-            $stats->total_costo = null;
-            $stats->utilidad_proyectada = null;
-        }
+        $puedeVerCosto = $this->puedeVerCosto();
 
         return [
             'productos' => $productos,
-            'stats' => $stats
+            'stats' => [
+                'total_costo' => $puedeVerCosto ? $stats->total_costo : null,
+                'total_venta' => $stats->total_venta,
+                'utilidad_proyectada' => $puedeVerCosto ? $stats->utilidad_proyectada : null,
+            ],
         ];
     }
 
@@ -130,12 +128,12 @@ class ProductoService
             return $producto;
         });
 
-        return $producto->load(['categoria', 'unidad', 'proveedores']);
+        return $producto->load(['categoria:id,nombre', 'unidad:id,nombre,abreviatura,permite_decimales', 'proveedores:id,nombre']);
     }
 
     public function obtenerPorId(int $id): Producto
     {
-        return $this->ocultarCosto(Producto::with(['categoria', 'unidad', 'proveedores'])->findOrFail($id));
+        return Producto::with(['categoria:id,nombre', 'unidad:id,nombre,abreviatura,permite_decimales', 'proveedores:id,nombre'])->findOrFail($id);
     }
 
     public function actualizarProducto(int $id, array $datos, $imagen = null): Producto
@@ -163,7 +161,7 @@ class ProductoService
             }
         });
 
-        return $producto->load(['categoria', 'unidad', 'proveedores']);
+        return $producto->load(['categoria:id,nombre', 'unidad:id,nombre,abreviatura,permite_decimales', 'proveedores:id,nombre']);
     }
 
     private function puedeVerCosto(): bool

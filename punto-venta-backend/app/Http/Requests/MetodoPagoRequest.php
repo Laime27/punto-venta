@@ -19,7 +19,7 @@ class MetodoPagoRequest extends FormRequest
                 'required',
                 'string',
                 'max:255',
-                Rule::unique('metodos_pagos', 'nombre')->whereNull('deleted_at')->ignore($this->metodo_pago),
+                Rule::unique('metodos_pagos', 'nombre')->whereNull('deleted_at')->ignore($this->route('id')),
             ],
             'tipo' => [
                 'required',
